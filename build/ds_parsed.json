@@ -1,0 +1,1622 @@
+[
+ {
+  "n": 1,
+  "text": "Which two artifacts help identify persistence mechanisms on a host? (Choose two.)",
+  "opts": {
+   "a": "Registry Run keys",
+   "b": "Browser bookmarks",
+   "c": "Font cache files",
+   "d": "Scheduled tasks"
+  },
+  "ans": [
+   "a",
+   "d"
+  ],
+  "dom": 2,
+  "obj": "2.2.1",
+  "why": "Run keys and scheduled tasks are common persistence locations."
+ },
+ {
+  "n": 2,
+  "text": "A playbook must pause until an analyst approves a block action. Which task type fits?",
+  "opts": {
+   "a": "Conditional task",
+   "b": "Manual task",
+   "c": "Sub-playbook",
+   "d": "Section header"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 3,
+  "obj": "3.2.1",
+  "why": "A manual task waits for analyst completion."
+ },
+ {
+  "n": 3,
+  "text": "Which two statements about analytics alerts are true? (Choose two.)",
+  "opts": {
+   "a": "They are produced only when a hash matches a threat intelligence feed.",
+   "b": "They can carry MITRE ATT&CK tactic and technique information to help the analyst understand the behavior.",
+   "c": "They require the analyst to author an XQL query and schedule it.",
+   "d": "They depend on the platform having enough ingested history to build a baseline before deviations can be flagged."
+  },
+  "ans": [
+   "b",
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.1",
+  "why": "Analytics detections are baseline driven and mapped to ATT&CK. Hash matching is IOC logic and scheduled XQL is a correlation rule."
+ },
+ {
+  "n": 4,
+  "text": "Which two items can a BIOC rule describe? (Choose two.)",
+  "opts": {
+   "a": "A process execution with a specific command-line pattern",
+   "b": "A single known-bad hash taken from a threat feed",
+   "c": "A registry modification pattern",
+   "d": "The frequency of failed analyst logins to the console"
+  },
+  "ans": [
+   "a",
+   "c"
+  ],
+  "dom": 1,
+  "obj": "1.4.3",
+  "why": "BIOCs describe behaviors such as process, registry, file and network patterns. Known-bad atomic values are IOCs."
+ },
+ {
+  "n": 5,
+  "text": "How is data passed between a parent playbook and a sub-playbook?",
+  "opts": {
+   "a": "Through endpoint profiles",
+   "b": "Through an IOC rule",
+   "c": "Through the sub-playbook's inputs and outputs",
+   "d": "Through the Query Library"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 3,
+  "obj": "3.2.2",
+  "why": "Inputs and outputs define the interface of the sub-playbook."
+ },
+ {
+  "n": 6,
+  "text": "The causality chain shows chrome.exe launching cmd.exe, which launches powershell.exe that downloads a file. What is the best next investigative step?",
+  "opts": {
+   "a": "Delete the user's mailbox",
+   "b": "Investigate what the user browsed or downloaded that caused chrome.exe to spawn the shell",
+   "c": "Ignore it because browsers never spawn shells maliciously",
+   "d": "Reboot the endpoint and close the alert"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 2,
+  "obj": "2.2.3",
+  "why": "A browser spawning a shell is unusual; trace the origin of the chain."
+ },
+ {
+  "n": 7,
+  "text": "Behavioral Threat Protection on an endpoint blocks a malicious process chain. Which alert source raises the resulting alert?",
+  "opts": {
+   "a": "XDR IOC",
+   "b": "Correlation rule",
+   "c": "Attack Surface rule",
+   "d": "XDR Agent"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.4.2",
+  "why": "Alerts from agent prevention modules such as BTP, malware and exploit protection come from the XDR Agent source."
+ },
+ {
+  "n": 8,
+  "text": "An asset is flagged for an exposed RDP port. Which two steps follow? (Choose two.)",
+  "opts": {
+   "a": "Assess the rule results to confirm the issue is resolved",
+   "b": "Trigger an endpoint scan",
+   "c": "Review the asset owner and remediate the exposure",
+   "d": "Delete the asset from inventory"
+  },
+  "ans": [
+   "a",
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.8",
+  "why": "Remediate and revalidate."
+ },
+ {
+  "n": 9,
+  "text": "A domain is Suspicious in one source and Bad in another. Which step best supports validation?",
+  "opts": {
+   "a": "Always take the lower score",
+   "b": "Delete both",
+   "c": "Review source reliability and related indicators, then set the verdict deliberately",
+   "d": "Average the scores"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.2",
+  "why": "Validate rather than automatically choosing."
+ },
+ {
+  "n": 10,
+  "text": "An analyst confirms ransomware is encrypting files on a file server. What is the best first containment action?",
+  "opts": {
+   "a": "Add the server to an exceptions profile",
+   "b": "Isolate the endpoint from the network",
+   "c": "Resolve the incident as Known Issue",
+   "d": "Wait for the scheduled query to run"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 2,
+  "obj": "2.3",
+  "why": "Isolation limits spread while the investigation continues."
+ },
+ {
+  "n": 11,
+  "text": "What is the primary purpose of the incident score in Cortex XSIAM?",
+  "opts": {
+   "a": "To determine which endpoint group the incident belongs to",
+   "b": "To set the retention period of the incident",
+   "c": "To help analysts prioritize which incidents to work first",
+   "d": "To decide which playbook version is used"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 1,
+  "obj": "1.2.1",
+  "why": "The score ranks incidents so the queue can be worked in priority order."
+ },
+ {
+  "n": 12,
+  "text": "What does ITDR help an analyst determine?",
+  "opts": {
+   "a": "Whether an identity is behaving anomalously or may be compromised, based on identity activity such as authentications and access",
+   "b": "Whether an endpoint has a missing antivirus signature",
+   "c": "Which firewall rule is the oldest",
+   "d": "Which playbook has the most tasks"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.2.2",
+  "why": "ITDR focuses on identity-based threats and risky identity behavior."
+ },
+ {
+  "n": 13,
+  "text": "In the XDM field xdm.source.ipv4, what does the field represent?",
+  "opts": {
+   "a": "The IPv4 address of the target",
+   "b": "The IPv4 address of the source of the event",
+   "c": "The IPv4 address of the XSIAM tenant",
+   "d": "The IPv4 address of the analyst"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 4,
+  "obj": "4.1",
+  "why": "The path indicates the source side of the event and the IPv4 attribute."
+ },
+ {
+  "n": 14,
+  "text": "Why would an analyst schedule an XQL query?",
+  "opts": {
+   "a": "To run the query at defined intervals and review the results later",
+   "b": "To change a profile",
+   "c": "To resolve an incident",
+   "d": "To isolate an endpoint"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 4,
+  "obj": "4.5.3",
+  "why": "Scheduled queries run automatically on a cadence."
+ },
+ {
+  "n": 15,
+  "text": "A phishing playbook should start without analyst action when a qualifying alert arrives. What makes this possible?",
+  "opts": {
+   "a": "Starring the alert",
+   "b": "A configured playbook trigger whose conditions match the alert",
+   "c": "Adding the playbook to the Query Library",
+   "d": "Resolving the incident"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 3,
+  "obj": "3.1",
+  "why": "Triggers start playbooks automatically when conditions match; otherwise they run manually."
+ },
+ {
+  "n": 16,
+  "text": "What is the purpose of a section header in a playbook?",
+  "opts": {
+   "a": "To organize and label groups of tasks",
+   "b": "To store data in context",
+   "c": "To execute commands",
+   "d": "To pause for analyst input"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 3,
+  "obj": "3.2.1",
+  "why": "Section headers do not execute anything; they group tasks."
+ },
+ {
+  "n": 17,
+  "text": "A feed's indicators expire after 7 days but the campaign lasts months. What is the right response?",
+  "opts": {
+   "a": "Disable expiration for all indicators",
+   "b": "Convert them to BIOCs",
+   "c": "Delete the feed",
+   "d": "Adjust expiration or refresh the indicators"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 6,
+  "obj": "6.1",
+  "why": "Manage expiration to keep intelligence current."
+ },
+ {
+  "n": 18,
+  "text": "Where in an incident can an analyst see a consolidated list of related assets and artifacts such as hosts, users and indicators?",
+  "opts": {
+   "a": "Key Assets & Artifacts",
+   "b": "Query Library",
+   "c": "Endpoint Profiles",
+   "d": "Attack Surface Rules"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.6",
+  "why": "Key Assets & Artifacts summarizes the entities tied to the incident."
+ },
+ {
+  "n": 19,
+  "text": "A SOC wants incidents involving the finance database servers to rank above other incidents of similar alert severity, without editing the alert severities. What is the best approach?",
+  "opts": {
+   "a": "Create an IOC rule for the server hostnames",
+   "b": "Lower the severity of all other alerts to Low",
+   "c": "Add the servers to an exceptions profile",
+   "d": "Create a custom incident scoring rule that raises the score when the incident involves those hosts"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.2.1",
+  "why": "Custom scoring changes incident ranking without touching alert severity. The other choices do not influence ranking."
+ },
+ {
+  "n": 20,
+  "text": "Which view best shows the order in which alerts across several hosts occurred during an incident?",
+  "opts": {
+   "a": "The incident timeline",
+   "b": "The playground",
+   "c": "The asset inventory",
+   "d": "The query library"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.2.4",
+  "why": "The timeline shows chronological events and alerts across the lifespan of an incident."
+ },
+ {
+  "n": 21,
+  "text": "DBotScore values are 3 for an IP, 1 for a domain, and 0 for a hash. What is the interpretation?",
+  "opts": {
+   "a": "The hash is benign",
+   "b": "IP is Bad, domain is Good, hash is Unknown",
+   "c": "The domain is Suspicious",
+   "d": "All three are malicious"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 6,
+  "obj": "6.2",
+  "why": "0 Unknown, 1 Good, 2 Suspicious, 3 Bad."
+ },
+ {
+  "n": 22,
+  "text": "Which forensic artifact records commands typed in an interactive PowerShell session by an attacker?",
+  "opts": {
+   "a": "PSReadLine history",
+   "b": "Prefetch",
+   "c": "WordWheelQuery",
+   "d": "Shimcache"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.2.1",
+  "why": "PSReadLine stores PowerShell command history; Prefetch and Shimcache show execution; WordWheelQuery stores Explorer searches."
+ },
+ {
+  "n": 23,
+  "text": "Which two benefits do featured fields provide to an analyst? (Choose two.)",
+  "opts": {
+   "a": "They replace the need for any XQL querying during an investigation.",
+   "b": "They automatically block the featured value on every endpoint.",
+   "c": "Important attributes such as host and user are shown prominently without opening each alert.",
+   "d": "Key entities are consolidated across the alerts of an incident so scope is visible at a glance."
+  },
+  "ans": [
+   "c",
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.2.3",
+  "why": "Featured fields surface key attributes. They do not take response actions or replace XQL."
+ },
+ {
+  "n": 24,
+  "text": "A critical ransomware alert fired, but an expected playbook did not run. What is the most likely cause?",
+  "opts": {
+   "a": "The endpoint was in the Finance group",
+   "b": "The incident score was above 90",
+   "c": "The alert used a featured field",
+   "d": "No playbook trigger was configured for that alert type"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 3,
+  "obj": "3.1",
+  "why": "Without a matching trigger the playbook is not started automatically."
+ },
+ {
+  "n": 25,
+  "text": "Which two values can be used as an XDR IOC? (Choose two.)",
+  "opts": {
+   "a": "A multi-stage behavioral sequence",
+   "b": "A domain name",
+   "c": "A parent and child process tree pattern",
+   "d": "A file hash"
+  },
+  "ans": [
+   "b",
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.4.4",
+  "why": "IOCs are static atomic artifacts (hashes, IPs, domains, paths and so on). Behavioral sequences are BIOCs."
+ },
+ {
+  "n": 26,
+  "text": "Why would an analyst test a new playbook command in the playground? (Choose two.)",
+  "opts": {
+   "a": "To raise the incident score",
+   "b": "To approve a block action",
+   "c": "To avoid affecting live incidents",
+   "d": "To simulate and debug the command's output"
+  },
+  "ans": [
+   "c",
+   "d"
+  ],
+  "dom": 3,
+  "obj": "3.3",
+  "why": "The playground isolates testing from production incidents."
+ },
+ {
+  "n": 27,
+  "text": "An alert starring configuration is saved today. What happens to incidents that already existed before the configuration was saved?",
+  "opts": {
+   "a": "They are deleted and recreated so the rule can apply",
+   "b": "They are starred only if their severity is Critical",
+   "c": "They are all starred within 24 hours",
+   "d": "They are not starred, because the configuration is applied to newly created alerts"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.2.2",
+  "why": "Starring is evaluated when alerts are created; it is not retroactive."
+ },
+ {
+  "n": 28,
+  "text": "Which statement correctly differentiates alert grouping from data stitching?",
+  "opts": {
+   "a": "Alert grouping is manual and data stitching is performed by a playbook.",
+   "b": "Alert grouping merges firewall and endpoint fields, and data stitching combines alerts into incidents.",
+   "c": "Both are the same feature and are only used for endpoint events.",
+   "d": "Alert grouping combines related alerts into an incident; data stitching enriches or combines events from different sources into a single richer event."
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 2,
+  "obj": "2.7",
+  "why": "Grouping works at the alert-to-incident level; stitching works at the event-enrichment level."
+ },
+ {
+  "n": 29,
+  "text": "A threat feed delivers new IOCs. Which two steps validate whether they exist in your environment? (Choose two.)",
+  "opts": {
+   "a": "Review existing alerts and incidents that contain those artifacts",
+   "b": "Search relevant datasets in XQL for the IOC values",
+   "c": "Disable all correlation rules",
+   "d": "Delete all existing alerts first"
+  },
+  "ans": [
+   "a",
+   "b"
+  ],
+  "dom": 2,
+  "obj": "2.5",
+  "why": "Validation searches telemetry and existing detections."
+ },
+ {
+  "n": 30,
+  "text": "An analyst writes dataset = xdr_data | limit 100 | filter agent_hostname = \"WS-01\" and gets few rows. Why?",
+  "opts": {
+   "a": "XQL ignores a filter after limit",
+   "b": "The time range must be set in the query",
+   "c": "filter and limit cannot be combined",
+   "d": "The pipeline runs in order, so limit truncated the data before the filter was applied"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 4,
+  "obj": "4.4.1",
+  "why": "Each stage processes the output of the previous stage."
+ },
+ {
+  "n": 31,
+  "text": "Which two actions can be performed from Live Terminal? (Choose two.)",
+  "opts": {
+   "a": "Edit XDM mappings",
+   "b": "List and terminate processes",
+   "c": "Create IOC rules",
+   "d": "Run commands on the endpoint"
+  },
+  "ans": [
+   "b",
+   "d"
+  ],
+  "dom": 5,
+  "obj": "5.4.1",
+  "why": "Live Terminal supports command execution and process management."
+ },
+ {
+  "n": 32,
+  "text": "Which action checks an endpoint on demand for malware?",
+  "opts": {
+   "a": "IOC import",
+   "b": "Alert starring",
+   "c": "Malware scan",
+   "d": "XQL Helper"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 5,
+  "obj": "5.4.3",
+  "why": "A malware scan can be initiated from the endpoint actions."
+ },
+ {
+  "n": 33,
+  "text": "Which two artifact types can be used in indicator rules? (Choose two.)",
+  "opts": {
+   "a": "Playbook task",
+   "b": "File hash",
+   "c": "IP address",
+   "d": "Endpoint profile"
+  },
+  "ans": [
+   "b",
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.3",
+  "why": "Hashes and IPs are atomic indicators."
+ },
+ {
+  "n": 34,
+  "text": "What is the main purpose of the playground?",
+  "opts": {
+   "a": "To manage endpoint profiles",
+   "b": "To test commands, scripts and logic in a safe space not tied to a live incident",
+   "c": "To build dashboards",
+   "d": "To import indicators"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 3,
+  "obj": "3.3",
+  "why": "The playground is a sandbox for testing."
+ },
+ {
+  "n": 35,
+  "text": "Why add a trusted indicator to an exclusion instead of removing it from a feed?",
+  "opts": {
+   "a": "The feed stays intact while the known-good item stops generating verdicts or alerts",
+   "b": "Feeds cannot be edited",
+   "c": "Exclusions delete from other sources",
+   "d": "Exclusions raise reputation"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 6,
+  "obj": "6.4",
+  "why": "Exclusions are targeted."
+ },
+ {
+  "n": 36,
+  "text": "An enrichment task occasionally times out, but the playbook should keep running. Which task setting fits best?",
+  "opts": {
+   "a": "Move the task into a section header",
+   "b": "Delete the task",
+   "c": "Configure error handling to continue on error, optionally with retries",
+   "d": "Set the task to stop on error"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 3,
+  "obj": "3.2.3",
+  "why": "Continue-on-error keeps the playbook going and the failure remains visible."
+ },
+ {
+  "n": 37,
+  "text": "Which two actions suit an automated ransomware response playbook? (Choose two.)",
+  "opts": {
+   "a": "Isolate the endpoint",
+   "b": "Delete the incident",
+   "c": "Encrypt the dataset",
+   "d": "Add the file hash to the block list"
+  },
+  "ans": [
+   "a",
+   "d"
+  ],
+  "dom": 3,
+  "obj": "3.1",
+  "why": "These are containment actions appropriate for automation."
+ },
+ {
+  "n": 38,
+  "text": "An IP indicator is linked to a malware family and a campaign. How does this help?",
+  "opts": {
+   "a": "They replace expiration",
+   "b": "They isolate hosts automatically",
+   "c": "The relationships let the analyst pivot to related indicators and assess impact",
+   "d": "They set the incident score"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.5",
+  "why": "Relationships provide context."
+ },
+ {
+  "n": 39,
+  "text": "Which alert type is generated by comparing current activity against a baseline learned from previously ingested data?",
+  "opts": {
+   "a": "IOC alert",
+   "b": "Analytics alert",
+   "c": "Correlation rule alert built from a scheduled XQL query",
+   "d": "Agent exploit protection alert"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 1,
+  "obj": "1.1",
+  "why": "Analytics detectors learn normal behavior and alert on deviations; the other types rely on authored logic, known-bad values, or agent prevention modules."
+ },
+ {
+  "n": 40,
+  "text": "A BIOC fires on three approved jump servers, while the rest of the environment needs full coverage. What is the most precise tuning action?",
+  "opts": {
+   "a": "Delete the BIOC and recreate it as an IOC",
+   "b": "Disable the BIOC rule",
+   "c": "Lower the severity of the BIOC to Low for all hosts",
+   "d": "Add a BIOC rule exception scoped to those hosts"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.4.3",
+  "why": "A scoped exception removes the false positive without reducing coverage elsewhere."
+ },
+ {
+  "n": 41,
+  "text": "Which task type creates a decision tree in a playbook?",
+  "opts": {
+   "a": "Conditional task",
+   "b": "Standard task",
+   "c": "Manual task",
+   "d": "Section header"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 3,
+  "obj": "3.2.1",
+  "why": "Conditional tasks branch based on conditions."
+ },
+ {
+  "n": 42,
+  "text": "Which two checks confirm an agent's operational status? (Choose two.)",
+  "opts": {
+   "a": "Review recent agent check-in status",
+   "b": "Review the last seen timestamp",
+   "c": "Review the attack surface rules",
+   "d": "Review the asset inventory tags"
+  },
+  "ans": [
+   "a",
+   "b"
+  ],
+  "dom": 5,
+  "obj": "5.2",
+  "why": "Operational status relies on check-in data."
+ },
+ {
+  "n": 43,
+  "text": "Which source best monitors processes and network connections an endpoint made last Tuesday?",
+  "opts": {
+   "a": "Endpoint telemetry queried over that time range",
+   "b": "The asset inventory",
+   "c": "The Action Center",
+   "d": "Incident domains"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 5,
+  "obj": "5.3",
+  "why": "Telemetry holds historical activity."
+ },
+ {
+  "n": 44,
+  "text": "How are stages in an XQL query separated?",
+  "opts": {
+   "a": "By a comma",
+   "b": "By a semicolon",
+   "c": "By a newline only",
+   "d": "By the pipe symbol"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 4,
+  "obj": "4.4.1",
+  "why": "XQL stages are separated by pipes."
+ },
+ {
+  "n": 45,
+  "text": "Which dataset should be searched for Palo Alto Networks NGFW traffic logs?",
+  "opts": {
+   "a": "panw_ngfw_traffic_raw",
+   "b": "endpoints",
+   "c": "xdr_data",
+   "d": "ngfw_all"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 4,
+  "obj": "4.4.3",
+  "why": "The NGFW traffic dataset is panw_ngfw_traffic_raw."
+ },
+ {
+  "n": 46,
+  "text": "How can an analyst reuse and share a useful query with the team?",
+  "opts": {
+   "a": "Email the raw log",
+   "b": "Save it to the Query Library and enable sharing",
+   "c": "Add it to an IOC rule",
+   "d": "Paste it into the incident description"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 4,
+  "obj": "4.5.1",
+  "why": "The Query Library stores personal and shared queries."
+ },
+ {
+  "n": 47,
+  "text": "Which stage creates a new lowercase field from an existing field in XQL?",
+  "opts": {
+   "a": "dedup",
+   "b": "alter",
+   "c": "union",
+   "d": "comp"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 4,
+  "obj": "4.3",
+  "why": "alter creates or modifies fields."
+ },
+ {
+  "n": 48,
+  "text": "What happens when an endpoint is isolated?",
+  "opts": {
+   "a": "All its files are encrypted",
+   "b": "It can communicate only with Cortex XSIAM and is blocked from other network traffic",
+   "c": "It restarts automatically",
+   "d": "It is removed from inventory"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 5,
+  "obj": "5.4.2",
+  "why": "Isolation limits communication to the tenant."
+ },
+ {
+  "n": 49,
+  "text": "How does an alert from an analyst-authored BIOC rule differ from an analytics alert?",
+  "opts": {
+   "a": "The BIOC requires a training period, whereas the analytics alert fires immediately.",
+   "b": "The BIOC can only be created by Palo Alto Networks, whereas the analytics alert is analyst authored.",
+   "c": "The BIOC fires on logic your team defined and tuned, whereas the analytics alert fires on deviation from a learned baseline.",
+   "d": "The BIOC fires only on file hashes, whereas the analytics alert fires only on IP addresses."
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 1,
+  "obj": "1.1",
+  "why": "BIOC logic is authored by the SOC and is deterministic. Analytics logic is baseline driven and delivered with the platform."
+ },
+ {
+  "n": 50,
+  "text": "In the causality view the alerting process is rundll32.exe and the Causality Group Owner (CGO) is winword.exe. What does this indicate?",
+  "opts": {
+   "a": "The chain started with winword.exe, so the document and its delivery should be investigated",
+   "b": "The CGO is the analyst assigned to the incident",
+   "c": "winword.exe can be ignored because it is only a parent",
+   "d": "rundll32.exe is the root cause because it raised the alert"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.2.3",
+  "why": "The CGO is the process that started the causality chain; the alerting process is a descendant."
+ },
+ {
+  "n": 51,
+  "text": "An analyst finishes remediation of an incident. Which information should be provided when resolving it?",
+  "opts": {
+   "a": "A Cortex data purge request",
+   "b": "Only a new severity value",
+   "c": "A new playbook name",
+   "d": "A resolution status or reason, along with a comment explaining the outcome"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 2,
+  "obj": "2.1",
+  "why": "Resolving requires a reason (such as Threat Handled or False Positive) and should include a comment for the audit trail."
+ },
+ {
+  "n": 52,
+  "text": "A correlation rule produces hundreds of identical alerts per hour for the same host. Which setting reduces the noise while keeping the detection active?",
+  "opts": {
+   "a": "Delete the rule",
+   "b": "Configure alert suppression on the host field for a defined time window",
+   "c": "Change the rule to use the preconfigured field mapping",
+   "d": "Lower the retention of the dataset"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 1,
+  "obj": "1.4.1",
+  "why": "Suppression de-duplicates repeated alerts by selected fields within a time period."
+ },
+ {
+  "n": 53,
+  "text": "Which two attributes help prioritize assets in inventory? (Choose two.)",
+  "opts": {
+   "a": "Asset tags or criticality",
+   "b": "Internet exposure",
+   "c": "Playbook author",
+   "d": "Font settings"
+  },
+  "ans": [
+   "a",
+   "b"
+  ],
+  "dom": 6,
+  "obj": "6.6",
+  "why": "Exposure and criticality influence priority."
+ },
+ {
+  "n": 54,
+  "text": "Which description matches a data collection task?",
+  "opts": {
+   "a": "It evaluates a condition and routes the playbook",
+   "b": "It asks a person for input and the answers are available to later tasks",
+   "c": "It aggregates log data with comp",
+   "d": "It pulls indicators from threat feeds"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 3,
+  "obj": "3.2.1",
+  "why": "Data collection gathers information from people."
+ },
+ {
+  "n": 55,
+  "text": "Help desk staff triaging the alert queue want to see the affected username and hostname on every alert without drilling into each one. Which configuration meets this need?",
+  "opts": {
+   "a": "Create a new incident domain for each user",
+   "b": "Define featured fields for username and hostname",
+   "c": "Enable alert suppression on the correlation rule",
+   "d": "Create an alert starring rule for all alerts"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 1,
+  "obj": "1.2.3",
+  "why": "Featured fields highlight selected attributes in the alert and incident views."
+ },
+ {
+  "n": 56,
+  "text": "An analyst needs one query across a firewall and a cloud proxy both mapped to XDM. Which is the best start?",
+  "opts": {
+   "a": "preset = xdm | filter target = \"198.51.100.5\"",
+   "b": "datamodel | filter xdm.target.ipv4 = \"198.51.100.5\"",
+   "c": "dataset = xdr_data | filter xdm.target.ipv4 = \"198.51.100.5\"",
+   "d": "dataset = xdm | where ip = \"198.51.100.5\""
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 4,
+  "obj": "4.2",
+  "why": "The datamodel stage queries normalized XDM fields."
+ },
+ {
+  "n": 57,
+  "text": "A SHA256 is confirmed ransomware. The team wants hosts to block it and alert on sightings. Which configuration fits?",
+  "opts": {
+   "a": "A scheduled query listing the hash",
+   "b": "Mark it Good",
+   "c": "Only a detection rule",
+   "d": "A prevention indicator rule together with detection"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 6,
+  "obj": "6.3",
+  "why": "Prevention blocks while detection alerts."
+ },
+ {
+  "n": 58,
+  "text": "What do incident domains allow an organization to do?",
+  "opts": {
+   "a": "Encrypt incident data by category",
+   "b": "Assign endpoint profiles to incident categories",
+   "c": "Merge incidents from different tenants into one",
+   "d": "Categorize incidents (for example Security versus Health) so queues and views can be filtered by category"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.2.4",
+  "why": "Domains are a classification used to separate and filter incident types."
+ },
+ {
+  "n": 59,
+  "text": "An approved tool is blocked on one department's endpoints. What is the most precise fix?",
+  "opts": {
+   "a": "Add the tool to an exceptions profile and apply it via a policy rule for that department",
+   "b": "Isolate the endpoints",
+   "c": "Uninstall the agent",
+   "d": "Turn off protection fleet-wide"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 5,
+  "obj": "5.1",
+  "why": "Targeted exceptions keep protection elsewhere."
+ },
+ {
+  "n": 60,
+  "text": "Which statement about correlation rules is correct?",
+  "opts": {
+   "a": "They can match only a single static file hash.",
+   "b": "They are evaluated only on agents using the local prevention engine.",
+   "c": "They are defined with an XQL query evaluated against ingested data and generate alerts when the query returns results.",
+   "d": "They are produced only by Palo Alto Networks and cannot be authored by customers."
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 1,
+  "obj": "1.4.1",
+  "why": "Correlation rules are XQL based, can span data sources, and are customer authored."
+ },
+ {
+  "n": 61,
+  "text": "A SOC has both an alert starring rule and a custom incident scoring rule for executive laptops. What is the difference in their effect?",
+  "opts": {
+   "a": "Starring changes the incident score, whereas scoring flags alerts with a star.",
+   "b": "There is no difference; both only change alert severity.",
+   "c": "Starring suppresses matching alerts, whereas scoring deletes them.",
+   "d": "Starring visibly flags matching alerts and their incidents, whereas scoring changes how the incident ranks by score."
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.3",
+  "why": "Starring is a visual flag; scoring influences priority order. Neither suppresses nor deletes alerts."
+ },
+ {
+  "n": 62,
+  "text": "Which expression filters out empty values for a field named user in the result table?",
+  "opts": {
+   "a": "user != null and user != \"\"",
+   "b": "user != NA",
+   "c": "user not exists",
+   "d": "user = empty"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 4,
+  "obj": "4.3",
+  "why": "Test for both null and empty strings."
+ },
+ {
+  "n": 63,
+  "text": "Which approach identifies every endpoint where a known-bad SHA256 executed?",
+  "opts": {
+   "a": "Open the Attack Surface rules page",
+   "b": "Review the licensing page",
+   "c": "Run an XQL query against process execution events filtered on the hash",
+   "d": "Search the playbook library"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 2,
+  "obj": "2.5",
+  "why": "Hunting uses telemetry queries across all endpoints."
+ },
+ {
+  "n": 64,
+  "text": "Which description of attack surface rules is correct?",
+  "opts": {
+   "a": "They run playbooks",
+   "b": "They group alerts into incidents",
+   "c": "They evaluate assets for exposures or risky configurations and raise attack surface issues",
+   "d": "They block hashes"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.8",
+  "why": "ASM rules detect exposures."
+ },
+ {
+  "n": 65,
+  "text": "What is the purpose of a drill-down query on a correlation rule?",
+  "opts": {
+   "a": "To automatically isolate the affected host",
+   "b": "To raise the alert severity to Critical",
+   "c": "To speed up the schedule of the rule",
+   "d": "To let the analyst pivot from the alert to the underlying events that caused the rule to match"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 1,
+  "obj": "1.4.1",
+  "why": "The drill-down query retrieves the supporting events for investigation."
+ },
+ {
+  "n": 66,
+  "text": "Match each endpoint configuration item with its function:\nItem: A) Prevention profile  B) Exceptions profile  C) Policy rule  D) Endpoint group\nFunction: 1) Defines protection behavior  2) Allows approved items  3) Links profiles to targets  4) Collects endpoints",
+  "opts": {
+   "a": "A-4, B-2, C-3, D-1",
+   "b": "A-1, B-2, C-3, D-4",
+   "c": "A-2, B-1, C-3, D-4",
+   "d": "A-1, B-3, C-2, D-4"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 5,
+  "obj": "5.1",
+  "why": "Profiles define behavior; policy rules link them to endpoint groups."
+ },
+ {
+  "n": 67,
+  "text": "A host is isolated and an analyst needs a suspicious binary. What is true?",
+  "opts": {
+   "a": "File retrieval can still be requested because isolation preserves communication with the tenant",
+   "b": "Isolation uninstalls the agent",
+   "c": "The file can only be copied via SMB",
+   "d": "Isolation must be cancelled first"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 5,
+  "obj": "5.4.4",
+  "why": "Isolation permits agent-to-tenant communication."
+ },
+ {
+  "n": 68,
+  "text": "The asset inventory shows 30 internet-facing hosts with no agent and not in the CMDB. What is the correct reading?",
+  "opts": {
+   "a": "They are protected by XDR",
+   "b": "They are unmanaged or unexpected assets to validate, assign owners to and remediate",
+   "c": "They are false positives",
+   "d": "They become incidents automatically"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 6,
+  "obj": "6.6",
+  "why": "Unmanaged assets require validation."
+ },
+ {
+  "n": 69,
+  "text": "Where can an analyst review command output and notes related to an incident investigation?",
+  "opts": {
+   "a": "The Asset Inventory",
+   "b": "The Query Library",
+   "c": "The War Room",
+   "d": "Attack Surface Rules"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 2,
+  "obj": "2.6",
+  "why": "The War Room records commands, outputs and analyst notes for the incident."
+ },
+ {
+  "n": 70,
+  "text": "How are incidents typically created in Cortex XSIAM?",
+  "opts": {
+   "a": "Related alerts are grouped automatically into an incident based on shared attributes",
+   "b": "Every alert becomes its own incident only after an analyst approves it",
+   "c": "Incidents are created only by uploading a CSV",
+   "d": "Incidents are created only when a playbook finishes"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.1",
+  "why": "Incident creation groups related alerts using shared context rather than waiting for manual approval."
+ },
+ {
+  "n": 71,
+  "text": "Which two actions help analyze a suspicious alert before deciding on a response? (Choose two.)",
+  "opts": {
+   "a": "Enrich the artifacts in the incident",
+   "b": "Disable the detection rule that fired",
+   "c": "Delete the alert from the queue",
+   "d": "Review the causality chain and timeline"
+  },
+  "ans": [
+   "a",
+   "d"
+  ],
+  "dom": 2,
+  "obj": "2.3",
+  "why": "Analysis uses the evidence already collected; disabling rules or deleting alerts removes visibility."
+ },
+ {
+  "n": 72,
+  "text": "A blog describes an exploited zero-day. Which feature helps identify affected assets and research the threat?",
+  "opts": {
+   "a": "Alert starring",
+   "b": "Attack Surface Threat Response Center",
+   "c": "Query Library",
+   "d": "Playground"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 6,
+  "obj": "6.7",
+  "why": "The Threat Response Center tracks emerging threats."
+ },
+ {
+  "n": 73,
+  "text": "Incidents about a disconnected log collector are mixed in with malware incidents in the SOC queue. Which feature lets the SOC focus on security work while a platform team handles the collector issue?",
+  "opts": {
+   "a": "Incident domains",
+   "b": "Featured fields",
+   "c": "Prevention profiles",
+   "d": "Alert starring"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 1,
+  "obj": "1.2.4",
+  "why": "Incident domains (for example Security and Health) classify incidents so queues can be filtered and routed."
+ },
+ {
+  "n": 74,
+  "text": "Which command from the Core pack isolates an endpoint in a playbook or the CLI?",
+  "opts": {
+   "a": "!endpoint-lockdown",
+   "b": "!core-quarantine-host",
+   "c": "!core-isolate-endpoint",
+   "d": "!core-disconnect-agent"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 2,
+  "obj": "2.4",
+  "why": "The Core pack provides core-isolate-endpoint and a corresponding unisolate command."
+ },
+ {
+  "n": 75,
+  "text": "Match each task type with its role:\nTask type: A) Conditional  B) Manual  C) Section header  D) Standard\nRole: 1) Branches based on a condition  2) Waits for analyst action  3) Groups tasks visually  4) Runs a command or automation",
+  "opts": {
+   "a": "A-4, B-2, C-3, D-1",
+   "b": "A-1, B-3, C-2, D-4",
+   "c": "A-2, B-1, C-3, D-4",
+   "d": "A-1, B-2, C-3, D-4"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 3,
+  "obj": "3.2.1",
+  "why": "Conditional branches, manual waits, section headers organize, standard tasks execute commands."
+ },
+ {
+  "n": 76,
+  "text": "A URL indicator shows an old relationship to an IP no longer used. Which action fixes this?",
+  "opts": {
+   "a": "Create a BIOC",
+   "b": "Isolate the endpoints",
+   "c": "Expire every indicator",
+   "d": "Remove the outdated relationship"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 6,
+  "obj": "6.5",
+  "why": "Relationship cleanup restores accuracy."
+ },
+ {
+  "n": 77,
+  "text": "What is the purpose of the Cortex Data Model (XDM)?",
+  "opts": {
+   "a": "To schedule playbooks",
+   "b": "To score incidents",
+   "c": "To normalize data from different sources into a common set of field names",
+   "d": "To encrypt logs at rest"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 4,
+  "obj": "4.1",
+  "why": "XDM provides a uniform schema across vendors."
+ },
+ {
+  "n": 78,
+  "text": "Which two benefits do playbooks provide for incident response? (Choose two.)",
+  "opts": {
+   "a": "They help produce consistent, repeatable response steps",
+   "b": "They automate repetitive analyst tasks and actions",
+   "c": "They replace XQL querying",
+   "d": "They remove the need for incident scoring"
+  },
+  "ans": [
+   "a",
+   "b"
+  ],
+  "dom": 3,
+  "obj": "3.1",
+  "why": "Playbooks automate and standardize response."
+ },
+ {
+  "n": 79,
+  "text": "Firewall logs show a host connecting to a known malicious IP. The analyst wants the network event enriched with the endpoint process that made the connection. Which capability describes this?",
+  "opts": {
+   "a": "Scheduled queries",
+   "b": "Data stitching",
+   "c": "Alert starring",
+   "d": "Verdict management"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 2,
+  "obj": "2.7",
+  "why": "Stitching combines network and endpoint context for the same activity."
+ },
+ {
+  "n": 80,
+  "text": "What does the schema of a dataset describe?",
+  "opts": {
+   "a": "The playbooks attached to it",
+   "b": "The fields and their data types",
+   "c": "The list of analysts",
+   "d": "The retention policy of the tenant"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 4,
+  "obj": "4.4.2",
+  "why": "Schema defines field names and types."
+ },
+ {
+  "n": 81,
+  "text": "Which artifact reveals the search terms a user typed into the Windows Explorer search box?",
+  "opts": {
+   "a": "PSReadLine",
+   "b": "User access logging",
+   "c": "Prefetch",
+   "d": "WordWheelQuery"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 2,
+  "obj": "2.2.1",
+  "why": "WordWheelQuery stores Explorer search terms and can show what an attacker was looking for."
+ },
+ {
+  "n": 82,
+  "text": "A vendor installer hash is wrongly flagged Bad. Which process corrects this at scale?",
+  "opts": {
+   "a": "Disable all prevention rules",
+   "b": "Verdict management to override the verdict",
+   "c": "Delete endpoint records",
+   "d": "Lower the incident score"
+  },
+  "ans": [
+   "b"
+  ],
+  "dom": 6,
+  "obj": "6.4",
+  "why": "Verdict management overrides incorrect verdicts."
+ },
+ {
+  "n": 83,
+  "text": "Which profile type defines how the agent responds to threats such as malware and exploits?",
+  "opts": {
+   "a": "Prevention profile",
+   "b": "Asset profile",
+   "c": "Exceptions profile",
+   "d": "Query profile"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 5,
+  "obj": "5.1",
+  "why": "Prevention profiles define protection module behavior."
+ },
+ {
+  "n": 84,
+  "text": "A phishing response flow is needed in several playbooks and changes often. What is the best design?",
+  "opts": {
+   "a": "Build it once as a sub-playbook and call it from each parent playbook",
+   "b": "Make it a scheduled query",
+   "c": "Copy the tasks into each playbook",
+   "d": "Place the tasks under a section header"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 3,
+  "obj": "3.2.2",
+  "why": "Sub-playbooks provide reuse with a single point of maintenance."
+ },
+ {
+  "n": 85,
+  "text": "Why would an analyst use XDM to investigate file operations across multiple device types? (Choose two.)",
+  "opts": {
+   "a": "To display static dashboards",
+   "b": "To convert feeds into IOCs",
+   "c": "To simplify querying across diverse sources",
+   "d": "To query structured data using a uniform schema"
+  },
+  "ans": [
+   "c",
+   "d"
+  ],
+  "dom": 4,
+  "obj": "4.2",
+  "why": "XDM provides a consistent set of fields for cross-source queries."
+ },
+ {
+  "n": 86,
+  "text": "An agent shows Connection Lost. What is the best interpretation?",
+  "opts": {
+   "a": "The agent was uninstalled",
+   "b": "The prevention profile is invalid",
+   "c": "The agent has not been in contact for an extended time; check last seen, network path and agent health",
+   "d": "The endpoint is isolated"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 5,
+  "obj": "5.2",
+  "why": "Connection Lost indicates missing heartbeat."
+ },
+ {
+  "n": 87,
+  "text": "Which verdict values can an artifact have?",
+  "opts": {
+   "a": "Allow, Deny",
+   "b": "Alerted, Blocked, Quarantined",
+   "c": "Unknown, Benign, Malicious",
+   "d": "High, Medium, Low"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.2",
+  "why": "Artifact verdicts are Unknown, Benign and Malicious."
+ },
+ {
+  "n": 88,
+  "text": "Which two actions are part of the Threat Response Center workflow? (Choose two.)",
+  "opts": {
+   "a": "Create a BIOC",
+   "b": "Identify affected assets",
+   "c": "Review and remediate exposures",
+   "d": "Schedule an XQL query"
+  },
+  "ans": [
+   "b",
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.7",
+  "why": "The workflow is identify, review, assess, research and remediate."
+ },
+ {
+  "n": 89,
+  "text": "Which query returns the five endpoints with the most process events?",
+  "opts": {
+   "a": "dataset = xdr_data | comp agent_hostname by count() | limit 5",
+   "b": "dataset = xdr_data | filter event_type = ENUM.PROCESS | count by agent_hostname",
+   "c": "dataset = xdr_data | limit 5 | comp count() by agent_hostname",
+   "d": "dataset = xdr_data | filter event_type = ENUM.PROCESS | comp count() as c by agent_hostname | sort desc c | limit 5"
+  },
+  "ans": [
+   "d"
+  ],
+  "dom": 4,
+  "obj": "4.3",
+  "why": "comp aggregates, sort orders, and limit trims the result."
+ },
+ {
+  "n": 90,
+  "text": "Which endpoint menu option shows actions previously performed on an endpoint such as isolation or scans?",
+  "opts": {
+   "a": "View Actions",
+   "b": "View Endpoint Policy",
+   "c": "View Profiles",
+   "d": "View Incidents"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 5,
+  "obj": "5.3",
+  "why": "View Actions lists past response actions."
+ },
+ {
+  "n": 91,
+  "text": "Which native response action stops a running malicious process on an endpoint directly from Cortex XSIAM?",
+  "opts": {
+   "a": "Terminate process",
+   "b": "Create an indicator exception",
+   "c": "Star the alert",
+   "d": "Export the dataset"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 2,
+  "obj": "2.4",
+  "why": "Terminate is a native response action available on endpoint alerts."
+ },
+ {
+  "n": 92,
+  "text": "The Threat Response Center shows 12 exposed hosts, 3 internet-facing and unpatched. Which prioritization is best?",
+  "opts": {
+   "a": "Remediate alphabetically",
+   "b": "Wait for an alert",
+   "c": "Remediate the 3 internet-facing unpatched hosts first",
+   "d": "Mark the CVE as Good"
+  },
+  "ans": [
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.7",
+  "why": "Risk drives priority."
+ },
+ {
+  "n": 93,
+  "text": "What is the difference between prevention and detection indicator rules?",
+  "opts": {
+   "a": "Prevention blocks the artifact, whereas detection only alerts",
+   "b": "Both only apply to IP addresses",
+   "c": "Prevention alerts, detection blocks",
+   "d": "Neither can be applied to hashes"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 6,
+  "obj": "6.3",
+  "why": "Prevention takes blocking action."
+ },
+ {
+  "n": 94,
+  "text": "A playbook task errored because of a timeout and the analyst cannot edit playbooks. What is the practical recovery step?",
+  "opts": {
+   "a": "Open the Work Plan and re-run the failed task",
+   "b": "Re-ingest the alert",
+   "c": "Delete the incident",
+   "d": "Resolve the incident as False Positive"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 3,
+  "obj": "3.2.3",
+  "why": "Failed tasks can be re-run from the Work Plan without editing the playbook."
+ },
+ {
+  "n": 95,
+  "text": "A user signs in from a first-seen country, then changes MFA settings, then creates a mailbox forwarding rule. Which two responses best fit a probable identity compromise? (Choose two.)",
+  "opts": {
+   "a": "Revoke the user's active sessions",
+   "b": "Allow list the country in the prevention profile",
+   "c": "Force a credential reset and review the user's recent authentications",
+   "d": "Run a malware scan on every endpoint"
+  },
+  "ans": [
+   "a",
+   "c"
+  ],
+  "dom": 2,
+  "obj": "2.2.2",
+  "why": "The pattern points to account takeover, so address the identity first."
+ },
+ {
+  "n": 96,
+  "text": "Which feature offers syntax assistance and autocomplete when writing XQL?",
+  "opts": {
+   "a": "XQL Helper",
+   "b": "Asset inventory",
+   "c": "Verdict management",
+   "d": "Scheduled queries"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 4,
+  "obj": "4.5.2",
+  "why": "XQL Helper assists with query construction."
+ },
+ {
+  "n": 97,
+  "text": "Which two options can be used to import indicators? (Choose two.)",
+  "opts": {
+   "a": "Use Live Terminal",
+   "b": "Upload a file",
+   "c": "Configure a feed integration",
+   "d": "Create a correlation rule"
+  },
+  "ans": [
+   "b",
+   "c"
+  ],
+  "dom": 6,
+  "obj": "6.1",
+  "why": "Indicators come from files and feeds."
+ },
+ {
+  "n": 98,
+  "text": "A CISO wants alerts on critical servers flagged in the queue and incidents containing them ranked higher. Which two configurations meet this request? (Choose two.)",
+  "opts": {
+   "a": "Edit the severity field inside the raw log source",
+   "b": "Create an alert starring rule that matches the critical servers",
+   "c": "Create a custom incident scoring rule that raises the score for incidents involving those servers",
+   "d": "Disable the BIOC rules that fire on those servers"
+  },
+  "ans": [
+   "b",
+   "c"
+  ],
+  "dom": 1,
+  "obj": "1.3",
+  "why": "Starring flags and scoring ranks. Disabling detections or editing raw logs reduces visibility instead."
+ },
+ {
+  "n": 99,
+  "text": "Which capability allows an analyst to run several commands interactively on one host?",
+  "opts": {
+   "a": "Live Terminal",
+   "b": "Indicator import",
+   "c": "Alert exclusion",
+   "d": "Scheduled query"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 5,
+  "obj": "5.4.1",
+  "why": "Live Terminal provides an interactive shell session."
+ },
+ {
+  "n": 100,
+  "text": "A partner sends a daily CSV of suspicious domains. What is the best way to make them available to detection rules?",
+  "opts": {
+   "a": "Import the file as indicators with a reputation and expiration",
+   "b": "Create a BIOC for each domain",
+   "c": "Paste into a playbook description",
+   "d": "Add to alert starring"
+  },
+  "ans": [
+   "a"
+  ],
+  "dom": 6,
+  "obj": "6.1",
+  "why": "Indicator import supports reputation and expiration."
+ }
+]

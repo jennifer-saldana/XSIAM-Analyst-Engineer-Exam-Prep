@@ -37,7 +37,7 @@ Tags: **[V]** verified against current Cortex XSIAM docs this session. **[K]** p
 ## Top 10 Exam Traps
 
 1. **Disconnected vs Connection Lost vs Uninstalled**: short gap, long gap, removed.
-2. **100 endpoints (scan) vs 10 endpoints (file retrieval)** and **200 MB (terminal download) vs 500 MB (retrieval total)**.
+2. **100 endpoints (malware scan) vs 10 endpoints (file retrieval)** and **200 MB (terminal download) vs 500 MB (retrieval total)**.
 3. **Isolation does not cut the tenant connection**; it also does not uninstall or pause the agent.
 4. **Pause ≠ isolation**: pause removes prevention but keeps network; isolation removes network but keeps prevention.
 5. **Pause has no timer.** It lasts until resumed.
@@ -51,22 +51,22 @@ Tags: **[V]** verified against current Cortex XSIAM docs this session. **[K]** p
 
 ## Commonly Confused Concepts
 
-| Pair | Quick distinction |
-|---|---|
-| Profile vs policy rule | Settings vs assignment |
-| Prevention policy vs Extensions policy | Core protection vs optional controls (device control, host firewall) [K] |
-| Exception vs disabling module | One item vs broad protection removal |
-| Static vs dynamic group | Manual vs criteria-based |
-| Disconnected vs Connection Lost | Short vs long no-contact window |
-| Last Seen vs heartbeat | Last status change vs check-in |
-| Content Outdated vs Offline | Old content vs unreachable endpoint |
-| Isolation vs pause protection | Network off vs prevention off |
-| Isolation vs firewall block | On-host via agent vs on network device |
-| Live Terminal vs file retrieval | Interactive (≤ 200 MB) vs tracked action (20 files, 500 MB, 10 endpoints) |
-| Scan vs search and destroy | Report vs delete |
-| System vs periodic vs custom scan | Console on demand / policy scheduled / end user |
-| Endpoint action vs playbook | Single operator action vs automated multi-step workflow that calls actions |
-| Disabled capability vs RBAC | Agent-level for everyone vs role-level per user |
+| Pair                                   | Quick distinction                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------- |
+| Profile vs policy rule                 | Settings vs assignment                                                     |
+| Prevention policy vs Extensions policy | Core protection vs optional controls (device control, host firewall) [K]   |
+| Exception vs disabling module          | One item vs broad protection removal                                       |
+| Static vs dynamic group                | Manual vs criteria-based                                                   |
+| Disconnected vs Connection Lost        | Short vs long no-contact window                                            |
+| Last Seen vs heartbeat                 | Last status change vs check-in                                             |
+| Content Outdated vs Offline            | Old content vs unreachable endpoint                                        |
+| Isolation vs pause protection          | Network off vs prevention off                                              |
+| Isolation vs firewall block            | On-host via agent vs on network device                                     |
+| Live Terminal vs file retrieval        | Interactive (≤ 200 MB) vs tracked action (20 files, 500 MB, 10 endpoints) |
+| Scan vs search and destroy             | Report vs delete                                                           |
+| System vs periodic vs custom scan      | Console on demand / policy scheduled / end user                            |
+| Endpoint action vs playbook            | Single operator action vs automated multi-step workflow that calls actions |
+| Disabled capability vs RBAC            | Agent-level for everyone vs role-level per user                            |
 
 ---
 
@@ -86,40 +86,41 @@ Tags: **[V]** verified against current Cortex XSIAM docs this session. **[K]** p
 
 ### A. Profiles and policy [K]
 
-| Item | Role |
-|---|---|
-| Malware profile | Malware modules, modes, periodic full scan [V for periodic scan] |
-| Exploit profile | Exploit protection modules |
-| Restrictions profile | Where/how executables run |
-| Agent Settings profile | Agent behavior, isolation allow list [V] |
-| Exceptions profile | Allow trusted items |
-| Extension profiles | Device Control, Host Firewall |
-| Policy rule | Assigns profiles to groups; **first match wins** |
-| Groups | Static (manual) / dynamic (criteria) |
+| Item                   | Role                                                             |
+| ---------------------- | ---------------------------------------------------------------- |
+| Malware profile        | Malware modules, modes, periodic full scan [V for periodic scan] |
+| Exploit profile        | Exploit protection modules                                       |
+| Restrictions profile   | Where/how executables run                                        |
+| Agent Settings profile | Agent behavior, isolation allow list [V]                         |
+| Exceptions profile     | Allow trusted items                                              |
+| Extension profiles     | Device Control, Host Firewall                                    |
+| Policy rule            | Assigns profiles to groups; **first match wins**           |
+| Groups                 | Static (manual) / dynamic (criteria)                             |
 
 ### B. Agent status [V]
 
-| Status | Rule of thumb |
-|---|---|
-| Connected | Checked in ≤ 10 min (3 h mobile) |
-| Disconnected | Missed window (10 min–30 days standard; 10–90 min VDI) |
-| Connection Lost | 30–180 days standard; 90 min–6 h VDI |
-| VDI Pending Log-on | Non-persistent VDI waiting for logon |
-| Uninstalled | Agent removed |
+| Status             | Rule of thumb                                            |
+| ------------------ | -------------------------------------------------------- |
+| Connected          | Checked in ≤ 10 min (3 h mobile)                        |
+| Disconnected       | Missed window (10 min–30 days standard; 10–90 min VDI) |
+| Connection Lost    | 30–180 days standard; 90 min–6 h VDI                   |
+| VDI Pending Log-on | Non-persistent VDI waiting for logon                     |
+| Uninstalled        | Agent removed                                            |
 
 Content Status: Up to Date / Waiting for Update / Outdated / Offline (every 30 min).
 
 ### C. Response actions at a glance [V]
 
-| Action | Key limits and facts | Starts |
-|---|---|---|
-| **Live Terminal** | Files, processes, commands, Python; ≤ 200 MB down, ≤ 40 MB up; no network drives; non-persistent commands; no iOS; session report | Session connects (minutes) |
-| **Isolation** | Keeps XSIAM, DNS (+DHCP/HTTPS root); blocks IP file storage; upgrades disabled; VDI/Linux allow list; cancel via Isolated Endpoints | Next heartbeat |
-| **Malware scan** | ≤ 100 endpoints; not Cloud Optimized; system/periodic/custom; reports only | Next heartbeat |
-| **File retrieval** | 20 files / 500 MB / 10 endpoints; paths; 30-day storage; pending-only cancel | Next heartbeat |
-| **Pause protection** | Prevention off, telemetry on, no timer, agent 7.7+, audit comment | Via action |
+| Action                     | Key limits and facts                                                                                                                | Starts                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| **Live Terminal**    | Files, processes, commands, Python; ≤ 200 MB down, ≤ 40 MB up; no network drives; non-persistent commands; no iOS; session report | Session connects (minutes) |
+| **Isolation**        | Keeps XSIAM, DNS (+DHCP/HTTPS root); blocks IP file storage; upgrades disabled; VDI/Linux allow list; cancel via Isolated Endpoints | Next heartbeat             |
+| **Malware scan**     | ≤ 100 endpoints; not Cloud Optimized; system/periodic/custom; reports only                                                         | Next heartbeat             |
+| **File retrieval**   | 20 files / 500 MB / 10 endpoints; paths; 30-day storage; pending-only cancel                                                        | Next heartbeat             |
+| **Pause protection** | Prevention off, telemetry on, no timer, agent 7.7+, audit comment                                                                   | Via action                 |
 
 ### D. Paths [V unless noted]
+
 * Endpoints: **Inventory → Endpoints → All Endpoints**; right-click for **Security operations** and **Endpoint Control**.
 * Policies: **Inventory → Endpoints → Policy Management** [sub-pages K].
 * Actions: **Investigation & Response → Response → Action Center** (New/Create Action; Isolated Endpoints).
@@ -142,17 +143,18 @@ Need to...
 
 ### F. Troubleshooting
 
-| Symptom | Check |
-|---|---|
-| Detected but not blocked | Mode (Report), rule order, group membership, paused? |
-| Policy change not applied | Endpoint status, content, heartbeat |
-| Action pending | Endpoint Disconnected? |
-| Terminal greyed out | Active? Supported OS/version? Disabled? Role? |
-| Scan unavailable | Cloud Optimized agent? Inactive endpoint? |
-| Retrieval error on Linux | Environment variable in path |
-| Isolated VDI/Linux host breaks apps | Allow list in agent settings profile |
+| Symptom                             | Check                                                |
+| ----------------------------------- | ---------------------------------------------------- |
+| Detected but not blocked            | Mode (Report), rule order, group membership, paused? |
+| Policy change not applied           | Endpoint status, content, heartbeat                  |
+| Action pending                      | Endpoint Disconnected?                               |
+| Terminal greyed out                 | Active? Supported OS/version? Disabled? Role?        |
+| Scan unavailable                    | Cloud Optimized agent? Inactive endpoint?            |
+| Retrieval error on Linux            | Environment variable in path                         |
+| Isolated VDI/Linux host breaks apps | Allow list in agent settings profile                 |
 
 ### G. Mnemonics
+
 * **PRO-GO:** Profiles, Groups, Order.
 * **C-D-L-U-V:** Connected, Disconnected, Lost, Uninstalled, VDI.
 * **FPCP:** Files, Processes, Commands, Python (Live Terminal).

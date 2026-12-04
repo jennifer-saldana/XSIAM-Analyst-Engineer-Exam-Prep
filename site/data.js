@@ -182,6 +182,18 @@ window.STUDY_DATA = {
 | limit 20`
         },
         {
+          h: "Data sources and ingestion: Broker VM (4.4.3)",
+          items: [
+            "The Broker VM is a virtual machine you deploy on-prem (or in your own cloud) to collect data and relay it to XSIAM. It is how most on-prem and third-party logs get in without a Cortex agent.",
+            "It runs applets (modules), for example the Syslog Collector (firewalls, proxies, network devices), Windows Event Collector, Netflow collector, Kafka and database collectors, and a Files and Folders collector. It can also act as an Agent Proxy for endpoints that cannot reach the cloud directly.",
+            "Ingested third-party data lands in a raw dataset named <Vendor>_<Product>_raw (for example cisco_asa_raw). You query it with dataset = <name>, or with datamodel dataset = <name> once a data modeling rule maps it to XDM.",
+            "Other ingestion paths: HTTP collector, cloud collectors and integrations (AWS, Azure, GCP, SaaS, identity), and Marketplace content packs that bundle parsers, rules and dashboards.",
+            "Broker VM vs agent: the agent is endpoint software that sends endpoint telemetry (xdr_data). The Broker VM is a collection appliance for other log sources.",
+            "Missing data checklist: is the source onboarded, is the Broker VM connected and healthy (Settings > Configurations > Data Broker > Broker VMs), is the dataset name right, is the time range wide enough, is the dataset restricted for your role.",
+            "Note: the official datasheet blueprint lists 'data sources' (4.4.3) but does not name Broker VM. It is background knowledge that explains where datasets come from."
+          ]
+        },
+        {
           h: "XQL options (4.5)",
           items: [
             "Query Library: saved and predefined queries you can reuse, organize and share.",
@@ -334,6 +346,12 @@ window.STUDY_DATA = {
     { d: 4, q: "Which stage creates or changes a field?", a: "alter." },
     { d: 4, q: "Which operator tests membership in a CIDR range?", a: "incidr." },
     { d: 4, q: "Name three XQL data source types.", a: "dataset (raw data, e.g. xdr_data), datamodel dataset (XDM), preset (predefined views, e.g. xdr_process). Lookups are another." },
+    { d: 4, q: "What is a Broker VM?", a: "A virtual machine deployed on-prem or in your own cloud that collects logs and relays them to XSIAM. It runs applets such as the Syslog Collector." },
+    { d: 4, q: "Which Broker VM applet ingests firewall and network device logs?", a: "The Syslog Collector." },
+    { d: 4, q: "How do the Cortex agent and the Broker VM differ?", a: "The agent is endpoint software sending endpoint telemetry (xdr_data). The Broker VM is a collection appliance for other sources such as syslog." },
+    { d: 4, q: "What is the dataset naming convention for ingested third-party data?", a: "<Vendor>_<Product>_raw, for example cisco_asa_raw." },
+    { d: 4, q: "Where do you check Broker VM status?", a: "Settings > Configurations > Data Broker > Broker VMs." },
+    { d: 4, q: "Name ingestion paths for third-party logs besides the Broker VM.", a: "HTTP collector, cloud collectors and integrations, and Marketplace content packs." },
     { d: 4, q: "What is the Query Library?", a: "A collection of saved and predefined queries you can reuse and share." },
     { d: 4, q: "What is the XQL Helper?", a: "A tool that assists with building XQL queries and syntax." },
     { d: 4, q: "What are scheduled queries?", a: "Saved queries that run automatically at set intervals." },
@@ -404,6 +422,10 @@ window.STUDY_DATA = {
     { d: 4, q: "Which resource holds saved and predefined queries you can reuse?", options: ["Query Library", "Work Plan", "Action Center", "Asset inventory"], answer: 0, why: "The Query Library stores reusable queries." },
     { d: 4, q: "Which query returns the 10 hosts with the most process events?", options: ["dataset = xdr_data | filter event_type = ENUM.PROCESS | comp count() as c by agent_hostname | sort desc c | limit 10", "dataset = xdr_data | alter c = 10", "dataset = xdr_data | fields agent_hostname | limit 10", "preset = hosts | count"], answer: 0, why: "Filter, aggregate by host, sort descending, then limit." },
     { d: 4, q: "Which stage would you use to create a lowercase copy of a command-line field?", options: ["dedup", "bin", "alter", "union"], answer: 2, why: "alter creates or modifies fields, e.g. alter x = lowercase(field)." },
+    { d: 4, q: "Your organization wants syslog from an on-prem firewall in XSIAM. Which component collects it?", options: ["Cortex agent", "Broker VM Syslog Collector", "Playground", "Scheduled query"], answer: 1, why: "The Broker VM's Syslog Collector applet receives syslog and forwards it to XSIAM." },
+    { d: 4, q: "Third-party logs ingested through a Broker VM typically land in which kind of dataset?", options: ["xdr_data", "<Vendor>_<Product>_raw", "A lookup", "A preset"], answer: 1, why: "Ingestion creates raw datasets named <Vendor>_<Product>_raw." },
+    { d: 4, q: "An analyst finds no events from a syslog source. Which is a sensible first check?", options: ["Rewrite the correlation rule", "Confirm the Broker VM is connected and the source is onboarded", "Delete the dataset", "Raise the incident score"], answer: 1, why: "Missing data is usually an onboarding or collector health problem." },
+    { d: 4, q: "What is the main difference between the Cortex agent and a Broker VM?", options: ["The agent runs on endpoints, the Broker VM collects other log sources", "They are the same", "The Broker VM replaces XDM", "The agent only handles syslog"], answer: 0, why: "Agent = endpoint telemetry. Broker VM = collection appliance for other sources." },
     // Domain 5
     { d: 5, q: "Two policy rules match an endpoint. Which applies?", options: ["The last one", "Both, merged", "The first matching rule from the top", "The newest rule"], answer: 2, why: "Policy rules are evaluated top-down; the first match applies." },
     { d: 5, q: "After isolating an endpoint, what communication is still allowed?", options: ["All web traffic", "SMB file shares", "Communication with the Cortex tenant", "None"], answer: 2, why: "Isolation keeps the agent connected to the tenant." },

@@ -1,0 +1,704 @@
+#1 D2 2.2.1 ANS=a,d
+Which two artifacts help identify persistence mechanisms on a host? (Choose two.)
+  a* Registry Run keys
+  b  Browser bookmarks
+  c  Font cache files
+  d* Scheduled tasks
+  WHY: Run keys and scheduled tasks are common persistence locations.
+#2 D3 3.2.1 ANS=b
+A playbook must pause until an analyst approves a block action. Which task type fits?
+  a  Conditional task
+  b* Manual task
+  c  Sub-playbook
+  d  Section header
+  WHY: A manual task waits for analyst completion.
+#3 D1 1.1 ANS=b,d
+Which two statements about analytics alerts are true? (Choose two.)
+  a  They are produced only when a hash matches a threat intelligence feed.
+  b* They can carry MITRE ATT&CK tactic and technique information to help the analyst understand the behavior.
+  c  They require the analyst to author an XQL query and schedule it.
+  d* They depend on the platform having enough ingested history to build a baseline before deviations can be flagged.
+  WHY: Analytics detections are baseline driven and mapped to ATT&CK. Hash matching is IOC logic and scheduled XQL is a correlation rule.
+#4 D1 1.4.3 ANS=a,c
+Which two items can a BIOC rule describe? (Choose two.)
+  a* A process execution with a specific command-line pattern
+  b  A single known-bad hash taken from a threat feed
+  c* A registry modification pattern
+  d  The frequency of failed analyst logins to the console
+  WHY: BIOCs describe behaviors such as process, registry, file and network patterns. Known-bad atomic values are IOCs.
+#5 D3 3.2.2 ANS=c
+How is data passed between a parent playbook and a sub-playbook?
+  a  Through endpoint profiles
+  b  Through an IOC rule
+  c* Through the sub-playbook's inputs and outputs
+  d  Through the Query Library
+  WHY: Inputs and outputs define the interface of the sub-playbook.
+#6 D2 2.2.3 ANS=b
+The causality chain shows chrome.exe launching cmd.exe, which launches powershell.exe that downloads a file. What is the best next investigative step?
+  a  Delete the user's mailbox
+  b* Investigate what the user browsed or downloaded that caused chrome.exe to spawn the shell
+  c  Ignore it because browsers never spawn shells maliciously
+  d  Reboot the endpoint and close the alert
+  WHY: A browser spawning a shell is unusual; trace the origin of the chain.
+#7 D1 1.4.2 ANS=d
+Behavioral Threat Protection on an endpoint blocks a malicious process chain. Which alert source raises the resulting alert?
+  a  XDR IOC
+  b  Correlation rule
+  c  Attack Surface rule
+  d* XDR Agent
+  WHY: Alerts from agent prevention modules such as BTP, malware and exploit protection come from the XDR Agent source.
+#8 D6 6.8 ANS=a,c
+An asset is flagged for an exposed RDP port. Which two steps follow? (Choose two.)
+  a* Assess the rule results to confirm the issue is resolved
+  b  Trigger an endpoint scan
+  c* Review the asset owner and remediate the exposure
+  d  Delete the asset from inventory
+  WHY: Remediate and revalidate.
+#9 D6 6.2 ANS=c
+A domain is Suspicious in one source and Bad in another. Which step best supports validation?
+  a  Always take the lower score
+  b  Delete both
+  c* Review source reliability and related indicators, then set the verdict deliberately
+  d  Average the scores
+  WHY: Validate rather than automatically choosing.
+#10 D2 2.3 ANS=b
+An analyst confirms ransomware is encrypting files on a file server. What is the best first containment action?
+  a  Add the server to an exceptions profile
+  b* Isolate the endpoint from the network
+  c  Resolve the incident as Known Issue
+  d  Wait for the scheduled query to run
+  WHY: Isolation limits spread while the investigation continues.
+#11 D1 1.2.1 ANS=c
+What is the primary purpose of the incident score in Cortex XSIAM?
+  a  To determine which endpoint group the incident belongs to
+  b  To set the retention period of the incident
+  c* To help analysts prioritize which incidents to work first
+  d  To decide which playbook version is used
+  WHY: The score ranks incidents so the queue can be worked in priority order.
+#12 D2 2.2.2 ANS=a
+What does ITDR help an analyst determine?
+  a* Whether an identity is behaving anomalously or may be compromised, based on identity activity such as authentications and access
+  b  Whether an endpoint has a missing antivirus signature
+  c  Which firewall rule is the oldest
+  d  Which playbook has the most tasks
+  WHY: ITDR focuses on identity-based threats and risky identity behavior.
+#13 D4 4.1 ANS=b
+In the XDM field xdm.source.ipv4, what does the field represent?
+  a  The IPv4 address of the target
+  b* The IPv4 address of the source of the event
+  c  The IPv4 address of the XSIAM tenant
+  d  The IPv4 address of the analyst
+  WHY: The path indicates the source side of the event and the IPv4 attribute.
+#14 D4 4.5.3 ANS=a
+Why would an analyst schedule an XQL query?
+  a* To run the query at defined intervals and review the results later
+  b  To change a profile
+  c  To resolve an incident
+  d  To isolate an endpoint
+  WHY: Scheduled queries run automatically on a cadence.
+#15 D3 3.1 ANS=b
+A phishing playbook should start without analyst action when a qualifying alert arrives. What makes this possible?
+  a  Starring the alert
+  b* A configured playbook trigger whose conditions match the alert
+  c  Adding the playbook to the Query Library
+  d  Resolving the incident
+  WHY: Triggers start playbooks automatically when conditions match; otherwise they run manually.
+#16 D3 3.2.1 ANS=a
+What is the purpose of a section header in a playbook?
+  a* To organize and label groups of tasks
+  b  To store data in context
+  c  To execute commands
+  d  To pause for analyst input
+  WHY: Section headers do not execute anything; they group tasks.
+#17 D6 6.1 ANS=d
+A feed's indicators expire after 7 days but the campaign lasts months. What is the right response?
+  a  Disable expiration for all indicators
+  b  Convert them to BIOCs
+  c  Delete the feed
+  d* Adjust expiration or refresh the indicators
+  WHY: Manage expiration to keep intelligence current.
+#18 D2 2.6 ANS=a
+Where in an incident can an analyst see a consolidated list of related assets and artifacts such as hosts, users and indicators?
+  a* Key Assets & Artifacts
+  b  Query Library
+  c  Endpoint Profiles
+  d  Attack Surface Rules
+  WHY: Key Assets & Artifacts summarizes the entities tied to the incident.
+#19 D1 1.2.1 ANS=d
+A SOC wants incidents involving the finance database servers to rank above other incidents of similar alert severity, without editing the alert severities. What is the best approach?
+  a  Create an IOC rule for the server hostnames
+  b  Lower the severity of all other alerts to Low
+  c  Add the servers to an exceptions profile
+  d* Create a custom incident scoring rule that raises the score when the incident involves those hosts
+  WHY: Custom scoring changes incident ranking without touching alert severity. The other choices do not influence ranking.
+#20 D2 2.2.4 ANS=a
+Which view best shows the order in which alerts across several hosts occurred during an incident?
+  a* The incident timeline
+  b  The playground
+  c  The asset inventory
+  d  The query library
+  WHY: The timeline shows chronological events and alerts across the lifespan of an incident.
+#21 D6 6.2 ANS=b
+DBotScore values are 3 for an IP, 1 for a domain, and 0 for a hash. What is the interpretation?
+  a  The hash is benign
+  b* IP is Bad, domain is Good, hash is Unknown
+  c  The domain is Suspicious
+  d  All three are malicious
+  WHY: 0 Unknown, 1 Good, 2 Suspicious, 3 Bad.
+#22 D2 2.2.1 ANS=a
+Which forensic artifact records commands typed in an interactive PowerShell session by an attacker?
+  a* PSReadLine history
+  b  Prefetch
+  c  WordWheelQuery
+  d  Shimcache
+  WHY: PSReadLine stores PowerShell command history; Prefetch and Shimcache show execution; WordWheelQuery stores Explorer searches.
+#23 D1 1.2.3 ANS=c,d
+Which two benefits do featured fields provide to an analyst? (Choose two.)
+  a  They replace the need for any XQL querying during an investigation.
+  b  They automatically block the featured value on every endpoint.
+  c* Important attributes such as host and user are shown prominently without opening each alert.
+  d* Key entities are consolidated across the alerts of an incident so scope is visible at a glance.
+  WHY: Featured fields surface key attributes. They do not take response actions or replace XQL.
+#24 D3 3.1 ANS=d
+A critical ransomware alert fired, but an expected playbook did not run. What is the most likely cause?
+  a  The endpoint was in the Finance group
+  b  The incident score was above 90
+  c  The alert used a featured field
+  d* No playbook trigger was configured for that alert type
+  WHY: Without a matching trigger the playbook is not started automatically.
+#25 D1 1.4.4 ANS=b,d
+Which two values can be used as an XDR IOC? (Choose two.)
+  a  A multi-stage behavioral sequence
+  b* A domain name
+  c  A parent and child process tree pattern
+  d* A file hash
+  WHY: IOCs are static atomic artifacts (hashes, IPs, domains, paths and so on). Behavioral sequences are BIOCs.
+#26 D3 3.3 ANS=c,d
+Why would an analyst test a new playbook command in the playground? (Choose two.)
+  a  To raise the incident score
+  b  To approve a block action
+  c* To avoid affecting live incidents
+  d* To simulate and debug the command's output
+  WHY: The playground isolates testing from production incidents.
+#27 D1 1.2.2 ANS=d
+An alert starring configuration is saved today. What happens to incidents that already existed before the configuration was saved?
+  a  They are deleted and recreated so the rule can apply
+  b  They are starred only if their severity is Critical
+  c  They are all starred within 24 hours
+  d* They are not starred, because the configuration is applied to newly created alerts
+  WHY: Starring is evaluated when alerts are created; it is not retroactive.
+#28 D2 2.7 ANS=d
+Which statement correctly differentiates alert grouping from data stitching?
+  a  Alert grouping is manual and data stitching is performed by a playbook.
+  b  Alert grouping merges firewall and endpoint fields, and data stitching combines alerts into incidents.
+  c  Both are the same feature and are only used for endpoint events.
+  d* Alert grouping combines related alerts into an incident; data stitching enriches or combines events from different sources into a single richer event.
+  WHY: Grouping works at the alert-to-incident level; stitching works at the event-enrichment level.
+#29 D2 2.5 ANS=a,b
+A threat feed delivers new IOCs. Which two steps validate whether they exist in your environment? (Choose two.)
+  a* Review existing alerts and incidents that contain those artifacts
+  b* Search relevant datasets in XQL for the IOC values
+  c  Disable all correlation rules
+  d  Delete all existing alerts first
+  WHY: Validation searches telemetry and existing detections.
+#30 D4 4.4.1 ANS=d
+An analyst writes dataset = xdr_data | limit 100 | filter agent_hostname = "WS-01" and gets few rows. Why?
+  a  XQL ignores a filter after limit
+  b  The time range must be set in the query
+  c  filter and limit cannot be combined
+  d* The pipeline runs in order, so limit truncated the data before the filter was applied
+  WHY: Each stage processes the output of the previous stage.
+#31 D5 5.4.1 ANS=b,d
+Which two actions can be performed from Live Terminal? (Choose two.)
+  a  Edit XDM mappings
+  b* List and terminate processes
+  c  Create IOC rules
+  d* Run commands on the endpoint
+  WHY: Live Terminal supports command execution and process management.
+#32 D5 5.4.3 ANS=c
+Which action checks an endpoint on demand for malware?
+  a  IOC import
+  b  Alert starring
+  c* Malware scan
+  d  XQL Helper
+  WHY: A malware scan can be initiated from the endpoint actions.
+#33 D6 6.3 ANS=b,c
+Which two artifact types can be used in indicator rules? (Choose two.)
+  a  Playbook task
+  b* File hash
+  c* IP address
+  d  Endpoint profile
+  WHY: Hashes and IPs are atomic indicators.
+#34 D3 3.3 ANS=b
+What is the main purpose of the playground?
+  a  To manage endpoint profiles
+  b* To test commands, scripts and logic in a safe space not tied to a live incident
+  c  To build dashboards
+  d  To import indicators
+  WHY: The playground is a sandbox for testing.
+#35 D6 6.4 ANS=a
+Why add a trusted indicator to an exclusion instead of removing it from a feed?
+  a* The feed stays intact while the known-good item stops generating verdicts or alerts
+  b  Feeds cannot be edited
+  c  Exclusions delete from other sources
+  d  Exclusions raise reputation
+  WHY: Exclusions are targeted.
+#36 D3 3.2.3 ANS=c
+An enrichment task occasionally times out, but the playbook should keep running. Which task setting fits best?
+  a  Move the task into a section header
+  b  Delete the task
+  c* Configure error handling to continue on error, optionally with retries
+  d  Set the task to stop on error
+  WHY: Continue-on-error keeps the playbook going and the failure remains visible.
+#37 D3 3.1 ANS=a,d
+Which two actions suit an automated ransomware response playbook? (Choose two.)
+  a* Isolate the endpoint
+  b  Delete the incident
+  c  Encrypt the dataset
+  d* Add the file hash to the block list
+  WHY: These are containment actions appropriate for automation.
+#38 D6 6.5 ANS=c
+An IP indicator is linked to a malware family and a campaign. How does this help?
+  a  They replace expiration
+  b  They isolate hosts automatically
+  c* The relationships let the analyst pivot to related indicators and assess impact
+  d  They set the incident score
+  WHY: Relationships provide context.
+#39 D1 1.1 ANS=b
+Which alert type is generated by comparing current activity against a baseline learned from previously ingested data?
+  a  IOC alert
+  b* Analytics alert
+  c  Correlation rule alert built from a scheduled XQL query
+  d  Agent exploit protection alert
+  WHY: Analytics detectors learn normal behavior and alert on deviations; the other types rely on authored logic, known-bad values, or agent prevention modules.
+#40 D1 1.4.3 ANS=d
+A BIOC fires on three approved jump servers, while the rest of the environment needs full coverage. What is the most precise tuning action?
+  a  Delete the BIOC and recreate it as an IOC
+  b  Disable the BIOC rule
+  c  Lower the severity of the BIOC to Low for all hosts
+  d* Add a BIOC rule exception scoped to those hosts
+  WHY: A scoped exception removes the false positive without reducing coverage elsewhere.
+#41 D3 3.2.1 ANS=a
+Which task type creates a decision tree in a playbook?
+  a* Conditional task
+  b  Standard task
+  c  Manual task
+  d  Section header
+  WHY: Conditional tasks branch based on conditions.
+#42 D5 5.2 ANS=a,b
+Which two checks confirm an agent's operational status? (Choose two.)
+  a* Review recent agent check-in status
+  b* Review the last seen timestamp
+  c  Review the attack surface rules
+  d  Review the asset inventory tags
+  WHY: Operational status relies on check-in data.
+#43 D5 5.3 ANS=a
+Which source best monitors processes and network connections an endpoint made last Tuesday?
+  a* Endpoint telemetry queried over that time range
+  b  The asset inventory
+  c  The Action Center
+  d  Incident domains
+  WHY: Telemetry holds historical activity.
+#44 D4 4.4.1 ANS=d
+How are stages in an XQL query separated?
+  a  By a comma
+  b  By a semicolon
+  c  By a newline only
+  d* By the pipe symbol
+  WHY: XQL stages are separated by pipes.
+#45 D4 4.4.3 ANS=a
+Which dataset should be searched for Palo Alto Networks NGFW traffic logs?
+  a* panw_ngfw_traffic_raw
+  b  endpoints
+  c  xdr_data
+  d  ngfw_all
+  WHY: The NGFW traffic dataset is panw_ngfw_traffic_raw.
+#46 D4 4.5.1 ANS=b
+How can an analyst reuse and share a useful query with the team?
+  a  Email the raw log
+  b* Save it to the Query Library and enable sharing
+  c  Add it to an IOC rule
+  d  Paste it into the incident description
+  WHY: The Query Library stores personal and shared queries.
+#47 D4 4.3 ANS=b
+Which stage creates a new lowercase field from an existing field in XQL?
+  a  dedup
+  b* alter
+  c  union
+  d  comp
+  WHY: alter creates or modifies fields.
+#48 D5 5.4.2 ANS=b
+What happens when an endpoint is isolated?
+  a  All its files are encrypted
+  b* It can communicate only with Cortex XSIAM and is blocked from other network traffic
+  c  It restarts automatically
+  d  It is removed from inventory
+  WHY: Isolation limits communication to the tenant.
+#49 D1 1.1 ANS=c
+How does an alert from an analyst-authored BIOC rule differ from an analytics alert?
+  a  The BIOC requires a training period, whereas the analytics alert fires immediately.
+  b  The BIOC can only be created by Palo Alto Networks, whereas the analytics alert is analyst authored.
+  c* The BIOC fires on logic your team defined and tuned, whereas the analytics alert fires on deviation from a learned baseline.
+  d  The BIOC fires only on file hashes, whereas the analytics alert fires only on IP addresses.
+  WHY: BIOC logic is authored by the SOC and is deterministic. Analytics logic is baseline driven and delivered with the platform.
+#50 D2 2.2.3 ANS=a
+In the causality view the alerting process is rundll32.exe and the Causality Group Owner (CGO) is winword.exe. What does this indicate?
+  a* The chain started with winword.exe, so the document and its delivery should be investigated
+  b  The CGO is the analyst assigned to the incident
+  c  winword.exe can be ignored because it is only a parent
+  d  rundll32.exe is the root cause because it raised the alert
+  WHY: The CGO is the process that started the causality chain; the alerting process is a descendant.
+#51 D2 2.1 ANS=d
+An analyst finishes remediation of an incident. Which information should be provided when resolving it?
+  a  A Cortex data purge request
+  b  Only a new severity value
+  c  A new playbook name
+  d* A resolution status or reason, along with a comment explaining the outcome
+  WHY: Resolving requires a reason (such as Threat Handled or False Positive) and should include a comment for the audit trail.
+#52 D1 1.4.1 ANS=b
+A correlation rule produces hundreds of identical alerts per hour for the same host. Which setting reduces the noise while keeping the detection active?
+  a  Delete the rule
+  b* Configure alert suppression on the host field for a defined time window
+  c  Change the rule to use the preconfigured field mapping
+  d  Lower the retention of the dataset
+  WHY: Suppression de-duplicates repeated alerts by selected fields within a time period.
+#53 D6 6.6 ANS=a,b
+Which two attributes help prioritize assets in inventory? (Choose two.)
+  a* Asset tags or criticality
+  b* Internet exposure
+  c  Playbook author
+  d  Font settings
+  WHY: Exposure and criticality influence priority.
+#54 D3 3.2.1 ANS=b
+Which description matches a data collection task?
+  a  It evaluates a condition and routes the playbook
+  b* It asks a person for input and the answers are available to later tasks
+  c  It aggregates log data with comp
+  d  It pulls indicators from threat feeds
+  WHY: Data collection gathers information from people.
+#55 D1 1.2.3 ANS=b
+Help desk staff triaging the alert queue want to see the affected username and hostname on every alert without drilling into each one. Which configuration meets this need?
+  a  Create a new incident domain for each user
+  b* Define featured fields for username and hostname
+  c  Enable alert suppression on the correlation rule
+  d  Create an alert starring rule for all alerts
+  WHY: Featured fields highlight selected attributes in the alert and incident views.
+#56 D4 4.2 ANS=b
+An analyst needs one query across a firewall and a cloud proxy both mapped to XDM. Which is the best start?
+  a  preset = xdm | filter target = "198.51.100.5"
+  b* datamodel | filter xdm.target.ipv4 = "198.51.100.5"
+  c  dataset = xdr_data | filter xdm.target.ipv4 = "198.51.100.5"
+  d  dataset = xdm | where ip = "198.51.100.5"
+  WHY: The datamodel stage queries normalized XDM fields.
+#57 D6 6.3 ANS=d
+A SHA256 is confirmed ransomware. The team wants hosts to block it and alert on sightings. Which configuration fits?
+  a  A scheduled query listing the hash
+  b  Mark it Good
+  c  Only a detection rule
+  d* A prevention indicator rule together with detection
+  WHY: Prevention blocks while detection alerts.
+#58 D1 1.2.4 ANS=d
+What do incident domains allow an organization to do?
+  a  Encrypt incident data by category
+  b  Assign endpoint profiles to incident categories
+  c  Merge incidents from different tenants into one
+  d* Categorize incidents (for example Security versus Health) so queues and views can be filtered by category
+  WHY: Domains are a classification used to separate and filter incident types.
+#59 D5 5.1 ANS=a
+An approved tool is blocked on one department's endpoints. What is the most precise fix?
+  a* Add the tool to an exceptions profile and apply it via a policy rule for that department
+  b  Isolate the endpoints
+  c  Uninstall the agent
+  d  Turn off protection fleet-wide
+  WHY: Targeted exceptions keep protection elsewhere.
+#60 D1 1.4.1 ANS=c
+Which statement about correlation rules is correct?
+  a  They can match only a single static file hash.
+  b  They are evaluated only on agents using the local prevention engine.
+  c* They are defined with an XQL query evaluated against ingested data and generate alerts when the query returns results.
+  d  They are produced only by Palo Alto Networks and cannot be authored by customers.
+  WHY: Correlation rules are XQL based, can span data sources, and are customer authored.
+#61 D1 1.3 ANS=d
+A SOC has both an alert starring rule and a custom incident scoring rule for executive laptops. What is the difference in their effect?
+  a  Starring changes the incident score, whereas scoring flags alerts with a star.
+  b  There is no difference; both only change alert severity.
+  c  Starring suppresses matching alerts, whereas scoring deletes them.
+  d* Starring visibly flags matching alerts and their incidents, whereas scoring changes how the incident ranks by score.
+  WHY: Starring is a visual flag; scoring influences priority order. Neither suppresses nor deletes alerts.
+#62 D4 4.3 ANS=a
+Which expression filters out empty values for a field named user in the result table?
+  a* user != null and user != ""
+  b  user != NA
+  c  user not exists
+  d  user = empty
+  WHY: Test for both null and empty strings.
+#63 D2 2.5 ANS=c
+Which approach identifies every endpoint where a known-bad SHA256 executed?
+  a  Open the Attack Surface rules page
+  b  Review the licensing page
+  c* Run an XQL query against process execution events filtered on the hash
+  d  Search the playbook library
+  WHY: Hunting uses telemetry queries across all endpoints.
+#64 D6 6.8 ANS=c
+Which description of attack surface rules is correct?
+  a  They run playbooks
+  b  They group alerts into incidents
+  c* They evaluate assets for exposures or risky configurations and raise attack surface issues
+  d  They block hashes
+  WHY: ASM rules detect exposures.
+#65 D1 1.4.1 ANS=d
+What is the purpose of a drill-down query on a correlation rule?
+  a  To automatically isolate the affected host
+  b  To raise the alert severity to Critical
+  c  To speed up the schedule of the rule
+  d* To let the analyst pivot from the alert to the underlying events that caused the rule to match
+  WHY: The drill-down query retrieves the supporting events for investigation.
+#66 D5 5.1 ANS=b
+Match each endpoint configuration item with its function:
+Item: A) Prevention profile  B) Exceptions profile  C) Policy rule  D) Endpoint group
+Function: 1) Defines protection behavior  2) Allows approved items  3) Links profiles to targets  4) Collects endpoints
+  a  A-4, B-2, C-3, D-1
+  b* A-1, B-2, C-3, D-4
+  c  A-2, B-1, C-3, D-4
+  d  A-1, B-3, C-2, D-4
+  WHY: Profiles define behavior; policy rules link them to endpoint groups.
+#67 D5 5.4.4 ANS=a
+A host is isolated and an analyst needs a suspicious binary. What is true?
+  a* File retrieval can still be requested because isolation preserves communication with the tenant
+  b  Isolation uninstalls the agent
+  c  The file can only be copied via SMB
+  d  Isolation must be cancelled first
+  WHY: Isolation permits agent-to-tenant communication.
+#68 D6 6.6 ANS=b
+The asset inventory shows 30 internet-facing hosts with no agent and not in the CMDB. What is the correct reading?
+  a  They are protected by XDR
+  b* They are unmanaged or unexpected assets to validate, assign owners to and remediate
+  c  They are false positives
+  d  They become incidents automatically
+  WHY: Unmanaged assets require validation.
+#69 D2 2.6 ANS=c
+Where can an analyst review command output and notes related to an incident investigation?
+  a  The Asset Inventory
+  b  The Query Library
+  c* The War Room
+  d  Attack Surface Rules
+  WHY: The War Room records commands, outputs and analyst notes for the incident.
+#70 D2 2.1 ANS=a
+How are incidents typically created in Cortex XSIAM?
+  a* Related alerts are grouped automatically into an incident based on shared attributes
+  b  Every alert becomes its own incident only after an analyst approves it
+  c  Incidents are created only by uploading a CSV
+  d  Incidents are created only when a playbook finishes
+  WHY: Incident creation groups related alerts using shared context rather than waiting for manual approval.
+#71 D2 2.3 ANS=a,d
+Which two actions help analyze a suspicious alert before deciding on a response? (Choose two.)
+  a* Enrich the artifacts in the incident
+  b  Disable the detection rule that fired
+  c  Delete the alert from the queue
+  d* Review the causality chain and timeline
+  WHY: Analysis uses the evidence already collected; disabling rules or deleting alerts removes visibility.
+#72 D6 6.7 ANS=b
+A blog describes an exploited zero-day. Which feature helps identify affected assets and research the threat?
+  a  Alert starring
+  b* Attack Surface Threat Response Center
+  c  Query Library
+  d  Playground
+  WHY: The Threat Response Center tracks emerging threats.
+#73 D1 1.2.4 ANS=a
+Incidents about a disconnected log collector are mixed in with malware incidents in the SOC queue. Which feature lets the SOC focus on security work while a platform team handles the collector issue?
+  a* Incident domains
+  b  Featured fields
+  c  Prevention profiles
+  d  Alert starring
+  WHY: Incident domains (for example Security and Health) classify incidents so queues can be filtered and routed.
+#74 D2 2.4 ANS=c
+Which command from the Core pack isolates an endpoint in a playbook or the CLI?
+  a  !endpoint-lockdown
+  b  !core-quarantine-host
+  c* !core-isolate-endpoint
+  d  !core-disconnect-agent
+  WHY: The Core pack provides core-isolate-endpoint and a corresponding unisolate command.
+#75 D3 3.2.1 ANS=d
+Match each task type with its role:
+Task type: A) Conditional  B) Manual  C) Section header  D) Standard
+Role: 1) Branches based on a condition  2) Waits for analyst action  3) Groups tasks visually  4) Runs a command or automation
+  a  A-4, B-2, C-3, D-1
+  b  A-1, B-3, C-2, D-4
+  c  A-2, B-1, C-3, D-4
+  d* A-1, B-2, C-3, D-4
+  WHY: Conditional branches, manual waits, section headers organize, standard tasks execute commands.
+#76 D6 6.5 ANS=d
+A URL indicator shows an old relationship to an IP no longer used. Which action fixes this?
+  a  Create a BIOC
+  b  Isolate the endpoints
+  c  Expire every indicator
+  d* Remove the outdated relationship
+  WHY: Relationship cleanup restores accuracy.
+#77 D4 4.1 ANS=c
+What is the purpose of the Cortex Data Model (XDM)?
+  a  To schedule playbooks
+  b  To score incidents
+  c* To normalize data from different sources into a common set of field names
+  d  To encrypt logs at rest
+  WHY: XDM provides a uniform schema across vendors.
+#78 D3 3.1 ANS=a,b
+Which two benefits do playbooks provide for incident response? (Choose two.)
+  a* They help produce consistent, repeatable response steps
+  b* They automate repetitive analyst tasks and actions
+  c  They replace XQL querying
+  d  They remove the need for incident scoring
+  WHY: Playbooks automate and standardize response.
+#79 D2 2.7 ANS=b
+Firewall logs show a host connecting to a known malicious IP. The analyst wants the network event enriched with the endpoint process that made the connection. Which capability describes this?
+  a  Scheduled queries
+  b* Data stitching
+  c  Alert starring
+  d  Verdict management
+  WHY: Stitching combines network and endpoint context for the same activity.
+#80 D4 4.4.2 ANS=b
+What does the schema of a dataset describe?
+  a  The playbooks attached to it
+  b* The fields and their data types
+  c  The list of analysts
+  d  The retention policy of the tenant
+  WHY: Schema defines field names and types.
+#81 D2 2.2.1 ANS=d
+Which artifact reveals the search terms a user typed into the Windows Explorer search box?
+  a  PSReadLine
+  b  User access logging
+  c  Prefetch
+  d* WordWheelQuery
+  WHY: WordWheelQuery stores Explorer search terms and can show what an attacker was looking for.
+#82 D6 6.4 ANS=b
+A vendor installer hash is wrongly flagged Bad. Which process corrects this at scale?
+  a  Disable all prevention rules
+  b* Verdict management to override the verdict
+  c  Delete endpoint records
+  d  Lower the incident score
+  WHY: Verdict management overrides incorrect verdicts.
+#83 D5 5.1 ANS=a
+Which profile type defines how the agent responds to threats such as malware and exploits?
+  a* Prevention profile
+  b  Asset profile
+  c  Exceptions profile
+  d  Query profile
+  WHY: Prevention profiles define protection module behavior.
+#84 D3 3.2.2 ANS=a
+A phishing response flow is needed in several playbooks and changes often. What is the best design?
+  a* Build it once as a sub-playbook and call it from each parent playbook
+  b  Make it a scheduled query
+  c  Copy the tasks into each playbook
+  d  Place the tasks under a section header
+  WHY: Sub-playbooks provide reuse with a single point of maintenance.
+#85 D4 4.2 ANS=c,d
+Why would an analyst use XDM to investigate file operations across multiple device types? (Choose two.)
+  a  To display static dashboards
+  b  To convert feeds into IOCs
+  c* To simplify querying across diverse sources
+  d* To query structured data using a uniform schema
+  WHY: XDM provides a consistent set of fields for cross-source queries.
+#86 D5 5.2 ANS=c
+An agent shows Connection Lost. What is the best interpretation?
+  a  The agent was uninstalled
+  b  The prevention profile is invalid
+  c* The agent has not been in contact for an extended time; check last seen, network path and agent health
+  d  The endpoint is isolated
+  WHY: Connection Lost indicates missing heartbeat.
+#87 D6 6.2 ANS=c
+Which verdict values can an artifact have?
+  a  Allow, Deny
+  b  Alerted, Blocked, Quarantined
+  c* Unknown, Benign, Malicious
+  d  High, Medium, Low
+  WHY: Artifact verdicts are Unknown, Benign and Malicious.
+#88 D6 6.7 ANS=b,c
+Which two actions are part of the Threat Response Center workflow? (Choose two.)
+  a  Create a BIOC
+  b* Identify affected assets
+  c* Review and remediate exposures
+  d  Schedule an XQL query
+  WHY: The workflow is identify, review, assess, research and remediate.
+#89 D4 4.3 ANS=d
+Which query returns the five endpoints with the most process events?
+  a  dataset = xdr_data | comp agent_hostname by count() | limit 5
+  b  dataset = xdr_data | filter event_type = ENUM.PROCESS | count by agent_hostname
+  c  dataset = xdr_data | limit 5 | comp count() by agent_hostname
+  d* dataset = xdr_data | filter event_type = ENUM.PROCESS | comp count() as c by agent_hostname | sort desc c | limit 5
+  WHY: comp aggregates, sort orders, and limit trims the result.
+#90 D5 5.3 ANS=a
+Which endpoint menu option shows actions previously performed on an endpoint such as isolation or scans?
+  a* View Actions
+  b  View Endpoint Policy
+  c  View Profiles
+  d  View Incidents
+  WHY: View Actions lists past response actions.
+#91 D2 2.4 ANS=a
+Which native response action stops a running malicious process on an endpoint directly from Cortex XSIAM?
+  a* Terminate process
+  b  Create an indicator exception
+  c  Star the alert
+  d  Export the dataset
+  WHY: Terminate is a native response action available on endpoint alerts.
+#92 D6 6.7 ANS=c
+The Threat Response Center shows 12 exposed hosts, 3 internet-facing and unpatched. Which prioritization is best?
+  a  Remediate alphabetically
+  b  Wait for an alert
+  c* Remediate the 3 internet-facing unpatched hosts first
+  d  Mark the CVE as Good
+  WHY: Risk drives priority.
+#93 D6 6.3 ANS=a
+What is the difference between prevention and detection indicator rules?
+  a* Prevention blocks the artifact, whereas detection only alerts
+  b  Both only apply to IP addresses
+  c  Prevention alerts, detection blocks
+  d  Neither can be applied to hashes
+  WHY: Prevention takes blocking action.
+#94 D3 3.2.3 ANS=a
+A playbook task errored because of a timeout and the analyst cannot edit playbooks. What is the practical recovery step?
+  a* Open the Work Plan and re-run the failed task
+  b  Re-ingest the alert
+  c  Delete the incident
+  d  Resolve the incident as False Positive
+  WHY: Failed tasks can be re-run from the Work Plan without editing the playbook.
+#95 D2 2.2.2 ANS=a,c
+A user signs in from a first-seen country, then changes MFA settings, then creates a mailbox forwarding rule. Which two responses best fit a probable identity compromise? (Choose two.)
+  a* Revoke the user's active sessions
+  b  Allow list the country in the prevention profile
+  c* Force a credential reset and review the user's recent authentications
+  d  Run a malware scan on every endpoint
+  WHY: The pattern points to account takeover, so address the identity first.
+#96 D4 4.5.2 ANS=a
+Which feature offers syntax assistance and autocomplete when writing XQL?
+  a* XQL Helper
+  b  Asset inventory
+  c  Verdict management
+  d  Scheduled queries
+  WHY: XQL Helper assists with query construction.
+#97 D6 6.1 ANS=b,c
+Which two options can be used to import indicators? (Choose two.)
+  a  Use Live Terminal
+  b* Upload a file
+  c* Configure a feed integration
+  d  Create a correlation rule
+  WHY: Indicators come from files and feeds.
+#98 D1 1.3 ANS=b,c
+A CISO wants alerts on critical servers flagged in the queue and incidents containing them ranked higher. Which two configurations meet this request? (Choose two.)
+  a  Edit the severity field inside the raw log source
+  b* Create an alert starring rule that matches the critical servers
+  c* Create a custom incident scoring rule that raises the score for incidents involving those servers
+  d  Disable the BIOC rules that fire on those servers
+  WHY: Starring flags and scoring ranks. Disabling detections or editing raw logs reduces visibility instead.
+#99 D5 5.4.1 ANS=a
+Which capability allows an analyst to run several commands interactively on one host?
+  a* Live Terminal
+  b  Indicator import
+  c  Alert exclusion
+  d  Scheduled query
+  WHY: Live Terminal provides an interactive shell session.
+#100 D6 6.1 ANS=a
+A partner sends a daily CSV of suspicious domains. What is the best way to make them available to detection rules?
+  a* Import the file as indicators with a reputation and expiration
+  b  Create a BIOC for each domain
+  c  Paste into a playbook description
+  d  Add to alert starring
+  WHY: Indicator import supports reputation and expiration.
