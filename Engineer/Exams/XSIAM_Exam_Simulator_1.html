@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XSIAM Engineer — Practice Exam Simulator</title>
+<style>
+:root{--blue:#153F6E;--blue2:#1E5799;--bg:#E9EDF2;--panel:#FFFFFF;--line:#C7CFD9;--ink:#1B2530;--mut:#5A6875;--green:#1E7A46;--red:#B03A2E;--amber:#B5720A;--flag:#C6521B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button{font-family:inherit;cursor:pointer}
+/* chrome */
+.topbar{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-size:14px}
+.topbar .brand b{font-size:15px}
+.topbar .meta{display:flex;gap:22px;align-items:center;font-variant-numeric:tabular-nums}
+.timer{background:rgba(255,255,255,.12);padding:4px 12px;border-radius:4px;font-weight:600;letter-spacing:.03em}
+.timer.low{background:#8f1f14}
+.subbar{background:#D8DFE8;border-bottom:1px solid var(--line);padding:6px 18px;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between}
+main{max-width:980px;margin:0 auto;padding:26px 18px 120px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:26px 30px;box-shadow:0 1px 3px rgba(20,40,70,.08)}
+h1{font-size:24px;color:var(--blue);margin-bottom:6px}
+h2{font-size:19px;color:var(--blue);margin-bottom:10px}
+p.lead{color:var(--mut);margin-bottom:18px}
+/* start screens */
+.banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.bank{border:1px solid var(--line);border-radius:4px;padding:18px;text-align:left;background:#F7F9FB}
+.bank:hover{border-color:var(--blue2);background:#EFF4FA}
+.bank b{display:block;font-size:16px;color:var(--blue)}
+.bank span{font-size:13px;color:var(--mut)}
+.rules{background:#F2F5F9;border:1px solid var(--line);border-radius:4px;padding:16px 20px;margin:14px 0;font-size:14px}
+.rules li{margin:6px 0 6px 18px}
+.primary{background:var(--blue2);color:#fff;border:none;padding:11px 26px;border-radius:4px;font-size:15px;font-weight:600}
+.primary:hover{background:var(--blue)}
+.ghost{background:#fff;border:1px solid var(--line);padding:10px 20px;border-radius:4px}
+/* question */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.stem{font-size:16.5px;line-height:1.55;margin-bottom:20px;font-weight:500}
+.stem code{font-family:Consolas,Menlo,monospace;background:#EFF2F6;padding:1px 5px;border-radius:3px;font-size:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:#FDFDFE;line-height:1.5}
+.opt:hover{border-color:var(--blue2)}
+.opt input{margin-top:3px;accent-color:var(--blue2)}
+.opt.sel{border-color:var(--blue2);background:#EFF4FA}
+/* footer controls */
+.controls{position:fixed;left:0;right:0;bottom:0;background:#D8DFE8;border-top:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.controls .grp{display:flex;gap:10px;flex-wrap:wrap}
+.nav{background:#fff;border:1px solid var(--line);padding:10px 22px;border-radius:4px;font-weight:600}
+.nav:disabled{opacity:.4;cursor:default}
+.flagbtn{border:1px solid var(--flag);color:var(--flag);background:#fff;padding:10px 16px;border-radius:4px}
+.flagbtn.on{background:var(--flag);color:#fff}
+.endbtn{background:var(--red);color:#fff;border:none;padding:10px 18px;border-radius:4px;font-weight:600}
+/* navigator */
+.gridwrap{margin-top:18px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:12px}
+.qgrid button{padding:9px 0;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:13px;position:relative}
+.qgrid button.ans{background:#DFF0E6;border-color:var(--green)}
+.qgrid button.cur{outline:2px solid var(--blue2)}
+.qgrid button.flg::after{content:"⚑";position:absolute;top:-7px;right:-2px;color:var(--flag);font-size:11px}
+.keyrow{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:5px}
+/* results */
+.score-hero{text-align:center;padding:14px 0 8px}
+.score-hero .big{font-size:58px;font-weight:700;font-variant-numeric:tabular-nums}
+.pass{color:var(--green)}.fail{color:var(--red)}
+.verdict{font-size:18px;font-weight:600;margin-bottom:4px}
+.score-note{font-size:12.5px;color:var(--mut);max-width:560px;margin:8px auto 0}
+.dom{margin:22px 0 4px}
+.dom-row{display:grid;grid-template-columns:250px 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.dom-bar{height:16px;background:#E4E9EF;border-radius:3px;overflow:hidden;position:relative}
+.dom-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue2)}
+.dom-bar em{position:absolute;top:-3px;bottom:-3px;left:80%;width:2px;background:var(--red)}
+.dom-row .n{font-variant-numeric:tabular-nums;color:var(--mut);text-align:right}
+/* review */
+.rq{border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:14px;background:#fff}
+.rq .tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rq .stem{font-size:15px;margin:8px 0 12px}
+.rq .o{padding:8px 12px;border-radius:4px;margin:5px 0;border:1px solid transparent;font-size:14px;line-height:1.5}
+.rq .o.correct{background:#DFF0E6;border-color:var(--green)}
+.rq .o.yours{background:#FBE9E6;border-color:var(--red)}
+.rq .o.yours.correct{background:#DFF0E6;border-color:var(--green)}
+.rq .exp{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:#3A4854}
+.filters{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:99px;font-size:13px}
+.filters button.on{background:var(--blue2);color:#fff;border-color:var(--blue2)}
+.hidden{display:none}
+@media(max-width:640px){.dom-row{grid-template-columns:120px 1fr 80px}.topbar .meta{gap:10px;font-size:12px}}
+.tier{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:middle}
+.t1{background:#E8F1FB;color:#1B5FA8}.t2{background:#E7F3EC;color:#1B7A46}.t3{background:#FBF0E3;color:#9A5B12}.t4{background:#FBE9EA;color:#A32530}
+.dmap{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13px}
+.dmap th,.dmap td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dmap th{color:var(--mut);font-weight:600;font-size:12px}
+.dmap td.c{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tier-row{display:grid;grid-template-columns:150px 1fr 96px;gap:12px;align-items:center;margin:9px 0;font-size:14px}
+@media(max-width:640px){.tier-row{grid-template-columns:110px 1fr 74px}}
+.multi-hint{display:inline-block;margin:2px 0 12px;padding:3px 10px;border-radius:20px;background:#EAF2FB;color:#153F6E;font-size:12px;font-weight:600;border:1px solid #cfe0f2}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><b>Palo Alto Networks Certification</b> · XSIAM Engineer — PRACTICE</div>
+  <div class="meta"><span id="qcount"></span><span class="timer" id="timer">90:00</span></div>
+</div>
+<div class="subbar"><span>Candidate: You · Delivery: Simulated Pearson VUE environment</span><span>Passing score: 860 (scale 300–1000)</span></div>
+<main id="app"></main>
+<div class="controls hidden" id="controls">
+  <div class="grp">
+    <button class="nav" id="prev">◀ Previous</button>
+    <button class="nav" id="next">Next ▶</button>
+    <button class="flagbtn" id="flag">⚑ Flag for Review</button>
+  </div>
+  <div class="grp">
+    <button class="ghost" id="navr">Navigator</button>
+    <button class="endbtn" id="end">End Exam</button>
+  </div>
+</div>
+<script>
+// ---------- state ----------
+let BANK=null, BANKKEY=null, idx=0, answers=[], flags=[], deadline=0, tick=null, finished=false;
+const DOMAINS={1:"Planning & Installation (22%)",2:"Integration & Automation (30%)",3:"Content Optimization (24%)",4:"Maintenance & Troubleshooting (24%)"};
+const TIERS={1:"Applied",2:"Synthesis",3:"Case study",4:"Expert / edge"};
+const TIERDESC={1:"Direct application of a single concept",2:"Combines 2+ distinct concepts",3:"Multi-variable scenario &rarr; one correct decision",4:"Negative constraints, near-miss numeric traps, subtle mechanism swaps"};
+function tierCounts(qs){const c={1:0,2:0,3:0,4:0};qs.forEach(q=>c[q.t]++);return c;}
+const app=document.getElementById('app'), controls=document.getElementById('controls');
+const $=id=>document.getElementById(id);
+
+function fmt(t){const m=Math.floor(t/60),s=t%60;return m+":"+String(s).padStart(2,"0");}
+function startTimer(){deadline=Date.now()+90*60*1000;tick=setInterval(()=>{
+  const left=Math.max(0,Math.round((deadline-Date.now())/1000));
+  $('timer').textContent=fmt(left);
+  if(left<=300)$('timer').classList.add('low');
+  if(left<=0){clearInterval(tick);endExam(true);}},250);}
+
+// ---------- screens ----------
+function screenBanks(){
+  controls.classList.add('hidden');$('qcount').textContent='';
+  app.innerHTML=`<div class="panel"><h1>XSIAM Engineer Practice Exam <span style="font-size:13px;color:var(--mut);font-weight:500">— Advanced (hard mode)</span></h1>
+  <p class="lead">Three independent 50-question banks weighted to the official exam blueprint (Planning &amp; Installation 22%, Integration &amp; Automation 30%, Content Optimization 24%, Maintenance &amp; Troubleshooting 24%). These items are deliberately hard: multi-variable case studies, synthesis of several concepts, negative constraints (&ldquo;which is FALSE / NOT&rdquo;), near-miss numeric traps, and &ldquo;pick the valid XQL&rdquo; items whose wrong options violate documented constraints. Recall-only questions are minimized. The real exam is 59 questions; take each bank as a fresh full-length sitting.</p>
+  <div class="banks">
+    <button class="bank" onclick="screenRules('A')"><b>Test Bank A</b><span>50 questions · 90 minutes · advanced</span></button>
+    <button class="bank" onclick="screenRules('B')"><b>Test Bank B</b><span>50 questions · 90 minutes · advanced</span></button>
+    <button class="bank" onclick="screenRules('C')"><b>Test Bank C</b><span>50 questions · 90 minutes · advanced</span></button>
+  </div>
+  <div class="rules"><b>How scoring works here:</b> Palo Alto Networks reports a scaled score from 300–1000 with a cut score of 860, and does not publish the scaling formula. This simulator approximates it linearly: <i>scaled ≈ 300 + (correct ÷ 50) × 700</i>, so 860 ≈ 40 correct (~80%). Given the higher difficulty, expect lower raw scores than on a recall-style bank; train to a consistent 80%+ per domain before test day.</div></div>`;
+}
+function screenRules(key){
+  BANKKEY=key;
+  const qs=BANKS[key], n=qs.length, tc=tierCounts(qs);
+  const dc={1:0,2:0,3:0,4:0};qs.forEach(q=>dc[q.d]++);
+  const trow=t=>`<tr><td><span class="tier t${t}">Tier ${t} · ${TIERS[t]}</span></td><td>${TIERDESC[t]}</td><td class="c">${tc[t]} &nbsp;(${Math.round(100*tc[t]/n)}%)</td></tr>`;
+  const drow=d=>`<tr><td>${DOMAINS[d]}</td><td class="c">${dc[d]} &nbsp;(${Math.round(100*dc[d]/n)}%)</td></tr>`;
+  app.innerHTML=`<div class="panel"><h2>Nondisclosure &amp; Exam Rules — Test Bank ${key}</h2>
+  <ul class="rules" style="list-style:none">
+    <li>• ${n} multiple-choice questions (real exam is 59), 4 options each; most have a single correct answer, and some are &ldquo;choose two&rdquo; (all-or-nothing).</li>
+    <li>• 90 minutes. The exam auto-submits when the timer reaches 0:00.</li>
+    <li>• You may move backward and forward and flag questions for review, as in Pearson VUE.</li>
+    <li>• Unanswered questions score as incorrect. There is no penalty for guessing — answer everything.</li>
+    <li>• Simulate real conditions: no notes, no pausing, one sitting.</li>
+  </ul>
+  <h2 style="margin-top:22px">Difficulty distribution — this bank</h2>
+  <p class="lead" style="margin-bottom:6px">Every item is tagged by cognitive demand. This bank is weighted toward case-study and expert/edge items; you'll see each tag again in the review.</p>
+  <table class="dmap"><thead><tr><th>Tier</th><th>What it tests</th><th style="text-align:right">Items</th></tr></thead>
+  <tbody>${trow(1)}${trow(2)}${trow(3)}${trow(4)}</tbody></table>
+  <h2 style="margin-top:18px">Blueprint domain mix — this bank</h2>
+  <table class="dmap"><thead><tr><th>Domain</th><th style="text-align:right">Items</th></tr></thead><tbody>${drow(1)}${drow(2)}${drow(3)}${drow(4)}</tbody></table>
+  <div style="margin-top:18px"><button class="primary" onclick="beginExam()">I'm ready — Begin Exam</button>
+  <button class="ghost" onclick="screenBanks()" style="margin-left:10px">Back</button></div></div>`;
+}
+function beginExam(){
+  BANK=BANKS[BANKKEY];idx=0;finished=false;
+  answers=Array(BANK.length).fill(null);flags=Array(BANK.length).fill(false);
+  controls.classList.remove('hidden');
+  startTimer();renderQ();
+}
+function answered(i){const v=answers[i];return v!==null&&v!==undefined&&(!Array.isArray(v)||v.length>0);}
+function isCorrect(i){const q=BANK[i],v=answers[i];if(v===null||v===undefined)return false;if(Array.isArray(q.a)){if(!Array.isArray(v)||v.length!==q.a.length)return false;const s=[...q.a].sort((a,b)=>a-b),t=[...v].sort((a,b)=>a-b);return s.every((x,k)=>x===t[k]);}return v===q.a;}
+function selected(i,j){const v=answers[i];return Array.isArray(v)?v.includes(j):v===j;}
+function renderQ(){
+  const q=BANK[idx];const multi=Array.isArray(q.a);
+  $('qcount').textContent=`Question ${idx+1} of ${BANK.length}`;
+  app.innerHTML=`<div class="panel">
+    <div class="qhead"><span>Question ${idx+1} of ${BANK.length}</span><span>${flags[idx]?'⚑ Flagged':''}</span></div>
+    <div class="stem">${q.s}</div>
+    ${multi?`<div class="multi-hint">Select ${q.a.length} answers (choose two).</div>`:''}
+    <div id="opts">${q.o.map((t,j)=>`
+      <label class="opt ${selected(idx,j)?'sel':''}"><input type="${multi?'checkbox':'radio'}" name="opt" ${selected(idx,j)?'checked':''} onchange="pick(${j})"><span><b>${String.fromCharCode(65+j)}.</b> ${t}</span></label>`).join('')}
+    </div></div>`;
+  $('prev').disabled=idx===0;
+  $('next').disabled=idx===BANK.length-1;
+  $('flag').classList.toggle('on',flags[idx]);
+}
+function pick(j){
+  const q=BANK[idx];
+  if(Array.isArray(q.a)){
+    let cur=Array.isArray(answers[idx])?answers[idx].slice():[];
+    const k=cur.indexOf(j);
+    if(k>=0)cur.splice(k,1); else {cur.push(j); if(cur.length>q.a.length)cur.shift();}
+    answers[idx]=cur.length?cur:null;
+  } else { answers[idx]=j; }
+  renderQ();
+}
+function screenNavigator(){
+  const grid=BANK.map((q,i)=>`<button class="${answered(i)?'ans':''} ${flags[i]?'flg':''} ${i===idx?'cur':''}" onclick="idx=${i};renderQ()">${i+1}</button>`).join('');
+  app.innerHTML=`<div class="panel"><h2>Question Navigator</h2>
+  <p class="lead">Answered: ${answers.filter((a,i)=>answered(i)).length}/${BANK.length} · Flagged: ${flags.filter(Boolean).length}</p>
+  <div class="qgrid">${grid}</div>
+  <div class="keyrow"><span><span class="swatch" style="background:#DFF0E6;border-color:var(--green)"></span>Answered</span><span><span class="swatch" style="background:#fff"></span>Unanswered</span><span>⚑ Flagged</span></div>
+  <div style="margin-top:16px"><button class="ghost" onclick="renderQ()">Return to Question ${idx+1}</button></div></div>`;
+}
+function endExam(auto){
+  if(finished)return;
+  const un=answers.filter((a,i)=>!answered(i)).length;
+  if(!auto && !confirm(`End the exam now?${un?` You have ${un} unanswered question(s).`:''} This is final.`))return;
+  finished=true;clearInterval(tick);controls.classList.add('hidden');
+  const correct=BANK.reduce((n,q,i)=>n+(isCorrect(i)?1:0),0);
+  const scaled=Math.round(300+(correct/BANK.length)*700);
+  const pass=scaled>=860;
+  // domain breakdown
+  const dom={};for(const k in DOMAINS)dom[k]={c:0,t:0};
+  BANK.forEach((q,i)=>{dom[q.d].t++;if(isCorrect(i))dom[q.d].c++;});
+  let domHtml='';for(const k in DOMAINS){const p=Math.round(100*dom[k].c/dom[k].t);
+    domHtml+=`<div class="dom-row"><span>${DOMAINS[k]}</span><div class="dom-bar"><i style="width:${p}%"></i><em></em></div><span class="n">${dom[k].c}/${dom[k].t} · ${p}%</span></div>`;}
+  // tier breakdown
+  const tr={};for(const k in TIERS)tr[k]={c:0,t:0};
+  BANK.forEach((q,i)=>{tr[q.t].t++;if(isCorrect(i))tr[q.t].c++;});
+  let tierHtml='';for(const k in TIERS){if(!tr[k].t)continue;const p=Math.round(100*tr[k].c/tr[k].t);
+    tierHtml+=`<div class="tier-row"><span><span class="tier t${k}">Tier ${k} · ${TIERS[k]}</span></span><div class="dom-bar"><i style="width:${p}%"></i><em></em></div><span class="n">${tr[k].c}/${tr[k].t} · ${p}%</span></div>`;}
+  $('qcount').textContent='Exam complete';$('timer').textContent='—';
+  app.innerHTML=`<div class="panel">
+    <div class="score-hero"><div class="verdict ${pass?'pass':'fail'}">${pass?'PASS':'FAIL'} — Test Bank ${BANKKEY}</div>
+    <div class="big ${pass?'pass':'fail'}">${scaled}</div>
+    <div style="color:var(--mut)">${correct} of ${BANK.length} correct · passing score 860 · scale 300–1000</div>
+    <div class="score-note">Scaled score is a linear approximation; the real exam's scaling is unpublished. Treat ≥880 here as a comfortable margin, 840–880 as borderline.</div></div>
+    <div class="dom"><h2>Domain performance <span style="font-size:12px;color:var(--mut);font-weight:400">(red line = 80% target)</span></h2>${domHtml}</div>
+    <div class="dom" style="margin-top:8px"><h2>Performance by difficulty tier</h2>${tierHtml}
+    <p class="lead" style="font-size:13px;margin-top:4px">Weak Tier 3/4 scores point to gaps in applying and combining concepts under constraints — the exam's hardest items. Weak Tier 1/2 means core facts still need review.</p></div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="primary" onclick="screenReview('all')">Review Answers &amp; Explanations</button>
+      <button class="ghost" onclick="screenBanks()">Back to Bank Selection</button>
+    </div></div>`;
+  window.scrollTo(0,0);
+}
+let revFilter='all';
+function screenReview(f){
+  revFilter=f;
+  const items=BANK.map((q,i)=>({q,i,ok:isCorrect(i),fl:flags[i]}))
+    .filter(x=>f==='all'||(f==='wrong'&&!x.ok)||(f==='flag'&&x.fl));
+  app.innerHTML=`<div class="panel"><h2>Review — Test Bank ${BANKKEY}</h2>
+  <div class="filters">
+    <button class="${f==='all'?'on':''}" onclick="screenReview('all')">All (${BANK.length})</button>
+    <button class="${f==='wrong'?'on':''}" onclick="screenReview('wrong')">Incorrect (${BANK.filter((q,i)=>!isCorrect(i)).length})</button>
+    <button class="${f==='flag'?'on':''}" onclick="screenReview('flag')">Flagged (${flags.filter(Boolean).length})</button>
+  </div>
+  ${items.map(({q,i,ok})=>`<div class="rq">
+    <div class="tag">Q${i+1} · ${DOMAINS[q.d]} · <span class="tier t${q.t}">Tier ${q.t} · ${TIERS[q.t]}</span> · ${ok?'✔ Correct':'✘ Incorrect'}</div>
+    <div class="stem">${q.s}</div>
+    ${q.o.map((t,j)=>{const corr=Array.isArray(q.a)?q.a.includes(j):j===q.a;const yours=selected(i,j);return `<div class="o ${corr?'correct':''} ${yours?'yours':''}">${String.fromCharCode(65+j)}. ${t}${corr?'  ✔':''}${yours&&!corr?'  (your answer)':''}</div>`;}).join('')}
+    ${!answered(i)?'<div class="o yours">No answer given</div>':''}
+    <div class="exp"><b>Why:</b> ${q.e}</div></div>`).join('')||'<p class="lead">Nothing in this filter.</p>'}
+  <button class="ghost" onclick="screenBanks()">Back to Bank Selection</button></div>`;
+  window.scrollTo(0,0);
+}
+// controls
+$('prev').onclick=()=>{if(idx>0){idx--;renderQ();}};
+$('next').onclick=()=>{if(idx<BANK.length-1){idx++;renderQ();}};
+$('flag').onclick=()=>{flags[idx]=!flags[idx];renderQ();};
+$('navr').onclick=screenNavigator;
+$('end').onclick=()=>endExam(false);
+
+// ==================== QUESTION BANKS ====================
+const BANKS={
+A:[
+{"d": 1, "t": 4, "s": "Which Broker VM image-to-platform pairing is correct?", "o": ["VHD for VMware ESXi; VMDK for Microsoft Hyper-V hosts", "VMDK for AWS and GCP; QCOW2 for KVM and Alibaba Cloud", "OVA for Nutanix AHV; QCOW2 for VMware ESXi and Hyper-V", "QCOW2 for AWS EC2; OVA for the Google Cloud Platform"], "a": 1, "e": "OVA=ESXi, VHD=Hyper-V (VHD-Azure for Azure), VMDK=AWS/GCP, QCOW2=KVM/Nutanix AHV/Alibaba."},
+{"d": 1, "t": 3, "s": "A Broker VM must perform the installer/content-caching role. Which specification fits?", "o": ["8 CPU cores, 8 GB RAM, 1024 GB disk", "4 CPU cores, 8 GB RAM, 512 GB disk", "2 CPU cores, 8 GB RAM, 512 GB disk", "8 CPU cores, 16 GB RAM, 512 GB disk"], "a": 0, "e": "Installer/content caching needs 8 cores and a 1024 GB disk; 2 cores is agent-proxy-only and 4 cores/512 GB is the standard build."},
+{"d": 1, "t": 4, "s": "How do you expand a Broker VM's data-caching disk?", "o": ["Attach a whole new disk, which is formatted and permanent", "Extend the existing virtual disk in the hypervisor", "Increase the thin-provisioned disk from the Broker console", "Add a partition to the existing 512 GB volume"], "a": 0, "e": "Expansion attaches a new whole disk that is formatted and irreversible; the existing disk can't be extended."},
+{"d": 1, "t": 3, "s": "Which condition triggers automatic Primary-node failover in a Broker cluster?", "o": ["CPU above 85% for more than 20 minutes", "CPU above 90% for more than 5 minutes", "Disk above 80% for more than 15 minutes", "Memory above 95% for more than 10 minutes"], "a": 3, "e": "Failover triggers at CPU or memory above 95% for over 10 minutes (also disk-full, applet crash, lost connectivity, or internal-component failure)."},
+{"d": 1, "t": 4, "s": "In a Broker cluster, what does a Black health status indicate?", "o": ["No peer nodes are configured for the cluster", "A critical error with no available standby node", "A minor issue on one of the standby nodes", "A pending version upgrade across the cluster"], "a": 0, "e": "Black = no peer nodes (unavailable); Red = critical error with no standby; Yellow = minor issues; Green = healthy."},
+{"d": 1, "t": 3, "s": "After you add an engine to a load-balancing group, what is true of that engine?", "o": ["It can no longer be selected as an individual engine", "It can still be chosen individually for a command", "It converts into a Broker VM data collector", "It stops executing integration commands entirely"], "a": 0, "e": "A load-balancing-group engine can't be individually selected; the group handles command execution."},
+{"d": 1, "t": 4, "s": "Which statement about the Cloud Identity Engine is correct?", "o": ["Its data is queried via cie_raw and refreshes hourly", "Its data is queried via pan_dss_raw and refreshes daily", "It must run in a different region than the tenant", "Its data is written into the xdr_data dataset"], "a": 1, "e": "CIE data is queried through pan_dss_raw (daily refresh); CIE must be in the same region as the tenant."},
+{"d": 1, "t": 3, "s": "What is the minimum data for the Analytics engine to build a baseline?", "o": ["50 endpoints of network logs over 5 days", "30 endpoints of EDR/network logs over 2 weeks", "10 endpoints of EDR logs over 1 week", "100 endpoints of EDR logs over 72 hours"], "a": 1, "e": "Baseline needs 30+ endpoints' EDR/network logs over 2+ weeks, or 5+ days of cloud audit logs; Identity Analytics also needs CIE."},
+{"d": 1, "t": 2, "s": "Which role is required to open the Parsing Rules and Data Model Rules pages?", "o": ["Account Administrator or Instance Administrator", "Any role with Query Center view-only access", "Any role that carries detection-rule permissions", "The built-in Threat Intelligence Analyst role"], "a": 0, "e": "Those ingestion-pipeline pages require Account or Instance Administrator; detection permissions don't imply them."},
+{"d": 2, "t": 4, "s": "Which statement about the HTTP Log Collector is correct?", "o": ["It requires a Broker VM to receive the POST requests", "It caps ingestion at 10,000 events per second", "It ingests up to 80,000 events per second", "It supports only the JSON and CEF formats"], "a": 2, "e": "The HTTP collector receives POSTs directly (no Broker), accepts Raw/JSON/CEF/LEEF, and handles up to 80,000 EPS."},
+{"d": 2, "t": 4, "s": "Alerts show the correct fields but all carry one default type. Which object is misconfigured?", "o": ["The parsing rule for the source dataset", "The ingestion pipeline's data model rule", "The mapper, which sets each alert field", "The classifier, which selects the alert type"], "a": 3, "e": "Correct fields mean the mapper works; a wrong/default type is the classifier's job."},
+{"d": 2, "t": 4, "s": "When must you use a private Git repository instead of the built-in one?", "o": ["When you need multiple branches or external access", "When the tenant has more than one dev tenant", "When storing more than 100 content items", "When pushing correlation rules between tenants"], "a": 0, "e": "Private Git (GitHub/GitLab/Bitbucket/on-prem) is required for multiple branches or external access; built-in suits one-branch use."},
+{"d": 2, "t": 3, "s": "Two feeds of equal reliability report different verdicts for one indicator. Which applies?", "o": ["The verdict from the alphabetically-first feed", "The most recently fetched verdict", "The worse (more malicious) verdict", "Neither; the indicator is marked unknown"], "a": 2, "e": "With equal reliability, the worse verdict wins; with different reliability, the higher-reliability source wins."},
+{"d": 2, "t": 4, "s": "By default, how long before an indicator is re-enriched by automatic enrichment?", "o": ["7 days, matching the secure-link expiry", "About 3 days (the enrichment cache interval)", "1 hour, matching the endpoints refresh", "24 hours, matching the auto-disable window"], "a": 1, "e": "The enrichment cache (insightcache) defaults to ~3 days and can't be cleared manually; it doesn't apply to direct reputation commands."},
+{"d": 2, "t": 3, "s": "Where is classification and mapping configured for a feed integration?", "o": ["In the central Classification & Mapping tab", "Inside the feed integration, by duplicating it", "In the parsing rule attached to the feed", "In the indicator type's expiration settings"], "a": 1, "e": "For feeds, classification and mapping are done within the feed integration (duplicate it), not the central tab."},
+{"d": 2, "t": 4, "s": "Which playbook task presents a single-question survey that decides the branch taken?", "o": ["A Data Collection communication task", "A Choose script conditional task", "An Ask conditional task", "A Standard manual task"], "a": 2, "e": "Ask = single-question survey that branches; Data Collection = multi-question form; Choose script branches on a script result."},
+{"d": 2, "t": 3, "s": "Two enabled playbook triggers match one alert. What happens?", "o": ["The most recently created trigger runs", "Only the first matching trigger runs", "Both playbooks run in parallel", "The higher-severity playbook runs"], "a": 1, "e": "Triggers run in priority order; only the first match runs, never in parallel or beyond the first."},
+{"d": 2, "t": 2, "s": "Which is a valid Error Handling option for a playbook task?", "o": ["Escalate to the tenant administrator", "Retry indefinitely until success", "Roll back the completed tasks", "Continue on error path(s)"], "a": 3, "e": "Error Handling options are Stop, Continue, or Continue on error path(s); you also set retries and retry interval."},
+{"d": 2, "t": 4, "s": "What is the format of a War Room entry ID?", "o": ["tenant_id-entry_identifier", "incident_id#entry_identifier", "entry_identifier@incident_id", "alert_id/entry_identifier"], "a": 2, "e": "Entry IDs are entry_identifier@incident_id; many commands accept them to pass files as inputs."},
+{"d": 3, "t": 4, "s": "Which section of a parsing rule is mandatory?", "o": ["The EXTEND section", "The COLLECT section", "The CONST section", "The INGEST section"], "a": 3, "e": "INGEST is the only mandatory section; COLLECT, CONST, RULE, and EXTEND are optional."},
+{"d": 3, "t": 3, "s": "Where must a drop stage appear in a parsing rule, and what does it override?", "o": ["Last, and it overrides no_hit=keep", "Anywhere, and it overrides case_sensitive", "First, and it overrides ingestnull=true", "Last, and it overrides the CONST section"], "a": 0, "e": "drop must be the final stage and discards events regardless of the no_hit=keep default."},
+{"d": 3, "t": 4, "s": "Which stage is NOT supported inside a correlation rule?", "o": ["The comp stage", "The fields stage", "The filter stage", "The tag stage"], "a": 3, "e": "tag, call, top, and dataset-prefix wildcards are unsupported; transaction is also unsupported in Real Time rules."},
+{"d": 3, "t": 3, "s": "Which XQL is valid to save as a correlation rule?", "o": ["dataset = xdr_data | top 50 x | comp count(x) as total", "dataset in (xdr_*) | comp count(x) as total by y | limit 50", "dataset = xdr_data | comp count(x) total by y | limit 50", "dataset = xdr_data | comp count(x) as total by y | limit 50"], "a": 3, "e": "comp requires 'as <alias>'; top and dataset wildcards are unsupported in correlation rules."},
+{"d": 3, "t": 3, "s": "Which XQL correctly queries normalized data in a correlation rule?", "o": ["filter xdm.source.ipv4 = \"1.1.1.1\" | datamodel dataset in (aws_raw)", "datamodel dataset in (aws_raw) | tag add \"aws\" | limit 100", "datamodel dataset in (aws_raw) | filter xdm.source.ipv4 = \"1.1.1.1\"", "datamodel dataset in (aws_*) | filter xdm.source.ipv4 = \"1.1.1.1\""], "a": 2, "e": "A query must start from the dataset/datamodel; wildcards and the tag stage aren't supported."},
+{"d": 3, "t": 4, "s": "Which action is available to a Real Time correlation rule?", "o": ["Remove entries from a lookup dataset", "Save results to a dataset", "Add results to a lookup dataset", "Generate an alert"], "a": 3, "e": "Real Time rules can only Generate alert; save-to-dataset and lookup actions belong to Scheduled rules."},
+{"d": 3, "t": 3, "s": "At what volume does XSIAM automatically disable a BIOC or correlation rule?", "o": ["1,000 hits over 1 hour", "5,000 hits over 24 hours", "10,000 hits over 24 hours", "500 hits over 12 hours"], "a": 1, "e": "A rule is auto-disabled at 5,000+ hits in 24 hours; a BIOC also scans the first 10,000 historical matches."},
+{"d": 3, "t": 2, "s": "How do you reference a field named with a space in an Alert Name?", "o": ["Wrap the name in percent signs", "Wrap the name in single quotes", "Wrap the name in backticks", "Wrap the name in double braces"], "a": 2, "e": "Names with special characters use backticks: $`field name`; double-quoted text is treated literally."},
+{"d": 3, "t": 4, "s": "A data model rule references a field that no longer exists. What does XSIAM do?", "o": ["Moves the rule's dataset to cold storage", "Deletes the rule and logs it in the audit log", "Auto-disables the rule and notifies you", "Keeps the rule enabled but skips the field"], "a": 2, "e": "Invalid data model rules auto-disable with a Notification Center entry and audit-log record, then auto re-enable when fixed."},
+{"d": 3, "t": 3, "s": "What is the side effect of editing a default (Marketplace) data model rule directly?", "o": ["It requires Instance Administrator to re-enable", "It applies the change to all tenants at once", "It converts the rule into a correlation rule", "It stops the rule from receiving Marketplace updates"], "a": 3, "e": "Editing default content detaches it from Marketplace updates; duplicate and edit the copy instead."},
+{"d": 4, "t": 4, "s": "Which is a valid Central Exception Configuration type?", "o": ["Dataset Exclusions", "IOC/BIOC Suppression", "Parsing Exceptions", "Correlation Exceptions"], "a": 1, "e": "Types: Alert Exclusions, IOC/BIOC Suppression, Disable Injection and Prevention, Disable Prevention, Legacy Agent Exceptions, Support Exceptions."},
+{"d": 4, "t": 3, "s": "You delete an alert exclusion rule. What happens to alerts it already suppressed?", "o": ["They immediately reappear in the console", "They remain suppressed permanently", "They reappear after the next content update", "They move to a quarantine view for review"], "a": 1, "e": "Deleting or disabling an exclusion doesn't restore already-suppressed alerts; the action is irreversible for matched alerts."},
+{"d": 4, "t": 4, "s": "How many attributes can a single IOC/BIOC Suppression rule use?", "o": ["Two attributes plus a rule scope", "Up to three attributes combined", "Any number of filtered attributes", "Exactly one attribute"], "a": 3, "e": "IOC/BIOC Suppression supports one attribute; for multi-criteria suppression, use an alert exclusion."},
+{"d": 4, "t": 3, "s": "What is the valid delay range for agent auto-upgrade?", "o": ["0 to 30 days", "1 to 7 days", "7 to 45 days", "14 to 60 days"], "a": 2, "e": "Agent-upgrade delay is 7-45 days; content rollout delay is up to 30 days (don't confuse the two)."},
+{"d": 4, "t": 4, "s": "Which of these is the correct default state?", "o": ["Staging Content is enabled by default", "Agent Auto-Upgrade is disabled by default", "Content Auto-Update is disabled by default", "Content Rollout is delayed by default"], "a": 1, "e": "Defaults: Content Auto-Update ON, Staging OFF, Content Rollout Immediate, Agent Auto-Upgrade OFF."},
+{"d": 4, "t": 4, "s": "Which cytool command re-enables the agent's protection (not just its components)?", "o": ["cytool runtime start", "cytool info query", "cytool protect enable", "cytool checkin"], "a": 2, "e": "protect enable/policy governs protection; runtime start only ensures product components are running."},
+{"d": 4, "t": 3, "s": "What must a script do first to uninstall a tamper-protected agent?", "o": ["Run cytool scan query to release the file-system lock", "Run cytool enum to list the injected processes first", "Run cytool runtime stop, supplying no credentials at all", "Run cytool protect disable with the uninstall password"], "a": 3, "e": "Disable tampering protection (cytool protect disable) with the uninstall/supervisor password before uninstalling."},
+{"d": 4, "t": 4, "s": "How do you query a dataset that resides in cold storage?", "o": ["cold_dataset = <name>", "dataset = <name>, with a cold flag", "dataset = <name> | config cold = true", "coldstorage(<name>)"], "a": 0, "e": "Cold storage uses cold_dataset = <name> and requires compute units; dataset = is hot storage only."},
+{"d": 4, "t": 3, "s": "An endpoint has no direct internet access to the required Cortex XDR destinations, but by design it can reach a Broker VM (FQDN crtxbroker01.company.net) whose Local Agent Settings applet has Agent Proxy enabled on port 8888. How should the engineer point the Cortex XDR agent's traffic at that Broker VM proxy?", "o": ["cytool proxy config \"crtxbroker01.company.net:8888\"", "cytool set proxy --host crtxbroker01.company.net --port 8888", "cytool config proxy --host crtxbroker01.company.net --port 8888", "cytool proxy set \"crtxbroker01.company.net:8888\""], "a": 3, "e": "cytool uses a noun-then-verb grammar with a single quoted host:port value, so cytool proxy set \"<fqdn>:<port>\" is correct; the --flag and reversed-verb forms are not valid cytool syntax."},
+{"d": 4, "t": 2, "s": "On which dataset is retention NOT enforced?", "o": ["A CEF-based raw dataset", "A correlation results dataset", "xdr_data", "Host Inventory"], "a": 3, "e": "Retention isn't enforced on Host Inventory, Vulnerability Assessment, Metrics, and Users."},
+{"d": 4, "t": 3, "s": "While an endpoint is isolated, which statement is true?", "o": ["Only Cortex XSIAM traffic is allowed, and upgrades are blocked", "The agent stops running entirely until the host is released", "All network traffic, including agent upgrades, keeps flowing", "Only outbound DNS traffic is blocked while the host is isolated"], "a": 0, "e": "Isolation permits only Cortex XSIAM traffic (with limited DNS/root exceptions) and blocks agent upgrades while isolated."},
+{"d": 2, "t": 3, "s": "Which two statements about filters and transformers in a playbook task are correct? (Choose two.)", "o": ["Filters modify a value's format for presentation", "Transformers modify or format data for further use", "Transformers select which objects to keep", "Filters extract a relevant subset of the data"], "a": [1, 3], "e": "Filters extract relevant data; transformers modify/format it (e.g., a date to Unix, or count elements)."},
+{"d": 2, "t": 3, "s": "A sub-playbook receives a list of alert IDs as its input. Which two behaviors are expected? (Choose two.)", "o": ["It processes only the first item in the list", "It runs a single time for the whole list", "Each iteration uses the next item as input", "It runs once for each item in the list"], "a": [2, 3], "e": "A sub-playbook with a list input loops once per item, each iteration consuming the next item."},
+{"d": 3, "t": 3, "s": "In which two places can you monitor correlation rules for errors? (Choose two.)", "o": ["The Broker VM applet status page", "The correlations_auditing dataset (Status = Error)", "The XDR Collector audit logs (type = Rules)", "Health alerts raised when a rule errors out"], "a": [1, 3], "e": "XSIAM audits every correlation run in correlations_auditing (Status Error) and raises OOTB health alerts on error."},
+{"d": 1, "t": 3, "s": "You add Syslog and Kafka collectors to a Broker VM cluster. Which two behaviors are expected? (Choose two.)", "o": ["The Syslog applet is active on all cluster nodes", "The Kafka applet is active on the primary only", "The Kafka applet is active on all cluster nodes", "The Syslog applet runs on the primary only"], "a": [0, 1], "e": "Syslog is active/active (all nodes); Kafka is active/passive (primary active, standbys synchronized)."},
+{"d": 2, "t": 2, "s": "Using a development tenant's remote repository, which two objects can be pushed or pulled? (Choose two.)", "o": ["Scripts", "Layouts", "Lists", "Parsing rules"], "a": [0, 1], "e": "Scripts and layouts are push/pull-supported; parsing rules, lists, correlation/data-model rules, and dashboards are not."},
+{"d": 4, "t": 2, "s": "Which two are default states for Cortex XSIAM update settings? (Choose two.)", "o": ["Content Rollout is delayed", "Content Staging is ON", "Agent Auto-Upgrade is OFF", "Content Auto-Update is ON"], "a": [2, 3], "e": "Defaults: Content Auto-Update ON, Agent Auto-Upgrade OFF, Staging OFF, Content Rollout Immediate."},
+{"d": 1, "t": 3, "s": "Building 3 admins carry the scope tag EG:Building3. With SBAC in Restrictive mode, when can a scoped user act on an endpoint?", "o": ["Only when they hold all of the endpoint's scoped tags", "When they hold at least one of the endpoint's tags", "For every endpoint, regardless of its tags", "Only for endpoints that they enrolled"], "a": 0, "e": "Restrictive mode requires the user to hold ALL of an entity's scoped tags; Permissive needs only one matching tag."},
+{"d": 2, "t": 3, "s": "An alert holds files of many types, but a detonation sub-playbook should receive only the .exe files. What should the engineer use in the task?", "o": ["A filter on the file extension", "A transformer on the file extension", "A parsing rule on the alert", "A data model rule on the alert"], "a": 0, "e": "Filters extract a relevant subset (files whose extension equals exe); transformers reshape values, they don't select."},
+{"d": 3, "t": 2, "s": "Where does Cortex XSIAM audit every correlation-rule execution, including start times, retries, and failures?", "o": ["The correlations_auditing dataset", "The parsing_rules_errors dataset", "The xdr_data dataset", "The XDR Collector audit logs"], "a": 0, "e": "correlations_auditing records Initiated/Completed/Error entries and metrics for every correlation execution."},
+{"d": 2, "t": 2, "s": "Which built-in transformer returns the number of elements in a list?", "o": ["Slice", "count", "Split", "Unique"], "a": 1, "e": "count returns the element count; Slice returns a sub-range, Split makes an array from a string, Unique de-dupes."}
+],
+B:[
+{"d": 1, "t": 4, "s": "Which Broker VM image pairing is correct?", "o": ["VMDK for Microsoft Azure; VHD for AWS", "VHD-Azure for VMware ESXi; OVA for Microsoft Azure", "VHD-Azure for Microsoft Azure; OVA for VMware ESXi", "QCOW2 for Microsoft Azure; OVA for KVM"], "a": 2, "e": "Azure uses a distinct VHD-Azure image; ESXi uses OVA, Hyper-V uses standard VHD, AWS/GCP use VMDK."},
+{"d": 1, "t": 3, "s": "A Broker VM will only proxy agent traffic with no collectors. Which sizing is permitted?", "o": ["2 CPU cores, 8 GB RAM, 512 GB disk", "4 CPU cores, 4 GB RAM, 256 GB disk", "2 CPU cores, 16 GB RAM, 1024 GB disk", "1 CPU core, 8 GB RAM, 512 GB disk"], "a": 0, "e": "An agent-proxy-only Broker may drop to 2 cores; RAM/disk baselines still apply, and collection needs the full 4 cores."},
+{"d": 1, "t": 4, "s": "How should you plan a Broker VM's outgoing bandwidth?", "o": ["Fixed at a constant 10 Mbit/s regardless of incoming", "At about 25% of incoming (up to ~50% under instability)", "Equal to the incoming bandwidth, roughly one to one", "At about 75% of the incoming bandwidth under all conditions"], "a": 1, "e": "Plan outgoing at ~25% of incoming, rising toward 50% only under instability; the link must exceed 10 Mbit/s."},
+{"d": 1, "t": 3, "s": "How does an automatic rolling upgrade proceed in a Broker cluster?", "o": ["Standbys upgrade first, then the Primary role moves to a standby", "Only the Primary upgrades and the standbys mirror it afterwards", "The Primary node upgrades first, then all standbys upgrade together", "All nodes upgrade at the same time to stay perfectly in sync"], "a": 0, "e": "Rolling upgrade updates standbys first, switches Primary to an upgraded standby, then upgrades the old Primary."},
+{"d": 1, "t": 4, "s": "What happens when you remove the Primary node from a Broker cluster?", "o": ["The removed node is promoted permanently and keeps its own config", "The entire cluster is deleted and must be rebuilt from scratch", "Nothing changes and its applets keep running on the removed node", "Failover occurs and the removed node resets to standalone defaults"], "a": 3, "e": "Removing the Primary triggers failover; the removed node reverts to a standalone Broker with default settings."},
+{"d": 1, "t": 4, "s": "From which sources does the Cloud Identity Engine synchronize identities?", "o": ["Only cloud directories such as Okta, Entra ID, and OneLogin SSO", "On-prem Active Directory plus Entra ID, Okta, and Google Cloud Identity", "Only on-premises Active Directory domains reachable via the engine", "Local endpoint accounts discovered by the Cortex XDR agent itself"], "a": 1, "e": "CIE syncs on-prem AD and cloud directories (Entra/Okta/Google) for identity context and risk sharing."},
+{"d": 1, "t": 3, "s": "A Broker VM's registration token expired mid-setup. What do you do?", "o": ["Rebuild the Broker VM from a fresh image and re-add its applets", "Wait for the registration token to auto-renew within 24 hours", "Re-register with a new token; prior configuration is reinstated", "Open a Palo Alto support case to have the token reset for you"], "a": 2, "e": "Expired brokers are re-registered with a new token, after which prior configuration is reinstated."},
+{"d": 1, "t": 2, "s": "For agentless WEF collection, what acts as the subscription manager?", "o": ["The Broker VM FQDN, so DNS resolution is required", "The peer-to-peer port opened to each endpoint", "The Broker VM MAC address, with no DNS needed", "The tenant API key configured on each endpoint"], "a": 0, "e": "The Broker VM FQDN is the WEF/WEC subscription manager, so endpoints must resolve it via DNS."},
+{"d": 1, "t": 4, "s": "Under a Cortex XDR Prevent license, which applet can be clustered?", "o": ["Only the Syslog Collector applet", "No applets can be clustered under Prevent", "Only the Local Agent Settings applet", "Any collector applet"], "a": 2, "e": "With XDR Prevent, only Local Agent Settings is available for HA clustering; collector applets need XDR Pro/XSIAM."},
+{"d": 2, "t": 4, "s": "Which parser handles unstructured logs when the format can't be identified?", "o": ["Raw Text", "JSON", "CEF", "Winlogbeat"], "a": 0, "e": "Raw Text ingests unstructured plain text and is the fallback when no format is identified."},
+{"d": 2, "t": 3, "s": "How is a JSON log's data stored, and what may change?", "o": ["As a key-value table, values unchanged except timestamps", "Converted entirely into the XDM normalized schema on ingest", "Discarded as raw text once all the keys have been extracted", "Truncated to the first 5 MB and stored as a single string"], "a": 0, "e": "Structured logs are split into a key-value table; values are unaltered except timestamps, which may convert to epoch."},
+{"d": 2, "t": 4, "s": "What is the caveat of ingesting NGFW logs through Cribl?", "o": ["It normalizes NGFW data into XDM before ingestion", "NGFW data cannot be ingested through Cribl at all", "It omits the Enhanced Application Logging (EAL) layer", "It adds the Enhanced Application Logging layer"], "a": 2, "e": "NGFW through Cribl loses the EAL layer; use dedicated Cortex collectors for PANW products and stream raw data."},
+{"d": 2, "t": 3, "s": "Which content types are push/pull-supported through a remote repository?", "o": ["Dashboards, lists, parsing rules, and data model rules", "Playbooks, scripts, integrations, layouts, and classifiers", "Correlation rules, data model rules, and parsing rules", "Correlation rules, data model rules, dashboards, and lists"], "a": 1, "e": "Push/pull supports alert/indicator types & fields, layouts, classifiers, integrations, playbooks, scripts; not parsing/data-model/correlation rules, dashboards, or lists."},
+{"d": 2, "t": 4, "s": "Which statement about development tenants is correct?", "o": ["They cannot access production data and aren't for performance tests", "They mirror the production data set for realistic end-to-end testing", "They are provisioned with more compute than the production tenant has", "They ingest telemetry at the same full throughput as production"], "a": 0, "e": "Dev tenants have no production data, limited endpoints, fewer resources, and aren't intended for performance checks."},
+{"d": 2, "t": 3, "s": "Which command pulls indicators from text and can create them?", "o": ["!ip", "!enrichIndicators", "!extractIndicators", "!setIndicators"], "a": 2, "e": "!extractIndicators pulls indicators from text and can create/enrich; !enrichIndicators only enriches existing ones."},
+{"d": 2, "t": 4, "s": "Which are the feed indicator expiration methods?", "o": ["Only when the shared enrichment cache interval eventually expires", "Only a fixed time interval configured on each feed instance itself", "Only when an analyst manually deletes the indicator from the table", "Indicator type, time interval, never, or when removed from the feed"], "a": 3, "e": "Feed expiration methods: by indicator type, a time interval, never expire, or when removed from the feed."},
+{"d": 2, "t": 3, "s": "What happens to indicators from an enrichment-excluded feed?", "o": ["They are enriched but not stored", "They are dropped before ingestion", "They are extracted and saved but not enriched", "They automatically bypass the exclusion list"], "a": 2, "e": "Enrichment-excluded feeds (Azure, Office 365, AWS, etc.) save indicators without enriching them to conserve resources."},
+{"d": 2, "t": 4, "s": "What defines a Data Collection playbook task?", "o": ["A single-question survey that decides the branch taken", "A multi-question form whose answers are stored in context", "A conditional check against an entity within the playbook", "A nested sub-playbook that runs inside the parent"], "a": 1, "e": "Data Collection = multi-question form (answers to context); Ask = single-question branch; Sub-playbook = nested playbook."},
+{"d": 2, "t": 3, "s": "Which is true about searching War Room content?", "o": ["Files are indexed but notes are not", "All entries are indexed for full-text search", "Only command outputs are indexed", "Notes and chats are not indexed for search"], "a": 3, "e": "XSIAM does not index notes and chats; other entry types can be filtered but notes/chats aren't searchable."},
+{"d": 3, "t": 4, "s": "In which parsing-rule section is case_sensitive valid?", "o": ["Any section of the rule", "Only the INGEST section", "Only the RULE section", "The COLLECT and EXTEND sections"], "a": 1, "e": "Within parsing rules, case_sensitive is valid only in the INGEST section."},
+{"d": 3, "t": 3, "s": "Why can't you attach a parsing rule to panw_ngfw_traffic_raw?", "o": ["Parsing rules require an admin role for that particular dataset", "Parsing rules cannot be applied to panw_ngfw_*_raw datasets", "That dataset can only be queried directly from cold storage", "That dataset needs a custom multiline parsing regex first"], "a": 1, "e": "PANW NGFW and observability raw datasets don't accept parsing rules; that data is handled natively."},
+{"d": 3, "t": 3, "s": "Which XQL is valid to count distinct IPs per user in a correlation rule?", "o": ["dataset = xdr_data | comp count_distinct(ip) as n by user | limit 25", "dataset in (xdr_*) | comp count_distinct(ip) as n by user", "dataset = xdr_data | comp count_distinct(ip) n by user | limit 25", "dataset = xdr_data | top 25 ip | comp count_distinct(ip) as n"], "a": 0, "e": "comp requires 'as'; dataset wildcards and top are unsupported in correlation rules."},
+{"d": 3, "t": 4, "s": "Which is true about the transaction stage in correlation rules?", "o": ["It is only supported in a Real Time rule", "It replaces the comp stage", "It is not supported in a Real Time rule", "It requires the config stage first"], "a": 2, "e": "transaction isn't supported in Real Time correlation rules; call/top/tag/wildcards are unsupported in any correlation rule."},
+{"d": 3, "t": 3, "s": "A Multi Select dashboard filter uses which operator and value source?", "o": ["The equals operator, with predefined values only", "The IN operator, with dynamic or predefined values", "The CONTAINS operator, with dynamic values only", "The LIKE operator, with a single typed value"], "a": 1, "e": "Multi Select uses IN with dynamic (XQL-sourced) or predefined values; Single Select and Free text use equals."},
+{"d": 3, "t": 4, "s": "Which resulting action is exclusive to Scheduled correlation rules?", "o": ["Generating an alert on every single match found", "Saving results to a dataset and updating lookups", "Suppressing duplicate alerts by a chosen field", "Applying a saved drill-down query to the results"], "a": 1, "e": "Save-to-dataset and lookup add/remove are Scheduled-only; Real Time rules can only generate alerts."},
+{"d": 3, "t": 2, "s": "How do you change the logic of a global (built-in) BIOC rule?", "o": ["Delete it and rebuild it as user-defined", "Copy it with Save as New or add an exception", "Edit the global rule directly in place", "Convert it into a correlation rule"], "a": 1, "e": "Global BIOC rules are read-only; use Save as New (or add exceptions) rather than editing the original."},
+{"d": 3, "t": 3, "s": "When two incidents are merged, whose context data is preserved?", "o": ["The target incident's; the source incident's is discarded", "The source incident's; the target incident's is discarded", "Both incidents' context data is combined into the merged case", "Neither incident's; all context data is cleared on the merge"], "a": 0, "e": "On merge, source-incident context is discarded while the target incident's context is preserved."},
+{"d": 3, "t": 4, "s": "You edit a widget in the Widget Library. What is affected?", "o": ["Only the dashboards created after the edit is saved", "No dashboards change until each one is re-saved", "Every dashboard or report that includes the widget", "A copy is made and the original widget is untouched"], "a": 2, "e": "Editing a library widget propagates to every dashboard/report that includes it."},
+{"d": 3, "t": 2, "s": "Which is a valid drilldown Action On Click target?", "o": ["Permanently edit the underlying dataset", "Change the tenant's license tier", "Open XQL Search with the clicked value", "Delete the widget from the dashboard"], "a": 2, "e": "Drilldowns can filter in-dashboard, link to a dashboard, open XQL Search, open a URL, or generate a report."},
+{"d": 4, "t": 4, "s": "Which statement about exceptions and exclusions is FALSE?", "o": ["Deleting an exclusion restores previously suppressed alerts", "An alert exclusion suppresses alert visibility", "An agent exception changes prevention behavior", "A narrow hash exception is safer than a broad exclusion"], "a": 0, "e": "Matched alerts stay suppressed even after deleting the exclusion; the other statements are accurate."},
+{"d": 4, "t": 3, "s": "Which pairing of upgrade delays is correct?", "o": ["Agent-upgrade up to 30 days; content rollout 7-45 days", "Agent-upgrade 7-45 days; content rollout up to 30 days", "Both of these delays share a common maximum of 7 days", "Both of these delays share a common maximum of 45 days"], "a": 1, "e": "Agent-upgrade delay is 7-45 days; content rollout delay is up to 30 days; don't invert them."},
+{"d": 4, "t": 4, "s": "What is the global cap on parallel agent upgrades?", "o": ["Up to 500, with a single batch during week one", "Unlimited upgrades after the first 24 hours", "Up to 1,000 upgrades, starting from the first day", "Up to 100 upgrades, with no batching applied"], "a": 0, "e": "First week = single batch; then up to 500 parallel upgrades, with a minimum 4-hour scheduling window."},
+{"d": 4, "t": 3, "s": "A newly installed agent isn't blocking for a few minutes. Why?", "o": ["It runs detect-only for the first 24 hours", "It needs ~5-10 minutes to fetch its first content", "It requires a reboot before protecting", "It waits for the 7-day content delay to clear"], "a": 1, "e": "A fresh agent needs ~5-10 minutes to fetch first content; it isn't protected until then."},
+{"d": 4, "t": 4, "s": "Which cytool command reports agent version, content version, and protection?", "o": ["cytool info query", "cytool runtime start", "cytool status --all", "cytool checkin"], "a": 0, "e": "cytool info query returns local agent version, content version, and protection status."},
+{"d": 4, "t": 3, "s": "What is the documented cytool sequence to cycle agent components?", "o": ["cytool runtime stop, then runtime start, then checkin", "cytool scan query, followed by cytool enum output", "cytool protect disable, then protect enable again", "cytool reset, then fully reinstall the endpoint agent"], "a": 0, "e": "Cycle components with runtime stop/start, then checkin to re-sync with the tenant."},
+{"d": 4, "t": 2, "s": "Which cytool commands help diagnose partial connectivity to Cortex URLs?", "o": ["cytool token query and cytool last_checkin", "cytool enum and cytool scan query", "cytool runtime stop and cytool checkin", "cytool connectivity_test and cytool proxy query"], "a": 3, "e": "connectivity_test probes the known URLs and proxy query shows the agent's cloud-defined proxies."},
+{"d": 4, "t": 4, "s": "Which is true about agent support files?", "o": ["Emailed to Palo Alto and it wipes the endpoint data", "Kept for 7 days with a 30-day secure download link", "Console-retrieved, kept ~30 days, ~7-day secure link", "Stored on the endpoint indefinitely with no expiry"], "a": 2, "e": "Support files are console-retrieved, retained ~30 days, with a ~7-day secure link, and are password-protected."},
+{"d": 4, "t": 3, "s": "Why might an XQL query over a forensic dataset return nothing?", "o": ["Forensic datasets are returned in every query by default", "Forensic datasets can only ever live in cold storage tiers", "Forensic datasets are excluded unless explicitly queried", "Forensic datasets require a connected Broker VM to query"], "a": 2, "e": "Forensic datasets aren't returned unless the query explicitly targets them."},
+{"d": 4, "t": 3, "s": "A hardened server cannot reach the Cortex XSIAM cloud directly, but it can reach a Broker VM at brk-proxy.corp.local whose Agent Proxy applet listens on port 8080. Which command configures the Cortex XDR agent to route its traffic through that proxy?", "o": ["cytool proxy add --address brk-proxy.corp.local:8080", "cytool proxy set \"brk-proxy.corp.local:8080\"", "cytool set proxy \"brk-proxy.corp.local\" 8080", "cytool configure proxy brk-proxy.corp.local:8080"], "a": 1, "e": "The correct cytool form is proxy set with a quoted host:port, after which the agent routes through the Broker VM Agent Proxy; the other forms use flags or the wrong verb order that cytool does not accept."},
+{"d": 4, "t": 3, "s": "Why can't a particular dataset be deleted?", "o": ["Only datasets held in cold storage are allowed to be deleted", "Datasets can never be deleted once they have been created", "A correlation rule or dataset view depends on it", "It has already exceeded its configured retention window"], "a": 2, "e": "A dataset can't be deleted while a correlation rule (or dataset view) references it; remove the dependency first."},
+{"d": 2, "t": 3, "s": "When several transformers are applied to one field in a task, which two statements are true? (Choose two.)", "o": ["You can reorder them by click-and-drag", "They are applied in the order they appear", "They always run before any filter on the field", "Only the first transformer is applied"], "a": [0, 1], "e": "Multiple transformers apply in listed order and can be reordered by dragging."},
+{"d": 2, "t": 3, "s": "You need a filter and a transformer that aren't built in. Which two script tags create them? (Choose two.)", "o": ["The filter tag for a custom filter", "The automation tag for both of them", "The operator tag for both of them", "The transformer tag for a custom transformer"], "a": [0, 3], "e": "Custom filters use a script tagged filter; custom transformers use the transformer tag (entirelist for whole-array)."},
+{"d": 3, "t": 2, "s": "Which two parsing-rule sections are optional? (Choose two.)", "o": ["The drop stage", "The CONST section", "The INGEST section", "The EXTEND section"], "a": [1, 3], "e": "INGEST is the only mandatory section; COLLECT, CONST, RULE, and EXTEND are optional."},
+{"d": 2, "t": 3, "s": "Which two statements about the War Room are correct? (Choose two.)", "o": ["Entry IDs use the format incident_id#entry", "The ! prefix runs commands, scripts, and built-ins", "Notes and chats are not indexed for search", "The incident War Room includes playbook entries"], "a": [1, 2], "e": "Notes/chats aren't indexed; ! runs commands. Entry IDs are entry@incident; the incident War Room omits playbook entries."},
+{"d": 1, "t": 3, "s": "Which two statements correctly describe SBAC modes? (Choose two.)", "o": ["Restrictive requires all of the entity's tags", "Permissive requires all of the entity's tags", "Permissive grants access with one matching tag", "Restrictive grants access with one matching tag"], "a": [0, 2], "e": "Permissive = at least one matching scope tag; Restrictive = the user must hold all of the entity's scoped tags."},
+{"d": 4, "t": 3, "s": "Which two conditions let a Cortex XDR agent use a Broker VM as a content download source? (Choose two.)", "o": ["The Agent Settings profile names it a Download Source", "The Device Configuration profile lists the Broker VM", "The Broker VM is configured with an FQDN", "The agent authenticates with a machine certificate"], "a": [0, 2], "e": "The Broker needs an FQDN and the Agent Settings profile must set it as a Download Source (no certificate needed)."},
+{"d": 1, "t": 3, "s": "With SBAC in Permissive mode, what can a user scoped to a single tag access?", "o": ["Only entities that have no tags assigned", "Only entities carrying all of their scoped tags", "Every entity in the tenant, ignoring tags", "Any entity carrying at least one of their scoped tags"], "a": 3, "e": "Permissive grants access to any entity that shares at least one of the user's scope tags."},
+{"d": 3, "t": 2, "s": "Where are Data Model Rule compilation errors (syntax, bad regex) recorded for troubleshooting?", "o": ["The broker_vm_errors dataset", "The correlations_auditing dataset", "The audit_management_logs dataset", "The parsing_rules_errors dataset"], "a": 3, "e": "Data Model Rule compilation errors are written to parsing_rules_errors (which also holds Parsing Rules errors)."},
+{"d": 2, "t": 3, "s": "A playbook must convert a timestamp from a non-Unix format to Unix format. A filter or a transformer?", "o": ["A transformer, which formats or modifies the value", "A filter, which formats the value", "A classifier on the field", "A correlation rule on the field"], "a": 0, "e": "Transformers modify/format data (e.g., a date to Unix); filters only extract a relevant subset."},
+{"d": 2, "t": 2, "s": "Which automation stores a value in context under a key that you name?", "o": ["The Set automation", "The Print automation", "The extractIndicators command", "The setAlert script"], "a": 0, "e": "The Set script/automation stores the given value in context under the key you define."}
+],
+C:[
+{"d": 1, "t": 4, "s": "Which Broker VM image-and-instance requirement is correct?", "o": ["OVA on AWS requires at least a t3.medium instance", "VMDK on AWS requires at least a t3.xlarge instance", "QCOW2 on GCP requires at least a t2.micro instance", "VHD on AWS requires at least a t3.large instance"], "a": 1, "e": "AWS uses the VMDK image with a minimum t3.xlarge; OVA is for ESXi and QCOW2 for KVM/Nutanix/Alibaba."},
+{"d": 1, "t": 3, "s": "What is the standard (non-caching) Broker VM specification?", "o": ["8 CPU cores, 8 GB RAM, 1024 GB disk", "4 CPU cores, 8 GB RAM, 512 GB thin-provisioned disk", "2 CPU cores, 8 GB RAM, 512 GB thick-provisioned disk", "4 CPU cores, 16 GB RAM, 256 GB disk"], "a": 1, "e": "The standard build is 4 cores, 8 GB RAM, 512 GB thin-provisioned; caching duty raises it to 8 cores/1024 GB."},
+{"d": 1, "t": 4, "s": "Which applets operate in active/active mode within a Broker cluster?", "o": ["Syslog, NetFlow, Windows Event Collector, Local Agent Settings", "Kafka, CSV, Database, FTP, and the Network Mapper collectors", "Network Mapper, Files & Folders, Kafka, and the CSV collector", "CSV, FTP, Database, and the Local Agent Settings applet only"], "a": 0, "e": "Active/active (all nodes): Syslog, NetFlow, WEC, Local Agent Settings; the rest are active/passive."},
+{"d": 1, "t": 3, "s": "Which event triggers automatic Primary-node failover in a Broker cluster?", "o": ["A routine content update downloading to the affected node", "Failure of an internal component such as MariaDB or Redis", "A single correlation alert firing on the affected node", "CPU briefly touching 70 percent for a single minute"], "a": 1, "e": "Failover triggers include internal-component failure (MariaDB/Redis/RabbitMQ/Docker), disk-full, applet crash, lost connectivity, or CPU/memory >95% for >10 min."},
+{"d": 1, "t": 4, "s": "Which is NOT required to add a Broker VM to an HA cluster?", "o": ["The joining node must not be older than the cluster", "The joining node must be in a Connected state", "The joining node must be version 19.0 or later", "The joining node must already be a Primary"], "a": 3, "e": "A joining node becomes standby; it needn't already be Primary. It must be v19.0+, Connected, and not older than the cluster."},
+{"d": 1, "t": 3, "s": "Which timing expectation for Broker VMs is correct?", "o": ["A Broker VM should be created within about 60 minutes", "A Broker VM should be created within about 15 minutes", "Applet memory syncs to the tenant every hour", "Cluster nodes sync configuration every 30 minutes"], "a": 1, "e": "A Broker VM is expected to be created within ~15 minutes; applet memory syncs roughly every 5 minutes."},
+{"d": 1, "t": 4, "s": "A private repo URL is outside the allow list. How do you reach it?", "o": ["Through an engine load-balancing group", "By switching to the built-in repository", "Through an engine (engine groups aren't supported)", "By adding the URL to the allow list from the Broker"], "a": 2, "e": "An out-of-allow-list private-repo URL is reached through an engine; engine groups aren't supported for this."},
+{"d": 1, "t": 2, "s": "What does Identity Analytics require beyond Analytics itself?", "o": ["The Cloud Identity Engine", "A private remote repository", "An Attack Surface Management add-on", "A dedicated Broker VM cluster"], "a": 0, "e": "Identity Analytics requires the Cloud Identity Engine plus Analytics enabled."},
+{"d": 1, "t": 3, "s": "Which statement about Broker cluster communication is correct?", "o": ["Each cluster node must be paired with its own separate tenant", "An external controller VM coordinates all of the cluster nodes", "The cluster nodes must communicate directly with each other over the LAN", "A heartbeat runs to the tenant; nodes need no direct communication"], "a": 3, "e": "The heartbeat is node-to-tenant; nodes don't need mutual communication, and the cluster is managed tenant-side."},
+{"d": 2, "t": 4, "s": "What dataset does the HTTP Log Collector create?", "o": ["It writes directly into xdr_data", "A single shared http_raw dataset", "A Vendor_Product_raw dataset", "It requires a preexisting dataset to write to"], "a": 2, "e": "The HTTP collector creates a <Vendor>_<Product>_raw dataset and accepts Raw/JSON/CEF/LEEF up to 80,000 EPS."},
+{"d": 2, "t": 3, "s": "A Filebeat NGINX profile omits add_fields. Which dataset is created?", "o": ["nginx_nginx_raw, because module_module_raw is the default", "microsoft_windows_raw, which is the default for Winlogbeat", "nginx_web_raw, taken from the module category name", "raw_nginx, using a generic raw dataset name prefix"], "a": 0, "e": "Without add_fields vendor/product, the default is module_module_raw, i.e. nginx_nginx_raw for the NGINX module."},
+{"d": 2, "t": 3, "s": "Where do you configure a remote repository (push/pull)?", "o": ["Settings > Configurations > Object Setup > Indicators page", "Settings > Configurations > General > Remote Repository Settings", "Settings > Configurations > Data Broker > Engines and Broker VMs", "Marketplace > Content Packs > Repository Configuration"], "a": 1, "e": "Remote repository (push/pull) is configured under Settings > Configurations > General > Remote Repository Settings."},
+{"d": 2, "t": 4, "s": "Which content type is NOT push/pull-supported?", "o": ["Integrations", "Playbooks", "Scripts", "Correlation rules"], "a": 3, "e": "Correlation, parsing, and data-model rules, dashboards, and lists aren't push/pull; playbooks/scripts/integrations are."},
+{"d": 2, "t": 3, "s": "What does Quiet Mode do to a playbook task?", "o": ["It suppresses every alert that the task would generate", "It runs the task a single time with no retry on error", "It stops the task from writing any War Room entries", "It hides inputs/outputs and skips indicator extraction"], "a": 3, "e": "In Quiet Mode, tasks don't show inputs/outputs or extract indicators, though errors and warnings are still logged."},
+{"d": 2, "t": 4, "s": "Two users open the same playbook to edit. What happens?", "o": ["The last user to open the playbook is granted the edit lock", "Editing stays locked until a tenant admin approves the change", "All users can edit at once and their changes are auto-merged", "The first user edits; the others are placed in view-only mode"], "a": 3, "e": "Only the first user can edit; others are view-only until the editor closes it, logs out, or an admin force-unlocks."},
+{"d": 2, "t": 3, "s": "How do you avoid source-IP rate limits on a feed like WHOIS?", "o": ["Increase the feed fetch interval to once every few hours", "Run the feed on an engine to use a dedicated source IP", "Disable the enrichment cache for that feed instance", "Turn on Bypass exclusion list for the feed instance"], "a": 1, "e": "Feeds with source-IP rate limits should run on an engine so the external service sees one dedicated IP."},
+{"d": 2, "t": 4, "s": "Which describes Marketplace content-pack support origins?", "o": ["Palo Alto (Cortex), partner, developer, and community", "Gold, silver, and bronze tiers assigned by support contract", "Certified vendors and uncertified community authors only", "Enterprise, business, and free community edition packs"], "a": 0, "e": "Content packs are supported by Palo Alto (Cortex), partners, developers, or the community."},
+{"d": 2, "t": 3, "s": "In the War Room CLI, which prefix runs commands, scripts, and built-ins?", "o": ["The exclamation mark (!) prefix", "The forward slash (/) prefix", "The at sign (@) prefix", "The hash (#) prefix"], "a": 0, "e": "! runs integration commands/scripts/built-ins; !markAsNote flags an entry as a note."},
+{"d": 2, "t": 4, "s": "How does the incident War Room differ from the alert War Room?", "o": ["It cannot run any commands", "It has no command line", "It includes all playbook entries", "It omits playbook-specific entries"], "a": 3, "e": "The incident War Room is communication-focused and, unlike the alert War Room, doesn't include playbook-specific entries."},
+{"d": 3, "t": 4, "s": "What is the default fate of an event that matches no parsing-rule logic?", "o": ["It is set by the drop stage", "It is dropped by default", "It is kept only in the RULE section", "It is kept by default"], "a": 3, "e": "no_hit defaults to keep; an explicit drop stage discards events regardless of that default."},
+{"d": 3, "t": 3, "s": "One event lands in two datasets, doubling storage. Which cause fits?", "o": ["The mapper duplicated the event during ingestion", "A drilldown query accidentally ran the ingest twice", "Two independent parsing rules both matched the event", "The Broker cluster is configured as active/active"], "a": 2, "e": "Parsing rules evaluate independently; if two rules match one event it lands in both datasets, doubling storage."},
+{"d": 3, "t": 3, "s": "Which XQL is valid to count failed logins per source IP?", "o": ["dataset = okta_okta_raw | top 25 src_ip | filter outcome = \"FAILURE\"", "dataset = okta_okta_raw | filter outcome = \"FAILURE\" | comp count(outcome) as n by src_ip", "dataset in (okta_*) | filter outcome = \"FAILURE\" | comp count(outcome) as n by src_ip", "dataset = okta_okta_raw | comp count(outcome) n by src_ip | filter outcome = \"FAILURE\""], "a": 1, "e": "comp needs 'as'; wildcards and top are unsupported, and filtering a raw field should precede aggregation."},
+{"d": 3, "t": 4, "s": "Which is true about field replacement in an Alert Name?", "o": ["Text in double quotes is replaced using the matching context value", "Text in double quotes is treated literally, with no replacement", "$field works even when that field isn't present in the query", "Backticks are used to reference ordinary standard field names"], "a": 1, "e": "Double-quoted text is literal; $field/$xdm.* replace values (the field must exist), and backticks handle special characters."},
+{"d": 3, "t": 3, "s": "Which correlation-rule limits are correct?", "o": ["No auto-disable; time frame up to 90 days", "Auto-disabled at 5,000 hits/24h; time frame up to 7 days", "Auto-disabled at 10,000 hits/24h; time frame up to 30 days", "Auto-disabled at 1,000 hits/24h; time frame up to 24 hours"], "a": 1, "e": "A correlation rule auto-disables at 5,000+ hits/24h; its query time frame can be up to 7 days, running as often as every 10 minutes."},
+{"d": 3, "t": 4, "s": "When does a BIOC auto-create a SHA256 exception?", "o": ["After it hits 100 endpoints, by deleting the rule", "When it hits 10 endpoints within 1 hour", "When it hits 50 endpoints within 24 hours", "When it hits over 100 endpoints within 72 hours"], "a": 3, "e": "A BIOC auto-creates a SHA256 exception at over 100 endpoints within 72 hours; it also auto-disables at 5,000 hits/24h."},
+{"d": 3, "t": 2, "s": "After merging, when does the resulting incident auto-close?", "o": ["Only after the 186-day retention window", "Immediately at the moment of the merge", "It never closes on its own automatically", "When all of its alerts are resolved"], "a": 3, "e": "Resolved alerts stay linked; once all are resolved the incident closes automatically."},
+{"d": 3, "t": 3, "s": "Which is true when building a custom dashboard?", "o": ["Private dashboards are visible to every role", "It can be Private (creator-only) or set as default", "All dashboards are public and shared with all roles", "Dashboards cannot be set as a default view"], "a": 1, "e": "Custom dashboards can be Private (creator-only) or default; the builder shows mock data until Real Data is toggled."},
+{"d": 3, "t": 4, "s": "Where is the regexcapture function available?", "o": ["In any XQL Search query", "Only with Instance Administrator rights", "Only inside parsing rules", "Only on cold-storage datasets"], "a": 2, "e": "regexcapture is parsing-only; parse_timestamp and parse_epoch are the parsing-time time functions."},
+{"d": 3, "t": 2, "s": "What is the fastest way to schedule a PDF that matches a dashboard?", "o": ["Right-click the dashboard and Save as report template", "Rebuild each of the widgets inside a brand-new report", "Export the raw XQL query results to a file on a timer", "Take a scheduled screenshot of the dashboard each day"], "a": 0, "e": "Any dashboard can be saved as a report template, reusing its widgets for scheduled reporting."},
+{"d": 4, "t": 4, "s": "Which is NOT a Central Exception Configuration type?", "o": ["Support Exceptions", "Alert Exclusions", "Disable Prevention", "Correlation Exceptions"], "a": 3, "e": "The types are Alert Exclusions, IOC/BIOC Suppression, Disable Injection and Prevention, Disable Prevention, Legacy Agent Exceptions, Support Exceptions."},
+{"d": 4, "t": 3, "s": "Which attributes can an IOC/BIOC Suppression rule use?", "o": ["Only the source IP, the destination IP, and the destination port", "Only the SHA256 hash and the MD5 hash of the flagged process image", "Any combination of alert fields you choose to filter within the rule", "One of: SHA256, process name, path, signer, user, CGO, or command line"], "a": 3, "e": "IOC/BIOC Suppression uses one such process attribute; multi-criteria suppression requires an alert exclusion."},
+{"d": 4, "t": 4, "s": "With a two-day content rollout delay, what does the agent do?", "o": ["It stops all content updates entirely for two whole days", "It waits a full seven days before taking any new content", "It does not use content released in the last 48 hours", "It discards any content that is older than 48 hours old"], "a": 2, "e": "A 2-day content rollout delay means content from the last 48 hours isn't used; the max content delay is 30 days."},
+{"d": 4, "t": 3, "s": "After an upgrade where existing content can't be used, when does new content start?", "o": ["Within roughly 30 minutes, regardless of the download source", "Only after the endpoint has been rebooted following the upgrade", "Never, because agent content is not re-fetched after an upgrade", "Within ~1 minute via P2P or ~5 minutes from the server"], "a": 3, "e": "Post-upgrade content-version mismatches resolve within ~1 min (P2P) or ~5 min (server)."},
+{"d": 4, "t": 4, "s": "Which cytool command adds endpoint tags, and what's the gotcha?", "o": ["cytool group add; spaces in names are disallowed", "cytool tag set; here the tag names are case-insensitive", "cytool endpoint_tags add; tag names are case-sensitive", "cytool label add; the endpoint must be rebooted"], "a": 2, "e": "cytool endpoint_tags add \"tag1[,tag2]\" adds tags; the names are case-sensitive."},
+{"d": 4, "t": 3, "s": "A disconnected endpoint rotated its token. How do you recover server actions?", "o": ["cytool info query, then fully reinstall the endpoint agent", "cytool get key, then click Reset Agent in the web console", "cytool auth print, then add a new Broker VM to the tenant", "cytool token query, then paste the hash into Retrieve Token"], "a": 3, "e": "cytool token query prints the token; paste its hash into Retrieve Token on the server to get the password for agent functions."},
+{"d": 4, "t": 2, "s": "Which cytool command lists processes where the agent injects EPMs?", "o": ["cytool inject show", "cytool modules ps", "cytool epm list", "cytool enum"], "a": 3, "e": "cytool enum prints the processes where the agent injects EPMs, useful for injection/compatibility diagnostics."},
+{"d": 4, "t": 4, "s": "Where does cytool live on a Linux endpoint?", "o": ["At C:Program FilesPalo Alto NetworksTraps", "Linux endpoints have no cytool", "At /opt/traps/bin/cytool", "At /usr/local/bin/cytool"], "a": 2, "e": "On Linux, cytool is at /opt/traps/bin; 'cytool runtime start all' starts the agent's product components."},
+{"d": 4, "t": 3, "s": "What is the default retention for Case and Issue data?", "o": ["90 days", "31 days", "186 days", "365 days"], "a": 2, "e": "Case and Issue data default to 186 days of retention."},
+{"d": 4, "t": 3, "s": "After activating Agent Proxy on a Broker VM (proxy01.acme.net, listening port 8888), an engineer must set an air-gapped endpoint's Cortex XDR agent to use it. Which Cytool command is correct?", "o": ["cytool proxy-set \"proxy01.acme.net:8888\"", "cytool proxy set --host proxy01.acme.net --port 8888", "cytool proxy set \"proxy01.acme.net:8888\"", "cytool set-proxy \"proxy01.acme.net:8888\""], "a": 2, "e": "cytool proxy set takes a single quoted \"host:port\" argument (not --flags or a hyphenated command), matching the Broker VM Agent Proxy FQDN and port."},
+{"d": 4, "t": 3, "s": "A playbook's isolation task didn't run for a critical alert. What do you check?", "o": ["Trigger match/order, task conditions in the Debugger, and action-path health", "The dashboard widgets, the report template schedule, and the EDL export", "Broker VM disk usage, the WEC applet state, and NetFlow collector health", "The tenant region, the assigned license tier, and the SSO configuration"], "a": 0, "e": "Validate the trigger (match/order), the task's conditions/inputs in the Debugger, then integration/agent action-path health."},
+{"d": 2, "t": 3, "s": "Which two statements about transformers are correct? (Choose two.)", "o": ["To upper case operates on a whole list at once", "count converts a string to upper case", "entirelist lets a transformer act on a whole array", "Split turns a delimited string into an array"], "a": [2, 3], "e": "Split makes an array from a delimited string; the entirelist tag makes a custom transformer operate on the whole array."},
+{"d": 2, "t": 3, "s": "Which two statements about playbook task types are correct? (Choose two.)", "o": ["A Section header groups tasks and tracks time", "Standard tasks can never run automatically", "Ask collects many questions at once to context", "Data Collection is a multi-question form to context"], "a": [0, 3], "e": "Data Collection = multi-question form to context; Section headers group tasks/track timing; Ask is single-question; Standard can be automated."},
+{"d": 3, "t": 2, "s": "Which two detection families require normalized (not raw) data? (Choose two.)", "o": ["Parsing rules", "Correlation rules", "BIOC rules", "Analytics rules"], "a": [2, 3], "e": "IOC, BIOC, and Analytics need normalized data; correlation rules can run on raw or normalized data."},
+{"d": 1, "t": 2, "s": "Which two statements about the Cloud Identity Engine are correct? (Choose two.)", "o": ["Its data is queried via the pan_dss_raw dataset", "Its data is written into the xdr_data dataset", "It must run in a different region than the tenant", "It is deployed in the same region as the tenant"], "a": [0, 3], "e": "CIE is same-region and its directory data is queried through pan_dss_raw (refreshed daily)."},
+{"d": 2, "t": 3, "s": "Which two statements about indicator commands are correct? (Choose two.)", "o": ["!ip works with no reputation integration enabled", "!extractIndicators can create and enrich indicators", "Playbook tasks extract indicators by default", "!enrichIndicators only enriches existing indicators"], "a": [1, 3], "e": "!extractIndicators extracts+creates/enriches; !enrichIndicators only enriches; reputation commands need an enabled integration; task extraction defaults to none."},
+{"d": 4, "t": 3, "s": "Which two statements about exclusions and exceptions are correct? (Choose two.)", "o": ["An agent exception changes prevention behavior", "An alert exclusion suppresses matched alerts irreversibly", "Deleting an exclusion restores its matched alerts", "IOC/BIOC suppression accepts multiple attributes"], "a": [0, 1], "e": "Exclusions suppress visibility (irreversible for matched alerts); agent exceptions change prevention; IOC/BIOC suppression is single-attribute."},
+{"d": 1, "t": 2, "s": "In which area does SBAC actually restrict a scoped user's access?", "o": ["Every XQL query that the user runs", "The Parsing Rules and Data Model Rules pages", "The Endpoint Administration table and Action Center", "The Marketplace content catalog"], "a": 2, "e": "SBAC applies to Endpoint Admin, Policy Management, Action Center, agent widgets, and Incidents/Alerts — not the pipeline pages."},
+{"d": 3, "t": 2, "s": "Where is an audit entry added each time a Data Model Rule becomes invalid or valid again?", "o": ["The XDR Collector audit logs", "The correlations_auditing dataset", "The Broker VMs page", "The Management Audit Logs"], "a": 3, "e": "Data Model Rule validity changes are logged in Management Audit Logs, with a Notification Center message."},
+{"d": 2, "t": 3, "s": "To filter on a field whose name contains a dot, such as @odata.type, what must the engineer do?", "o": ["Replace the dot with an underscore", "Wrap the whole field name in quotes", "Escape the dot with a backslash (@odata\.type)", "Switch the operator to Contains"], "a": 2, "e": "A dot is treated as a nested-path separator, so escape it with a backslash to filter by the literal field name."},
+{"d": 2, "t": 2, "s": "Which predefined role is purpose-built for scope-based access, limiting a user to endpoints in their scope?", "o": ["Viewer", "Instance Administrator", "Scoped Endpoint Admin", "Security Admin"], "a": 2, "e": "Scoped Endpoint Admin is designed for SBAC — response and agent management limited to the assigned endpoint scope."}
+]
+};
+screenBanks();
+</script>
+</body></html>

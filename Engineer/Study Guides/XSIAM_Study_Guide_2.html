@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XSIAM Engineer — Interactive Learning Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B7A5C; --green-dk:#075C45; --green-lt:#EAF4F0;
+  --ink:#1A2B33; --mut:#5A6B72; --line:#DDE7E3;
+  --bg:#F7FAF8; --card:#FFFFFF;
+  --amber:#B7791F; --amber-lt:#FDF6E7;
+  --red:#B33A3A; --red-lt:#FBEDED;
+  --blue:#2B5A8A; --blue-lt:#EDF3F9;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.65}
+.app{display:flex;min-height:100vh}
+/* ---------- sidebar ---------- */
+.side{width:290px;min-width:290px;background:#0E2A22;color:#CFE6DD;padding:22px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side h1{font-family:'Fraunces',serif;font-size:19px;color:#fff;padding:0 20px 4px}
+.side .sub{font-size:11.5px;color:#7FA99C;padding:0 20px 14px;border-bottom:1px solid #1B4437;line-height:1.5}
+.prog-wrap{padding:12px 20px;border-bottom:1px solid #1B4437}
+.prog-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7FA99C;margin-bottom:6px}
+.prog-bar{height:8px;background:#1B4437;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#2FA37E,#6BD0AC);border-radius:99px;transition:width .4s}
+.prog-num{font-size:11.5px;color:#9FC3B7;margin-top:5px}
+.nav-lv{margin-top:6px}
+.lv-head{display:flex;align-items:center;gap:9px;padding:10px 20px;cursor:pointer;user-select:none;font-weight:600;font-size:13.5px;color:#E7F3EE}
+.lv-head:hover{background:#123528}
+.lv-head .badge{width:24px;height:24px;border-radius:50%;background:#1B4437;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#8FD8BC;flex:none}
+.lv-head.done .badge{background:#2FA37E;color:#04241A}
+.lv-head.locked{opacity:.42;cursor:not-allowed}
+.lv-head .lock{margin-left:auto;font-size:12px}
+.lv-items{display:none;padding-bottom:6px}
+.lv-items.open{display:block}
+.nav-item{display:block;padding:6px 20px 6px 53px;font-size:12.8px;color:#AECDC2;cursor:pointer;border-left:3px solid transparent}
+.nav-item:hover{background:#123528;color:#fff}
+.nav-item.active{border-left-color:#2FA37E;background:#123528;color:#fff}
+.nav-item.viewed::after{content:" ✓";color:#2FA37E}
+.nav-item.quiz-link{color:#F3D9A4;font-weight:600}
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;padding:34px 44px 90px;max-width:1020px}
+.screen{display:none;animation:fade .3s}
+.screen.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.crumb{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px}
+h2.title{font-family:'Fraunces',serif;font-size:30px;line-height:1.2;margin-bottom:6px}
+.lede{color:var(--mut);font-size:16px;margin-bottom:26px;max-width:760px}
+h3{font-family:'Fraunces',serif;font-size:20px;margin:30px 0 10px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:0 0 13px;max-width:780px}
+ul,ol{margin:0 0 14px 22px;max-width:760px}
+li{margin-bottom:6px}
+strong{font-weight:650}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.keyfacts{background:var(--green-lt);border:1px solid #BFDCD2;border-left:4px solid var(--green);border-radius:8px;padding:14px 18px;margin:16px 0;max-width:780px}
+.keyfacts .kf-t{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dk);margin-bottom:6px}
+.keyfacts ul{margin-bottom:0}
+.analogy{background:var(--amber-lt);border:1px solid #EAD9AE;border-left:4px solid var(--amber);border-radius:8px;padding:14px 18px;margin:16px 0;max-width:780px}
+.analogy .an-t{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.warn{background:var(--red-lt);border:1px solid #E8C4C4;border-left:4px solid var(--red);border-radius:8px;padding:14px 18px;margin:16px 0;max-width:780px}
+.warn .wr-t{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;max-width:800px;margin:14px 0 18px;font-size:13.8px;background:#fff}
+th{background:var(--green);color:#fff;text-align:left;padding:8px 12px;font-weight:600;font-size:12.8px}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#FAFCFB}
+code{font-family:var(--mono);font-size:.86em;background:#EDF2F0;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{font-family:var(--mono);font-size:12.8px;background:#12211C;color:#D7EFE5;border-radius:10px;padding:16px 18px;overflow-x:auto;margin:14px 0 18px;max-width:780px;line-height:1.6}
+pre .c{color:#6FA391}
+/* reveal check */
+.reveal{border:1.5px dashed #B9CFC7;border-radius:10px;padding:14px 18px;margin:18px 0;max-width:780px;background:#FCFEFD}
+.reveal .rv-q{font-weight:600;margin-bottom:4px}
+.reveal .rv-q::before{content:"🤔 Check yourself: ";color:var(--green-dk)}
+.reveal .rv-a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:#2C4A40}
+.reveal.open .rv-a{display:block}
+.reveal button{margin-top:8px;background:#fff;border:1.5px solid var(--green);color:var(--green-dk);font-family:'Inter';font-weight:600;font-size:12.5px;border-radius:99px;padding:5px 14px;cursor:pointer}
+.reveal button:hover{background:var(--green-lt)}
+/* framework grid */
+.fw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.fw .cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fw .cell .t{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.fw .cell p,.fw .cell ul{font-size:13.5px;margin-bottom:0}
+.fw .cell ul{margin-left:18px}
+/* footer nav */
+.pgr{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:12px;max-width:780px}
+.btn{font-family:'Inter';font-weight:600;font-size:14px;border-radius:99px;padding:11px 22px;cursor:pointer;border:1.5px solid var(--green);transition:.15s}
+.btn.pri{background:var(--green);color:#fff}
+.btn.pri:hover{background:var(--green-dk)}
+.btn.sec{background:#fff;color:var(--green-dk)}
+.btn.sec:hover{background:var(--green-lt)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* quiz */
+.q-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:14px;max-width:780px}
+.q-stem{font-size:17px;font-weight:600;margin-bottom:16px;max-width:780px;line-height:1.55}
+.opt{display:block;width:100%;max-width:780px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px;font-family:'Inter';font-size:14.5px;cursor:pointer;transition:.12s;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--green-lt)}
+.opt.correct{border-color:var(--green);background:var(--green-lt);font-weight:600}
+.opt.wrong{border-color:var(--red);background:var(--red-lt)}
+.opt:disabled{cursor:default}
+.q-fb{display:none;border-radius:10px;padding:14px 18px;margin:14px 0;max-width:780px;font-size:14px}
+.q-fb.ok{display:block;background:var(--green-lt);border:1px solid #BFDCD2}
+.q-fb.no{display:block;background:var(--red-lt);border:1px solid #E8C4C4}
+.q-fb .fb-t{font-weight:700;margin-bottom:4px}
+.score-big{font-family:'Fraunces',serif;font-size:52px;color:var(--green-dk)}
+.pass-tag{display:inline-block;border-radius:99px;padding:5px 16px;font-weight:700;font-size:13px;margin:10px 0}
+.pass-tag.y{background:var(--green-lt);color:var(--green-dk);border:1.5px solid var(--green)}
+.pass-tag.n{background:var(--red-lt);color:var(--red);border:1.5px solid var(--red)}
+.miss{border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px;max-width:780px;background:#fff;font-size:13.8px}
+.miss .m-q{font-weight:600;margin-bottom:4px}
+.miss .m-a{color:var(--green-dk)}
+.pill{display:inline-block;background:var(--blue-lt);color:var(--blue);border-radius:99px;font-size:11.5px;font-weight:700;padding:3px 11px;margin-right:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px;font-size:13px;font-weight:600}
+.flow .st{background:#fff;border:1.5px solid var(--green);color:var(--green-dk);border-radius:8px;padding:8px 13px}
+.flow .ar{color:var(--mut)}
+.lab{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:16px 20px;margin-bottom:14px;max-width:820px}
+.lab.done{border-left-color:var(--green);background:#F6FBF9}
+.lab .lab-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lab h4{margin:0 0 2px;font-size:16px}
+.lab .mins{font-size:11.5px;font-weight:700;color:var(--blue);background:var(--blue-lt);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.lab.done .mins{color:var(--green-dk);background:var(--green-lt)}
+.lab .lbl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin:11px 0 3px}
+.lab.done .lbl{color:var(--green-dk)}
+.lab ol,.lab ul{margin:3px 0 0 20px}
+.lab li{margin-bottom:3px;font-size:13.8px}
+.lab .goal{font-size:14.5px;margin:2px 0 0}
+.lab .where{font-family:var(--mono);font-size:12px;background:#EDF2F0;border:1px solid var(--line);border-radius:5px;padding:2px 7px;display:inline-block;margin-top:2px}
+.lab .donebtn{margin-top:13px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-family:'Inter';font-weight:600;font-size:12.5px;border-radius:99px;padding:5px 14px;cursor:pointer}
+.lab.done .donebtn{border-color:var(--green);color:var(--green-dk);background:var(--green-lt)}
+.lab-intro{background:var(--amber-lt);border:1px solid #EAD9AE;border-left:4px solid var(--amber);border-radius:8px;padding:14px 18px;margin:16px 0 22px;max-width:820px}
+@media(max-width:860px){.side{display:none}.main{padding:22px 18px 70px}.fw{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" id="side">
+  <h1>XSIAM Engineer</h1>
+  <div class="sub">Interactive learning path · Learn each concept first, then test yourself with the section quiz. Every section is unlocked — jump to whatever you need. Built from Palo Alto Networks documentation.</div>
+  <div class="prog-wrap">
+    <div class="prog-label">Course progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-num" id="progNum">0% complete</div>
+  </div>
+  <div id="navTree"></div>
+</nav>
+<main class="main" id="main"></main>
+</div>
+<script>
+/* ================= COURSE CONTENT ================= */
+const COURSE = [
+/* ---------------- LEVEL 1 ---------------- */
+{
+id:1, name:"XSIAM Foundations", tagline:"What XSIAM is, why it exists, and how its pieces fit together",
+intro:'<div class="fw">\
+<div class="cell"><div class="t">What you should understand at this stage</div><p>What a SOC does, what problems Cortex XSIAM solves, the names and jobs of every major component, and how data travels from a log source to an incident on an analyst&#39;s screen.</p></div>\
+<div class="cell"><div class="t">What mastery looks like</div><p>You can draw the XSIAM architecture from memory and explain each box in one sentence, without confusing the Broker VM, the agent, and the XDR Collector.</p></div>\
+<div class="cell"><div class="t">Most important concepts</div><ul><li>Unified SOC platform (SIEM + XDR + SOAR + ASM + more)</li><li>Tenant, sensors, agents, Broker VM, XDR Collectors</li><li>Causality &amp; stitching</li><li>The data pipeline: ingest &rarr; parse &rarr; normalize &rarr; detect &rarr; automate</li></ul></div>\
+<div class="cell"><div class="t">Milestone that proves you are ready</div><p>Explain to a colleague, in under two minutes and with no notes, what happens between &quot;a firewall writes a log line&quot; and &quot;an analyst sees an incident.&quot;</p></div>\
+<div class="cell"><div class="t">Hands-on exercise</div><p>On paper, sketch a small company (laptops + Okta + Google Workspace + one on-prem file server) and mark exactly which XSIAM components you would deploy and why. Keep it as simple as possible.</p></div>\
+<div class="cell"><div class="t">Common mistakes at this level</div><ul><li>Thinking every deployment needs every component</li><li>Confusing the XDR agent (protection) with the XDR Collector (log shipping)</li><li>Treating XSIAM as &quot;just a SIEM&quot;</li></ul></div>\
+</div>\
+<div class="reveal"><div class="rv-q">Before starting — what do the letters in XSIAM stand for?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">e<strong>X</strong>tended <strong>S</strong>ecurity <strong>I</strong>ntelligence and <strong>A</strong>utomation <strong>M</strong>anagement. Don&#39;t worry if you didn&#39;t know — that&#39;s what Level 1 is for.</div></div>',
+lessons:[
+{id:"1-1",title:"The problem: why SOCs drown",html:'\
+<p>A <strong>Security Operations Center (SOC)</strong> is the team that watches an organization&#39;s systems for attacks and responds when something bad happens. Traditionally, that team runs many separate tools: a <strong>SIEM</strong> to collect logs, an <strong>EDR</strong> for endpoints, a <strong>SOAR</strong> for automation, a threat-intel platform, a vulnerability scanner, and more &mdash; each with its own console, its own alerts, and its own login.</p>\
+<div class="analogy"><div class="an-t">Analogy</div>Imagine a hospital where the heart monitor, blood-pressure cuff, and thermometer each ring their own alarm in a different room, in a different language, and none of them talk to each other. Nurses spend all night running between rooms translating beeps instead of treating patients. That is the classic multi-tool SOC.</div>\
+<p>Palo Alto Networks built Cortex XSIAM to address specific, named pain points. The documentation lists them explicitly, and they show up on the exam as &quot;why&quot; questions:</p>\
+<table><tr><th>Challenge</th><th>How XSIAM answers it</th></tr>\
+<tr><td>Data overload / alert fatigue</td><td>Reduces noise by grouping alerts and prioritizing actionable incidents</td></tr>\
+<tr><td>Fragmented visibility</td><td>Unifies endpoint, network, cloud, and identity data in one platform</td></tr>\
+<tr><td>Slow incident response</td><td>Intelligent alert grouping and full attack timelines speed investigation</td></tr>\
+<tr><td>Manual alert management</td><td>Auto-enriches and auto-resolves low-risk alerts</td></tr>\
+<tr><td>Evolving threats</td><td>Real-time threat intel and continuously optimized ML models</td></tr>\
+<tr><td>Analyst burnout</td><td>Focuses human effort on high-priority threats only</td></tr></table>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>XSIAM = <strong>cloud-delivered, integrated SOC platform</strong>. You do not install &quot;an XSIAM server&quot; on-prem; the brain lives in the cloud as your <strong>tenant</strong>.</li>\
+<li>It unifies <strong>EDR, XDR, SOAR, ASM, UEBA, TIM, and SIEM</strong> functions in one console.</li>\
+<li>Three marketing-level pillars you should recognize: <em>converged platform</em>, <em>AI-driven outcomes at scale</em>, <em>automation-first remediation</em>.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A customer says &quot;we already have an EDR and a SIEM, so XSIAM is redundant.&quot; What is the one-sentence counter?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">XSIAM doesn&#39;t just collect the same data side by side &mdash; it <strong>stitches</strong> endpoint, network, cloud, and identity data into single causality chains and incidents, then automates the response, which separate consoles cannot do.</div></div>'},
+{id:"1-2",title:"The platform: one console, many capabilities",html:'\
+<p>Because XSIAM absorbs several product categories, the exam expects you to know what each absorbed acronym contributes. Think of them as <strong>organs inside one body</strong> rather than separate products:</p>\
+<table><tr><th>Capability</th><th>What it contributes inside XSIAM</th></tr>\
+<tr><td><strong>SIEM</strong></td><td>Log collection, retention, search, reporting, compliance</td></tr>\
+<tr><td><strong>XDR / EDR</strong></td><td>Endpoint telemetry, detection and response across endpoint + network + cloud</td></tr>\
+<tr><td><strong>SOAR</strong></td><td>Playbooks: automated, orchestrated response workflows</td></tr>\
+<tr><td><strong>ASM</strong></td><td>Attack Surface Management &mdash; discovers your internet-exposed assets and risks</td></tr>\
+<tr><td><strong>UEBA</strong></td><td>Behavioral analytics on users and entities (abnormal logins, impossible travel...)</td></tr>\
+<tr><td><strong>TIM</strong></td><td>Threat Intel Management &mdash; indicator feeds, scoring, and enrichment</td></tr>\
+<tr><td><strong>CDR / ITDR</strong></td><td>Cloud Detection &amp; Response and Identity Threat Detection &amp; Response</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>XSIAM is a smartphone. A SIEM is the camera, SOAR is the assistant that acts on voice commands, EDR is the antivirus app. You <em>could</em> carry a separate camera, voice recorder, and GPS &mdash; but the phone integrates them so they share data automatically (your photo gets a GPS tag with zero effort). The integration <em>is</em> the product.</div>\
+<p><strong>Where XSOAR fits:</strong> Cortex XSOAR (formerly Demisto) still exists as a standalone automation/orchestration product. It is chosen by customers who want to <em>keep their existing SIEM</em> but add SOAR capabilities. Inside XSIAM, that same automation engine is built in &mdash; you don&#39;t buy XSOAR separately to automate XSIAM.</p>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>One license, one console, one data store (the <strong>XDR data layer</strong> in your tenant).</li>\
+<li><strong>Cortex Marketplace</strong> supplies hundreds of pre-built content packs (integrations, playbooks, dashboards, parsing content).</li>\
+<li>XSIAM continuously <strong>learns from analyst actions</strong> and recommends future automations.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Which standalone Palo Alto product would you position for a customer who refuses to replace their Splunk SIEM but wants automation?</div><button onclick="rv(this)">Reveal</button><div class="rv-a"><strong>Cortex XSOAR</strong> &mdash; standalone orchestration/automation that bolts onto an existing SIEM. XSIAM is the answer when they are ready to consolidate the SIEM itself.</div></div>'},
+{id:"1-3",title:"Architecture: the cast of characters",html:'\
+<p>Every XSIAM deployment is assembled from a small cast of components. Learn their names and one-line jobs cold &mdash; every later level builds on this.</p>\
+<table><tr><th>Component</th><th>Where it lives</th><th>Job in one line</th></tr>\
+<tr><td><strong>Tenant</strong></td><td>Palo Alto cloud</td><td>The brain: stores data (XDR data layer), runs analytics, hosts the console you log into</td></tr>\
+<tr><td><strong>Cortex XDR Agent</strong></td><td>Endpoints (Windows, macOS, Linux, Android)</td><td>Protects the endpoint (prevents malware/exploits) <em>and</em> streams rich telemetry to the tenant</td></tr>\
+<tr><td><strong>Broker VM</strong></td><td>Your network (a VM you deploy)</td><td>Secure on-prem middleman: collects local logs (syslog, Windows events, files, databases...) and relays them to the tenant; also caches and proxies for agents</td></tr>\
+<tr><td><strong>XDR Collector</strong></td><td>Windows/Linux machines</td><td>Lightweight log shipper (built on Elasticsearch <strong>Filebeat</strong> / <strong>Winlogbeat</strong>) for on-prem file and event-log collection</td></tr>\
+<tr><td><strong>Sensors</strong></td><td>Existing PANW products</td><td>NGFW, Prisma Access / GlobalProtect, and XDR agents all feed logs/telemetry in</td></tr>\
+<tr><td><strong>Engine</strong></td><td>Your network</td><td>On-prem execution point for integrations/automations that must reach internal systems</td></tr></table>\
+<div class="warn"><div class="wr-t">Classic exam trap</div><strong>Agent vs. Collector:</strong> the XDR <em>Agent</em> defends the endpoint and can block; the XDR <em>Collector</em> only gathers and ships logs (Filebeat/Winlogbeat) &mdash; it protects nothing. If a question is about collecting IIS or DHCP log files from a server without protection features, the answer is Collector, not Agent.</div>\
+<p><strong>Simplicity is a design principle.</strong> The Admin Guide is explicit: not every component is needed for a working deployment. A startup with Mac laptops, Okta, and Google Workspace needs only the Mac agent plus API-based collection &mdash; no Broker VM at all. Add the Broker VM only when significant on-prem log sources exist. Keep architecture as simple as possible so troubleshooting and maintenance stay minimal.</p>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Only <strong>one type of sensor</strong> is required to start detecting threats &mdash; more sensors just mean more data to analyze.</li>\
+<li>The tenant is cloud-delivered; you never patch &quot;the XSIAM server.&quot;</li>\
+<li>External (non-PANW) vendors can send logs too, if they follow supported formats.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A company is 100% cloud-native: SaaS apps, cloud IdP, laptops with agents, zero on-prem servers. Do they need a Broker VM?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">No. The Broker VM exists to reach <strong>on-prem</strong> log sources (and to cache/proxy for agents). With no on-prem sources, agents + API/cloud collection suffice. Simplest architecture wins.</div></div>'},
+{id:"1-4",title:"The data pipeline: from log line to incident",html:'\
+<p>Everything an XSIAM engineer configures sits somewhere on one pipeline. Memorize this flow &mdash; the whole certification is organized around it:</p>\
+<div class="flow"><span class="st">1. Ingest</span><span class="ar">&rarr;</span><span class="st">2. Parse</span><span class="ar">&rarr;</span><span class="st">3. Normalize (XDM)</span><span class="ar">&rarr;</span><span class="st">4. Detect (rules &amp; analytics)</span><span class="ar">&rarr;</span><span class="st">5. Group into incidents</span><span class="ar">&rarr;</span><span class="st">6. Automate (playbooks)</span></div>\
+<ol>\
+<li><strong>Ingest</strong> &mdash; raw events arrive via agents, Broker VM applets, XDR Collectors, cloud APIs, or native PANW integrations. Raw events land in <strong>datasets</strong> named <code>vendor_product_raw</code>.</li>\
+<li><strong>Parse</strong> &mdash; <em>parsing rules</em> cut raw text into clean fields (timestamps, IPs, usernames).</li>\
+<li><strong>Normalize</strong> &mdash; <em>data model rules</em> map those fields onto the <strong>Cortex Data Model (XDM)</strong>, a common schema, so a Cisco login and an Okta login look the same to detection logic.</li>\
+<li><strong>Detect</strong> &mdash; analytics (ML), Correlation, IOC, and BIOC rules evaluate the data and raise <strong>alerts</strong>.</li>\
+<li><strong>Group</strong> &mdash; related alerts are stitched into <strong>incidents</strong> with AI-driven scoring, so analysts see one story, not fifty pings.</li>\
+<li><strong>Automate</strong> &mdash; <em>playbooks</em> trigger on alerts/incidents to enrich, contain, and resolve &mdash; often before a human looks.</li></ol>\
+<div class="analogy"><div class="an-t">Analogy</div>Think of a newsroom. Ingest = reporters phoning in raw notes. Parsing = an editor splitting notes into who/what/when/where. Normalization = forcing every story into the house style guide so any editor can work on any story. Detection = editors flagging newsworthy items. Incidents = grouping related items into one front-page story. Playbooks = the automatic printing press.</div>\
+<p><strong>Causality</strong> is XSIAM&#39;s signature idea: the platform continuously and automatically <strong>stitches millions of data points into causality chains</strong> &mdash; the parent-child story of processes, connections, and users behind an event. This automates the dot-connecting an investigator would otherwise do by hand, and it&#39;s what turns low-confidence events into high-confidence incidents.</p>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Raw dataset naming: <code>vendor_product_raw</code> (e.g. <code>cisco_asa_raw</code>).</li>\
+<li><strong>Analytics, IOC, and BIOC detections require normalized data; Correlation rules can also run on raw data.</strong> This single sentence answers several exam questions.</li>\
+<li>Causality chain = automated stitching of events into an attack story with proper context.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Logs from a niche vendor are ingested but no BIOC alerts ever fire on them. Using the pipeline, what is the most likely missing stage?</div><button onclick="rv(this)">Reveal</button><div class="rv-a"><strong>Normalization.</strong> BIOCs only evaluate normalized (XDM-mapped) data. Raw ingestion alone isn&#39;t enough &mdash; you need parsing + data model rules before behavioral detections can see the data.</div></div>'},
+{id:"1-5",title:"Vocabulary you must own",html:'\
+<p>Finish Level 1 by locking in the words that appear in every later lesson. Read each definition, then test yourself with the reveal at the bottom.</p>\
+<table><tr><th>Term</th><th>Meaning</th></tr>\
+<tr><td><strong>Dataset</strong></td><td>A table of ingested events in the tenant, queried with XQL</td></tr>\
+<tr><td><strong>XQL</strong></td><td>Cortex Query Language &mdash; the search/analysis language for all data in XSIAM</td></tr>\
+<tr><td><strong>XDM</strong></td><td>Cortex Data Model &mdash; the normalized common schema (fields like <code>xdm.source.ipv4</code>)</td></tr>\
+<tr><td><strong>Alert</strong></td><td>A single detection raised by a rule, analytics, or an external source</td></tr>\
+<tr><td><strong>Incident</strong></td><td>A grouped collection of related alerts telling one attack story, with an AI risk score</td></tr>\
+<tr><td><strong>IOC</strong></td><td>Indicator of Compromise &mdash; a known-bad artifact (hash, IP, domain)</td></tr>\
+<tr><td><strong>BIOC</strong></td><td>Behavioral IOC &mdash; a suspicious <em>behavior pattern</em>, not a fixed artifact</td></tr>\
+<tr><td><strong>Playbook</strong></td><td>An automated workflow of tasks that runs on alerts/incidents</td></tr>\
+<tr><td><strong>Content pack</strong></td><td>A Marketplace bundle: integrations, playbooks, layouts, parsing content, dashboards</td></tr>\
+<tr><td><strong>Causality Group Owner (CGO)</strong></td><td>The process at the root of a causality chain &mdash; the &quot;story&#39;s main character&quot;</td></tr>\
+<tr><td><strong>Dashboard</strong></td><td>Graphical monitoring view of system activity; can be saved as a report template</td></tr></table>\
+<div class="reveal"><div class="rv-q">Without looking up: what is the difference between an IOC and a BIOC?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">An <strong>IOC</strong> matches a <em>known artifact</em> (this exact hash/IP/domain is bad). A <strong>BIOC</strong> matches a <em>behavior</em> (e.g., an Office app spawning PowerShell) regardless of which specific file or address is involved. IOCs catch what we&#39;ve seen before; BIOCs catch techniques.</div></div>\
+<div class="reveal"><div class="rv-q">And the difference between an alert and an incident?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">An <strong>alert</strong> is one detection event. An <strong>incident</strong> is the grouped, scored container of related alerts that analysts actually work. Many alerts &rarr; one incident is the noise-reduction magic.</div></div>\
+<p>When you feel solid, take the quiz below &mdash; aim for at least <strong>8/10</strong> before moving on.</p>'}
+],
+quiz:[
+{s:"Cortex XSIAM is best described as:",o:["An on-premises SIEM appliance","A cloud-delivered, integrated SOC platform unifying SIEM, XDR, SOAR, ASM and more","A firewall management console","A standalone endpoint antivirus"],a:1,e:"XSIAM is cloud-delivered and consolidates EDR, XDR, SOAR, ASM, UEBA, TIM, and SIEM into one platform — the tenant lives in the Palo Alto cloud."},
+{s:"Which component protects endpoints AND streams telemetry to the tenant?",o:["Broker VM","XDR Collector","Cortex XDR Agent","Engine"],a:2,e:"The XDR Agent both prevents threats on the endpoint and sends rich telemetry. Collectors only ship logs; the Broker VM relays on-prem data."},
+{s:"The XDR Collector is built on which technology?",o:["Elasticsearch Filebeat/Winlogbeat","Logstash","Syslog-ng","Fluentd"],a:0,e:"XDR Collectors leverage Elasticsearch Filebeat (file/log data) and Winlogbeat (Windows event logs) with YAML configuration profiles."},
+{s:"A fully cloud-native company (SaaS + laptops with agents, no on-prem servers) plans its deployment. The Broker VM is:",o:["Mandatory in every deployment","Needed only if there are on-prem log sources or a need for local caching/proxying","Required to activate agents","Required for cloud API collection"],a:1,e:"The docs stress keeping architecture simple: agents + API collection can be a complete deployment. Broker VM exists for on-prem sources and agent proxy/cache roles."},
+{s:"Raw ingested third-party events land in datasets named:",o:["raw_vendor_product","vendor_product_raw","xdm_vendor_product","dataset_raw_vendor"],a:1,e:"The naming convention is vendor_product_raw, e.g. cisco_asa_raw or microsoft_dns_raw."},
+{s:"Which detections can fire on RAW (non-normalized) logs?",o:["BIOC rules","Analytics","IOC rules","Correlation rules"],a:3,e:"Correlation rules run on raw and normalized data. Analytics, IOC, and BIOC alerts are raised only on normalized logs — a heavily tested distinction."},
+{s:"\u2018Causality\u2019 in XSIAM refers to:",o:["A billing model","Automatic stitching of events into chains that tell the attack story in context","Manual tagging of alerts by analysts","A license tier"],a:1,e:"XSIAM continuously stitches millions of data points into causality chains, automating the dot-connecting an investigator would do manually."},
+{s:"A customer wants SOAR automation but insists on keeping their existing third-party SIEM. Best-fit Palo Alto product?",o:["Cortex XSIAM","Cortex XSOAR","Prisma Access","AutoFocus"],a:1,e:"XSOAR is the standalone automation/orchestration platform for customers not ready to leave their SIEM. XSIAM is the consolidation play."},
+{s:"An incident in XSIAM is:",o:["Any single log line","One alert renamed","A grouped set of related alerts with AI-driven scoring","Only manually created cases"],a:2,e:"Alert grouping + AI scoring turns many related alerts into one prioritized incident — the core answer to alert fatigue."},
+{s:"Minimum sensor footprint to begin detecting and stopping threats:",o:["All sensor types must be deployed","At least one sensor type (e.g., just agents)","NGFW plus agents plus Broker VM","Two Broker VMs for HA"],a:1,e:"You only need to deploy one type of sensor to begin detecting and stopping threats; more sensors simply widen visibility."}
+]
+},
+/* ---------------- LEVEL 2 ---------------- */
+{
+id:2, name:"Planning & Installation", tagline:"Deploy the components: Broker VM, agents, collectors, and access control (exam weight 22%)",
+intro:'<div class="fw">\
+<div class="cell"><div class="t">What you should understand at this stage</div><p>How to size, deploy, and register each on-prem component; which image goes to which hypervisor; which ports matter; and how RBAC controls who can touch what.</p></div>\
+<div class="cell"><div class="t">What mastery looks like</div><p>Given a customer environment (hypervisor, bandwidth, log sources), you can specify the exact Broker VM build, image type, applets, and roles without looking anything up.</p></div>\
+<div class="cell"><div class="t">Most important concepts</div><ul><li>Broker VM sizing tiers &amp; image/hypervisor pairs</li><li>Ports 4443 / 33221 and bandwidth rules</li><li>Applets and what each collects</li><li>Agent install &amp; cytool; Collector profiles &amp; policies</li><li>RBAC: roles, permissions, scoping</li><li>Broker VM <strong>HA clusters</strong> (active/active vs active/passive, failover)</li><li><strong>Engines</strong> &amp; the <strong>Cloud Identity Engine</strong></li><li><strong>Scope-Based Access Control</strong> (Permissive vs Restrictive)</li></ul></div>\
+<div class="cell"><div class="t">Milestone that proves you are ready</div><p>You can recite the standard Broker VM spec, both special-case specs, and all four image&rarr;platform pairings from memory.</p></div>\
+<div class="cell"><div class="t">Hands-on exercise</div><p>Write a one-page deployment plan for a company with ESXi, 200 Windows endpoints, an on-prem domain controller, and 15 Mbit/s uplink: component list, VM spec, image, applets, and the two roles you would create.</p></div>\
+<div class="cell"><div class="t">Common mistakes at this level</div><ul><li>Trying to extend the Broker VM&#39;s existing disk instead of adding a new one</li><li>Picking the wrong image for the hypervisor</li><li>Giving everyone Instance Administrator &quot;to make things work&quot;</li><li>Confusing active/active and active/passive applets in a cluster</li></ul></div></div>',
+lessons:[
+{id:"2-1",title:"Planning a deployment",html:'\
+<p>Planning starts with an honest inventory, mapped against the blueprint&#39;s four evaluation targets: <strong>hardware, software, data sources, integrations</strong>.</p>\
+<ol><li><strong>Existing infrastructure &amp; posture</strong> &mdash; What hypervisors exist? What OSes are the endpoints? Where do logs live today (on-prem syslog devices, Windows event logs, cloud APIs)?</li>\
+<li><strong>Objectives &amp; resources</strong> &mdash; Which use cases first (endpoint protection? SIEM replacement? compliance reporting?), what bandwidth is available, who will operate it?</li>\
+<li><strong>Communication requirements</strong> &mdash; Every component must reach the tenant over the internet (TLS). On-prem sources that cannot reach the cloud directly go through the <strong>Broker VM</strong>.</li></ol>\
+<p>The guide&#39;s planning philosophy is worth internalizing as a rule of thumb: <em>deploy only the components the log sources demand</em>. Mac laptops + Okta + Google Workspace? Agents and API collection only. Multiple sites with heavy on-prem logs? Now Broker VMs earn their place.</p>\
+<div class="analogy"><div class="an-t">Analogy</div>Component selection is like packing for a trip: the suitcase (Broker VM) is only worth carrying if you have things that need it. Packing every bag &quot;just in case&quot; means more to lug, more to lose, more to fix &mdash; the guide literally says simpler architecture means easier troubleshooting and maintenance.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Blueprint domain 1 = 22% of the exam: evaluate infra &rarr; evaluate requirements &rarr; identify communications &rarr; install components (Agents, Broker VM, Engine) &rarr; configure RBAC.</li>\
+<li>Bandwidth planning number: a Broker VM needs <strong>&gt;10 Mbit/s</strong>; expect outgoing traffic &asymp; <strong>25% of incoming</strong> (can reach 50%).</li></ul></div>\
+<div class="reveal"><div class="rv-q">A customer has one site, all-cloud identity, and 40 Windows laptops. Their only on-prem device is a NAS that can ship logs via FTP. Minimal component list?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">XDR agents on the laptops + one Broker VM running the <strong>FTP applet</strong> for the NAS. No Engine, no Collectors needed. (If the NAS could push to a cloud bucket instead, you could even drop the Broker.)</div></div>'},
+{id:"2-2",title:"Broker VM: sizing, images, and ports",html:'\
+<p>The <strong>Broker VM</strong> is a Palo Alto-hardened virtual machine (CIS-hardened image) you deploy on your own infrastructure. It authenticates to your tenant with a token and then acts as a secure relay, collector, cache, and proxy. This is the most specification-heavy topic on the exam &mdash; the numbers below are pure memorization gold.</p>\
+<h4>Sizing tiers</h4>\
+<table><tr><th>Scenario</th><th>vCPU</th><th>RAM</th><th>Disk</th></tr>\
+<tr><td><strong>Standard</strong> (most collection duties)</td><td>4</td><td>8 GB</td><td>512 GB thin-provisioned</td></tr>\
+<tr><td>Agent proxy <em>only</em> (no collection applets)</td><td>2 allowed</td><td>8 GB</td><td>512 GB</td></tr>\
+<tr><td>Installer &amp; content caching duty</td><td>8</td><td>8 GB+</td><td><strong>1024 GB</strong></td></tr></table>\
+<h4>Image &rarr; platform pairings (memorize all four)</h4>\
+<table><tr><th>Image</th><th>Deploy on</th></tr>\
+<tr><td><strong>OVA</strong></td><td>VMware ESXi 6.5+</td></tr>\
+<tr><td><strong>VHD</strong></td><td>Microsoft Hyper-V 2012+ (a separate VHD build exists for Azure)</td></tr>\
+<tr><td><strong>VMDK</strong></td><td>AWS and GCP (AWS minimum instance: <strong>t3.xlarge</strong>)</td></tr>\
+<tr><td><strong>QCOW2</strong></td><td>KVM, Nutanix AHV 10.3+, Alibaba Cloud</td></tr></table>\
+<h4>Numbers &amp; behaviors</h4>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Broker web UI: <strong>HTTPS port 4443</strong>. Agent P2P download port: <strong>33221</strong>.</li>\
+<li>VM creation can take up to <strong>15 minutes</strong>; memory metrics sync every <strong>5 minutes</strong>.</li>\
+<li><strong>Disk expansion is done by attaching a whole new disk &mdash; it is irreversible, and you cannot extend the existing disk.</strong></li>\
+<li>If the registration token expires, simply <strong>re-register</strong> &mdash; prior applet configurations are reinstated.</li>\
+<li>High availability: Brokers can join <strong>clusters</strong>; health shows <strong>Green / Yellow / Red / Black</strong>. You can switch over the primary node.</li>\
+<li>Broker VM auto-updates itself via maintenance releases.</li>\
+<li>Local health monitoring is exposed via <strong>Prometheus</strong>; you can also open a Live Terminal and collect Broker logs from the console.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Your Broker VM is filling its 512 GB disk because you enabled installer caching. What is the correct fix, and what is the wrong instinct?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Correct: <strong>attach an additional new disk</strong> (irreversible) — and note caching duty really calls for the 8-core / 1024 GB build. Wrong instinct: trying to <em>extend</em> the current virtual disk in the hypervisor — extending is not supported.</div></div>'},
+{id:"2-3",title:"Broker VM applets",html:'\
+<p>The Broker VM does nothing until you activate <strong>applets</strong> &mdash; small collection services, each aimed at one kind of on-prem source. Know the full menu and the flagship details of the big two:</p>\
+<table><tr><th>Applet</th><th>Collects / does</th></tr>\
+<tr><td><strong>Syslog Collector</strong></td><td>Receives syslog from network devices, firewalls, appliances</td></tr>\
+<tr><td><strong>Windows Event Collector (WEC)</strong></td><td>Receives forwarded Windows events (WEF). The <strong>Broker&#39;s FQDN is the subscription manager</strong> endpoints forward to; WEC certificates can be renewed from the console</td></tr>\
+<tr><td>NetFlow Collector</td><td>Network flow records</td></tr>\
+<tr><td>CSV Collector</td><td>Periodic pickup of CSV files</td></tr>\
+<tr><td>Database Collector</td><td>Pulls rows from SQL databases on a schedule</td></tr>\
+<tr><td>Files &amp; Folders Collector</td><td>Watches directories for log files</td></tr>\
+<tr><td>FTP Collector</td><td>Receives files over FTP/FTPS</td></tr>\
+<tr><td>Apache Kafka Collector</td><td>Subscribes to Kafka topics</td></tr>\
+<tr><td>Network Mapper</td><td>Discovers/scans network assets</td></tr>\
+<tr><td><strong>Local Agent Settings</strong></td><td>Turns the Broker into an <strong>agent proxy</strong> and caching point for agent traffic and downloads</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>The Broker VM is a mail sorting office; each applet is a different mailbox slot on its front wall &mdash; one for postcards (syslog), one for parcels (files), one shaped specifically for Windows envelopes (WEC). Open only the slots your mail actually uses.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>WEC = <em>Windows events forwarded to the Broker</em> (agentless servers). Don&#39;t confuse it with the XDR Collector&#39;s Winlogbeat, which runs <em>on</em> the machine.</li>\
+<li>Applet errors are surfaced in the console &mdash; Troubleshoot Broker VM applet errors is a documented workflow.</li>\
+<li>Applets can run on a <strong>cluster</strong> for high availability.</li></ul></div>\
+<div class="reveal"><div class="rv-q">You must collect security event logs from 30 legacy Windows servers where installing software is forbidden. Which applet, and what do the servers point at?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">The <strong>Windows Event Collector applet</strong>. Configure Windows Event Forwarding on the servers with the <strong>Broker VM&#39;s FQDN as the subscription manager</strong>. Agentless — nothing installed on the servers.</div></div>'},
+{id:"2-4",title:"Agents and XDR Collectors",html:'\
+<h4>Cortex XDR Agent</h4>\
+<p>The agent installs on Windows, macOS, Linux, and Android. It enforces protection (exploit prevention, malware prevention, behavioral threat protection, restrictions) and streams telemetry. Deployment facts an engineer needs:</p>\
+<ul><li>Installation packages are created in the console and distributed by your software-deployment tool of choice (MSI/Msiexec on Windows, packages on Linux/macOS).</li>\
+<li><strong>cytool</strong> is the agent&#39;s on-endpoint command-line utility &mdash; used for status checks, check-ins, and local diagnostics during troubleshooting.</li>\
+<li>Agents can reach the tenant directly or via a <strong>Broker VM acting as proxy</strong> (Local Agent Settings applet) &mdash; vital for isolated network segments.</li>\
+<li>For deep troubleshooting, you can retrieve an <strong>agent support/tech file</strong> from the console for analysis or TAC escalation.</li></ul>\
+<h4>XDR Collector</h4>\
+<p>The Collector is the log shipper for Windows/Linux machines. Its moving parts form a strict hierarchy &mdash; learn it in order:</p>\
+<div class="flow"><span class="st">Profile</span><span class="ar">defines <em>what</em> to collect &rarr;</span><span class="st">Policy</span><span class="ar">maps profiles to &rarr;</span><span class="st">Collector machines / groups</span></div>\
+<ul><li><strong>Windows profiles:</strong> Filebeat (files/logs, <code>filebeat.yml</code>), Winlogbeat (Windows event logs), and Settings (auto-upgrade config).</li>\
+<li><strong>Linux profiles:</strong> Filebeat and Settings.</li>\
+<li>YAML <strong>templates</strong> are provided out of the box (DHCP, DNS, IIS, NGINX...) and by Marketplace content packs.</li>\
+<li>In Filebeat YAML, an <code>add_fields</code> processor sets <code>vendor</code> and <code>product</code> so events flow into the right dataset and parsing rules:</li></ul>\
+<pre>processors:\n  - add_fields:\n      fields:\n        vendor: "microsoft"\n        product: "dns"   <span class="c"># dataset becomes microsoft_dns_raw</span></pre>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>If vendor/product are <em>not</em> specified, the dataset defaults to <code>module_module_raw</code> or <code>input_input_raw</code> (e.g. NGINX module &rarr; <code>nginx_nginx_raw</code>); Winlogbeat defaults to <code>microsoft_windows_raw</code> and is also normalized to <code>xdr_data</code>.</li>\
+<li>Log events larger than <strong>5 MB</strong> are not supported; compressed (gzip) files are not supported; at least one Filebeat module <strong>fileset must be enabled</strong>.</li>\
+<li>Collector content updates: collectors pick a random time within a <strong>6-hour window</strong> to fetch the update.</li>\
+<li>Collector audit logs are stored for <strong>365 days</strong>.</li></ul></div>\
+<div class="warn"><div class="wr-t">Classic exam trap</div>Three ways to get Windows event logs, three different tools: <strong>agent</strong> (endpoint protection + telemetry), <strong>XDR Collector Winlogbeat</strong> (software installed just for log shipping), <strong>WEC applet on the Broker</strong> (agentless forwarding). Questions hinge on constraints like &quot;no software may be installed&quot; (&rarr; WEC) or &quot;collect IIS log <em>files</em>&quot; (&rarr; Filebeat).</div>\
+<div class="reveal"><div class="rv-q">In a Filebeat profile you forget the add_fields processor entirely while using the NGINX module. Where does the data land?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">In the auto-created default dataset <code>nginx_nginx_raw</code> (module_module_raw pattern). It still ingests — but if your parsing rules expect a custom vendor/product dataset, they will never see these events.</div></div>'},
+{id:"2-5",title:"Roles, permissions, and access control (RBAC)",html:'\
+<p>XSIAM uses <strong>role-based access control</strong>: a user&#39;s role bundles specific permissions per component (view/edit per feature area). Palo Alto ships default roles, and you can create custom ones scoped to least privilege.</p>\
+<ul><li><strong>Default roles</strong> exist out of the box (e.g., administrator-class and viewer-class roles); reference lists document permissions per component.</li>\
+<li><strong>Custom roles</strong> let you grant exactly the pages/actions a persona needs &mdash; a SOC Tier-1 analyst does not need Settings access.</li>\
+<li>Certain sensitive pages demand top-tier roles: <strong>Parsing Rules and Data Model Rules configuration requires an Account Administrator or Instance Administrator role.</strong> This specific fact is exam-relevant.</li></ul>\
+<div class="analogy"><div class="an-t">Analogy</div>RBAC is a hotel keycard system. Guests open their own room (dashboards, incidents), housekeeping opens all rooms but not the safe (analyst roles), and only the manager&#39;s card opens the master key cabinet (parsing/data-model configuration = Account/Instance Administrator).</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Blueprint task 1.5: configure user roles, permissions, and access controls.</li>\
+<li>Least privilege is the design goal; scoping can restrict which endpoints/data a role can act on.</li>\
+<li>Parsing &amp; Modeling Rules pages &rarr; Account/Instance Administrator only.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A detection engineer complains they cannot open the Parsing Rules page even though they can edit correlation rules. Why?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Parsing Rules (and Data Model Rules) configuration requires <strong>Account or Instance Administrator</strong>. Correlation-rule permissions do not imply ingestion-pipeline permissions. Fix by granting the appropriate admin role — or better, have an admin apply the change.</div></div>\
+<p>That completes the core sizing/applet/RBAC topics. The next two lessons add the high-availability and identity pieces the harder exam expects.</p>'},
+{"id": "2-6", "title": "Broker VM High Availability clusters", "html": "\n<p>A single Broker VM is a single point of failure: if that VM dies, every on-prem source it relays goes dark. A <strong>High Availability (HA) cluster</strong> removes that risk by grouping <strong>two or more Broker VMs</strong> whose configuration is synchronized, with a <strong>heartbeat to the Cortex XSIAM tenant</strong> for seamless failover.</p>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>Think of a relay race where several runners stand ready with the same baton details memorized. One runner (the <strong>Primary</strong>) actually runs; the others (<strong>standbys</strong>) shadow the route. If the runner stumbles, a standby instantly takes the baton. The runners never talk to each other &mdash; the coach (the tenant) coordinates everything.</div>\n<p>The cluster is <strong>fully managed from the tenant</strong>. There is one <strong>Primary</strong> node and the rest are <strong>standby</strong> nodes, and &mdash; importantly &mdash; <strong>nodes never need to communicate with one another on the network</strong>. How an applet behaves depends on its <strong>mode</strong>:</p>\n<table><tr><th>Mode</th><th>Behavior</th><th>Applets</th></tr>\n<tr><td><strong>active / active</strong></td><td>Listens on <em>all</em> nodes at once &mdash; gives HA <em>and</em> load balancing. Requires an <strong>external Load Balancer</strong> in your network to actually distribute incoming data.</td><td>Syslog, NetFlow, Windows Event Collector, Local Agent Settings</td></tr>\n<tr><td><strong>active / passive</strong></td><td>Runs only on the <strong>Primary</strong>; standby nodes stay synchronized and take over on failover.</td><td>Kafka, CSV, Database, FTP, Files &amp; Folders, Network Mapper</td></tr></table>\n<p><strong>Automatic failover</strong> promotes a standby to Primary when any of these occur:</p>\n<ul><li>Connectivity is lost between the Primary and the Cortex XSIAM server</li><li>An applet crashes or fails to start</li><li>An internal component fails (MariaDB, Redis, RabbitMQ, or the Docker engine)</li><li>The disk fills, or <strong>CPU or memory exceeds 95% for more than 10 minutes</strong></li></ul>\n<p><strong>Manual switchover</strong> (for maintenance) is possible only if a <em>connected standby</em> exists. An <strong>automatic rolling upgrade</strong> keeps collection running: standbys upgrade one by one &rarr; the Primary role switches to an upgraded standby &rarr; the former Primary (now a standby) upgrades last.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li>HA cluster = <strong>&ge;2 Broker VMs</strong>, synced config, heartbeat to the tenant, no node-to-node comms.</li>\n<li><strong>active/active</strong> (Syslog, NetFlow, WEC, Local Agent Settings) needs an external load balancer for balancing; <strong>active/passive</strong> (Kafka, CSV, DB, FTP, Files &amp; Folders, Network Mapper) runs on the Primary only.</li>\n<li>Failover triggers include CPU/memory <strong>&gt;95% for &gt;10 min</strong>, disk-full, applet crash, lost connectivity, or internal-component failure.</li>\n<li>Adding a Broker to a cluster requires version <strong>19.0+</strong>, status <strong>Connected</strong>, and not older than the cluster &mdash; and joining <strong>overrides its settings and disables its active applets</strong>.</li>\n<li>Cluster health colors: <strong>Green</strong> (healthy), <strong>Yellow</strong> (minor), <strong>Red</strong> (critical + no standby), <strong>Black</strong> (no peer nodes / unavailable).</li>\n<li>Remove the <strong>Primary</strong> &rarr; automatic failover; remove any node &rarr; it reverts to a standalone Broker with default settings.</li>\n<li>With a <strong>Cortex XDR Prevent</strong> license, only the <strong>Local Agent Settings</strong> applet can be clustered (the collector applets need XDR Pro or XSIAM).</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">You cluster the Syslog and Kafka collectors on three nodes. Where does each run, and what must you add for Syslog to load-balance?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\">Syslog is <strong>active/active</strong> (listens on all three nodes); Kafka is <strong>active/passive</strong> (Primary only). Active/active gives HA automatically, but to actually spread Syslog traffic across nodes you must deploy an <strong>external network load balancer</strong>.</div></div>"},
+{"id": "2-7", "title": "Engines and the Cloud Identity Engine", "html": "\n<p>Two &ldquo;engine&rdquo; concepts confuse learners because they share a word but do completely different jobs. Keep them separate.</p>\n<p><strong>Engines</strong> are lightweight software installed <em>in a remote network</em> so Cortex XSIAM can <strong>run integration commands</strong> against systems the cloud can&#39;t reach directly (an on-prem ticketing server, a private database). You can install one or many; using the <strong>Shell installation</strong> you can even run <em>multiple engines on one host</em>, which is handy in a dev-prod setup. Engines are managed at <strong>Settings &rarr; Configurations &rarr; Data Broker &rarr; Engines</strong>, and can be added to a <strong>load-balancing group</strong> &mdash; but once an engine is in a group it can <em>no longer be selected individually</em>.</p>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>An Engine is a <strong>trusted courier stationed inside a locked building</strong>. The head office (the tenant) can&#39;t walk in, so it phones the courier to fetch a file or deliver a message on its behalf. A load-balancing group is a <em>pool</em> of couriers you address collectively, not by name.</div>\n<p>One specific engine use appears on the exam: if a <strong>private content-repository URL is outside the approved allow list</strong>, you reach it through an <strong>engine</strong> (an engine <em>group</em> is not supported for this).</p>\n<p><strong>The Cloud Identity Engine (CIE)</strong> is not about running commands at all &mdash; it is an <strong>optional</strong>, cloud-based <strong>read-only</strong> source of directory identity. It gives XSIAM user, group, and computer context for UEBA and policy.</p>\n<table><tr><th>CIE fact</th><th>Detail</th></tr>\n<tr><td>Optional?</td><td>Yes &mdash; not required for a deployment</td></tr>\n<tr><td>Region</td><td>Must be activated in the <strong>same region</strong> as the tenant</td></tr>\n<tr><td>Directory sources</td><td>On-prem <strong>Active Directory</strong> plus cloud directories: <strong>Microsoft Entra ID, Okta, Google Cloud Identity</strong></td></tr>\n<tr><td>Query it with</td><td>XQL via the <strong><code>pan_dss_raw</code></strong> dataset (refreshed <strong>daily</strong>)</td></tr>\n<tr><td>Enables</td><td>UEBA / Identity Analytics context and <strong>risk-signal sharing</strong> back to CIE</td></tr></table>\n<p><strong>Analytics prerequisites</strong> ride alongside identity, so learn them here: the Analytics engine needs a baseline built from <strong>EDR/network logs from &ge;30 endpoints over &ge;2 weeks</strong>, <em>or</em> <strong>cloud audit logs over &ge;5 days</strong> (baseline creation can take up to 3 hours). <strong>Identity Analytics</strong> additionally requires the <strong>CIE</strong> plus Analytics enabled.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li><strong>Engine</strong> = run integration commands in a remote network; multiple per host via Shell install; a load-balancing-group engine isn&#39;t individually selectable.</li>\n<li>Out-of-allow-list private repo URL &rarr; use an <strong>engine</strong> (not an engine group).</li>\n<li><strong>CIE</strong> = optional, <strong>same region</strong>, read-only directory (AD + Entra + Okta + Google), queried via <strong><code>pan_dss_raw</code></strong> (daily).</li>\n<li>Analytics baseline: <strong>&ge;30 endpoints / &ge;2 weeks</strong> of EDR/network logs, or <strong>&ge;5 days</strong> of cloud audit logs; Identity Analytics needs <strong>CIE + Analytics</strong>.</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">Where does CIE data live for XQL, how often does it refresh, and must CIE be in the same region as the tenant?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\">CIE data is queried through <strong><code>pan_dss_raw</code></strong>, which refreshes <strong>daily</strong>, and yes &mdash; CIE must be activated in the <strong>same region</strong> as the tenant.</div></div>\n<p>One Planning &amp; Installation topic remains: how scoped access keeps admins in their lane.</p>"},
+{"id": "2-8", "title": "Scope-Based Access Control (SBAC)", "html": "\n<p>Lesson 2-5 covered <em>roles</em> &mdash; <strong>what</strong> a user may do. <strong>Scope-Based Access Control (SBAC)</strong> adds the other half: <strong>which</strong> endpoints and entities they may do it to. Roles and scope work together.</p>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>A role is your <strong>job title</strong> (what tasks you're allowed to perform); a scope is the set of <strong>building badges</strong> you carry. Your title lets you enter server rooms in general, but your badges decide <em>which</em> server rooms actually open for you.</div>\n<p>By default every user has management access to <strong>all</strong> tags in the tenant. Once an admin assigns a <strong>management scope</strong> (a set of tags, such as an endpoint group) to a non-administrator, that user can manage only those tags and their associated entities. The rule of thumb: <strong>permissions decide which entity you can touch; scope decides which of those entities you can see.</strong></p>\n<p>You turn SBAC on per tenant at <strong>Settings &rarr; Configurations &rarr; General &rarr; Server Settings &rarr; Scoped Server Access</strong>, and you must choose a <strong>mode</strong> &mdash; this is the most-tested SBAC fact:</p>\n<table><tr><th>Mode</th><th>A scoped user can access an entity when&hellip;</th></tr>\n<tr><td><strong>Permissive</strong></td><td>they hold <strong>at least one</strong> of the entity's scoped tags</td></tr>\n<tr><td><strong>Restrictive</strong></td><td>they hold <strong>all</strong> of the entity's scoped tags</td></tr></table>\n<p>So if an endpoint is tagged both <code>EG:Building3</code> and <code>EG:Finance</code>, a user scoped only to <code>EG:Building3</code> sees it in <em>Permissive</em> mode but not in <em>Restrictive</em> mode.</p>\n<p><strong>SBAC does not apply everywhere.</strong> It only constrains these functional areas: the <strong>Endpoint Administration</strong> table, <strong>Policy Management</strong> (prevention/extension policies, profiles, and exceptions), the <strong>Action Center</strong>, <strong>Dashboards &amp; Reports</strong> (agent-related widgets only), and <strong>Incidents &amp; Alerts</strong>. Everywhere else ignores scope &mdash; so a scoped user granted, say, broad incident-view or query permissions can see data for <em>all</em> endpoints in those areas. A scoped user also doesn't get the Agent Installation widget.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li><strong>Permissive</strong> = access with <strong>at least one</strong> matching scope tag; <strong>Restrictive</strong> = must hold <strong>all</strong> of the entity's scoped tags. Mode is set <em>per tenant</em>.</li>\n<li>Enable at <strong>Server Settings &rarr; Scoped Server Access</strong>; assign scope at <strong>Access Management &rarr; Users &rarr; Update User &rarr; Scope</strong> (by Tag Family).</li>\n<li>Permissions choose the <strong>entity</strong>; scope chooses <strong>which of those entities</strong> the user sees.</li>\n<li>SBAC applies only to <strong>Endpoint Admin, Policy Management, Action Center, agent widgets, and Incidents/Alerts</strong> &mdash; not parsing rules, data model rules, or the wider tenant.</li>\n<li>A user can inherit scope from a group or have it assigned directly on top of a role.</li>\n<li><strong>Scoped Endpoint Admin</strong> is the predefined role purpose-built for SBAC (agent management/response limited to the assigned scope, no settings/detections access).</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">Building 3 admins are scoped to <code>EG:Building3</code>. Some Building 3 endpoints also belong to other groups. In which mode will the admins <em>lose</em> visibility to those multi-group endpoints, and why?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\"><strong>Restrictive</strong> mode. A multi-group endpoint carries extra tags (e.g., <code>EG:Finance</code>); restrictive access requires the user to hold <em>all</em> of an entity's tags, so lacking <code>EG:Finance</code> hides it. Permissive mode would still show it, since one matching tag (<code>EG:Building3</code>) is enough.</div></div>\n<p>That closes the Planning &amp; Installation section. Take the quiz below to check yourself before moving on.</p>"}
+],
+quiz:[
+{s:"Standard Broker VM specification:",o:["2 vCPU / 4 GB / 256 GB","4 vCPU / 8 GB / 512 GB thin-provisioned","8 vCPU / 16 GB / 512 GB","4 vCPU / 8 GB / 1024 GB"],a:1,e:"Standard = 4 vCPU, 8 GB RAM, 512 GB thin-provisioned disk. 2 vCPU is allowed only for agent-proxy-only duty; 8 vCPU + 1024 GB for installer/content caching."},
+{s:"Which image do you download for a Broker VM on Nutanix AHV?",o:["OVA","VHD","VMDK","QCOW2"],a:3,e:"QCOW2 serves KVM, Nutanix AHV 10.3+, and Alibaba Cloud. OVA→ESXi, VHD→Hyper-V/Azure, VMDK→AWS/GCP."},
+{s:"The Broker VM web UI is reached on:",o:["HTTPS 443","HTTPS 4443","HTTP 8080","SSH 22"],a:1,e:"Port 4443 (HTTPS) is the Broker's local web console. 33221 is the P2P agent-download port."},
+{s:"Your Broker VM needs more storage for content caching. Correct procedure:",o:["Extend the existing virtual disk in the hypervisor","Attach an additional new disk (irreversible)","Delete and shrink the log partition","Enable compression"],a:1,e:"Storage is increased only by attaching a whole new disk, and the action is irreversible. Extending the existing disk is unsupported."},
+{s:"A Broker VM registration token expired before setup finished. You should:",o:["Rebuild the VM from scratch","Open a TAC case for a token reset","Re-register the Broker; previous applet configurations are reinstated","Registration tokens never expire"],a:2,e:"Expired token → generate a new one and re-register. The Broker's prior configuration is reinstated after re-registration."},
+{s:"Agentless collection of forwarded Windows event logs uses:",o:["Winlogbeat on each server","The WEC applet, with the Broker VM FQDN as WEF subscription manager","cytool on each server","The Files & Folders applet"],a:1,e:"The Windows Event Collector applet receives WEF-forwarded events; endpoints are pointed at the Broker's FQDN. Nothing installs on the servers."},
+{s:"Minimum AWS instance size for a Broker VM:",o:["t2.micro","t3.medium","t3.xlarge","m5.4xlarge"],a:2,e:"AWS deployments (VMDK image) require at least t3.xlarge."},
+{s:"In a Filebeat profile, events are routed to the dataset microsoft_dns_raw by:",o:["Naming the profile 'microsoft dns'","An add_fields processor setting vendor: microsoft, product: dns","A parsing rule","The Winlogbeat module"],a:1,e:"The add_fields processor's vendor/product fields drive dataset naming (vendor_product_raw) and hence which parsing rules apply."},
+{s:"Which page requires Account or Instance Administrator to configure?",o:["Dashboards","Incident layouts","Parsing Rules / Data Model Rules","XQL Search"],a:2,e:"Ingestion-pipeline configuration (Parsing Rules and Data Model Rules) is restricted to Account/Instance Administrator roles."},
+{s:"An XDR Collector receives content updates:",o:["Immediately upon release, all at once","At a random time within a 6-hour window after notification","Only by manual download","Never — collectors have no content updates"],a:1,e:"Collectors are notified and then randomly choose a time within a six-hour window to retrieve the update, avoiding a thundering herd."},
+{"s": "In a Broker VM HA cluster, which applets run active/active (listening on all nodes)?", "o": ["Kafka, CSV, FTP, Database", "Syslog, NetFlow, Windows Event Collector, Local Agent Settings", "Network Mapper and Files & Folders", "All applets"], "a": 1, "e": "Active/active = Syslog, NetFlow, WEC, Local Agent Settings (HA + load balancing, needs an external load balancer). Kafka/CSV/DB/FTP/Files&Folders/Network Mapper are active/passive (Primary only)."},
+{"s": "Which condition triggers automatic failover of a cluster Primary node?", "o": ["A single alert firing", "CPU or memory above 95% for more than 10 minutes", "A content update downloading", "A standby node rebooting"], "a": 1, "e": "Failover triggers include lost connectivity to the server, applet crash/fail-start, internal-component failure, disk-full, and CPU/memory >95% for >10 minutes — not an alert firing."},
+{"s": "After integrating the Cloud Identity Engine, you query its directory data via:", "o": ["xdr_data, refreshed hourly", "pan_dss_raw, refreshed daily", "cie_raw, real-time", "endpoints, every 12 hours"], "a": 1, "e": "CIE data is queried through pan_dss_raw, which refreshes daily; CIE must also be in the same region as the tenant."},
+{"s": "With SBAC in Restrictive mode, when can a scoped user act on an entity?", "o": ["When they hold at least one of the entity's scoped tags", "When they hold all of the entity's scoped tags", "For every entity, regardless of tags", "Only for entities that they created"], "a": 1, "e": "Restrictive requires the user to hold ALL of an entity's scoped tags; Permissive needs only one matching tag."},
+{"s": "Which area does SBAC actually constrain for a scoped user?", "o": ["The Parsing Rules and Data Model Rules pages", "The Endpoint Administration table and Action Center", "Every XQL query the user runs", "The Marketplace content catalog"], "a": 1, "e": "SBAC applies to Endpoint Admin, Policy Management, Action Center, agent widgets, and Incidents/Alerts — not the ingestion-pipeline pages or the wider tenant."},
+{"s": "Which predefined role is purpose-built for scope-based access?", "o": ["Instance Administrator", "Scoped Endpoint Admin", "Viewer", "Security Admin"], "a": 1, "e": "Scoped Endpoint Admin limits agent management and response to the user's assigned endpoint scope."}
+]
+},
+/* ---------------- LEVEL 3 ---------------- */
+{
+id:3, name:"Integration & Automation", tagline:"Onboard data, wire up integrations, and automate with playbooks (exam weight 30% — the biggest domain)",
+intro:'<div class="fw">\
+<div class="cell"><div class="t">What you should understand at this stage</div><p>How data sources are onboarded end to end, how classifiers and mappers shape incoming alerts, how Marketplace content is installed and maintained, and how playbooks are planned, built, customized, and debugged.</p></div>\
+<div class="cell"><div class="t">What mastery looks like</div><p>You can onboard a brand-new source (pick collection method &rarr; verify dataset &rarr; classify &rarr; map &rarr; automate) and debug a playbook that misbehaves, without guessing.</p></div>\
+<div class="cell"><div class="t">Most important concepts</div><ul><li>Onboarding paths per source type (endpoint / network / cloud / identity)</li><li>Classifier vs. mapper (the #1 tested pair)</li><li>Content pack lifecycle &amp; the cost of editing built-ins</li><li>Playbook triggers, task types, commands (reputation/extract/enrich) &amp; context</li><li>Ingestion parsers &amp; raw storage; the HTTP collector</li><li>Content management: <strong>remote repos &amp; dev tenants</strong>; the <strong>War Room</strong> &amp; Playground</li><li><strong>Filters &amp; transformers</strong>, task types &amp; playbook customization</li><li>Feed integrations &amp; indicator handling</li></ul></div>\
+<div class="cell"><div class="t">Milestone that proves you are ready</div><p>Explain, with a concrete example, why a misconfigured classifier produces the wrong alert <em>type</em> while a misconfigured mapper produces empty or wrong <em>fields</em>.</p></div>\
+<div class="cell"><div class="t">Hands-on exercise</div><p>Design on paper the onboarding of Okta: collection method, expected dataset name, one classification decision, three field mappings, and one playbook you would trigger on suspicious logins.</p></div>\
+<div class="cell"><div class="t">Common mistakes at this level</div><ul><li>Editing Marketplace content directly and losing future updates</li><li>Forgetting that the first matching playbook trigger wins</li><li>Testing playbooks in production instead of the Debugger</li><li>Assuming correlation rules / dashboards push-pull between tenants (they don&#39;t)</li></ul></div></div>',
+lessons:[
+{id:"3-1",title:"Onboarding data sources",html:'\
+<p>Blueprint task 2.1 covers onboarding <strong>endpoint, network, cloud, and identity</strong> sources. The engineering skill is choosing the right collection path per source:</p>\
+<table><tr><th>Source type</th><th>Typical collection path</th><th>Examples</th></tr>\
+<tr><td>Endpoint</td><td>XDR Agent (protection + telemetry) or XDR Collector (log shipping)</td><td>Workstations, servers, IIS/DNS/DHCP logs</td></tr>\
+<tr><td>Network (on-prem)</td><td>Broker VM applets: Syslog, NetFlow</td><td>Check Point, Cisco ASA, Fortinet, Corelight Zeek</td></tr>\
+<tr><td>Cloud</td><td>Native API/storage integrations &mdash; no Broker required</td><td>Amazon S3 (flow/Route 53/generic), CloudWatch, CloudTrail, Azure Event Hub, Azure Network Watcher, GCP Pub/Sub</td></tr>\
+<tr><td>Identity / SaaS</td><td>API integrations</td><td>Okta, OneLogin, PingFederate/PingOne, Microsoft 365 / Office 365, Google Workspace</td></tr>\
+<tr><td>Palo Alto products</td><td>Native: NGFW, Prisma Access, Prisma Cloud, Strata Logging Service, IoT Security</td><td>Traffic logs, cloud alerts, detection data</td></tr></table>\
+<p>Onboarding lives under a dedicated <strong>data sources</strong> workflow (add a new source/instance, then manage instances). After ingestion begins, always <strong>verify the dataset exists</strong> and events are current with XQL Search &mdash; verification is part of onboarding, not an afterthought.</p>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Cloud-native sources (S3, Event Hub, Pub/Sub) are ingested <strong>directly by the tenant</strong> — no Broker VM in the path.</li>\
+<li>Amazon S3 collection uses an <strong>assumed role</strong> for cross-account access.</li>\
+<li>NGFW logs can also arrive via the <strong>Syslog collector</strong> if Strata Logging Service isn&#39;t used.</li>\
+<li>Visibility varies per source: raw XQL visibility vs. normalized &quot;stories&quot; vs. alert visibility — the docs tabulate this per vendor.</li></ul></div>\
+<div class="reveal"><div class="rv-q">To ingest AWS VPC flow logs, does the customer need a Broker VM? What AWS-side construct is required?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">No Broker needed — the tenant pulls from <strong>Amazon S3 directly</strong>. AWS-side you create an <strong>assumed role</strong> granting XSIAM read access to the bucket.</div></div>'},
+{id:"3-2",title:"Classifiers and mappers",html:'\
+<p>When alerts/events arrive from an external integration, two configuration objects decide what they become inside XSIAM. This pair is the single most-tested concept in the integration domain:</p>\
+<table><tr><th></th><th>Classifier</th><th>Mapper</th></tr>\
+<tr><td><strong>Question it answers</strong></td><td>&quot;What <em>type</em> of alert is this?&quot;</td><td>&quot;Which source field fills which XSIAM field?&quot;</td></tr>\
+<tr><td><strong>Broken symptom</strong></td><td>Alerts land under the wrong type / default type, wrong layout &amp; playbooks fire</td><td>Alert fields are empty or contain the wrong values</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>Mail room again: the <strong>classifier</strong> reads the envelope and drops it in the right department&#39;s pigeonhole (alert type). The <strong>mapper</strong> opens the letter and copies its contents into the department&#39;s standard form, line by line (fields). A wrong pigeonhole = classifier problem; a form with blanks = mapper problem.</div>\
+<p><strong>Indicators have their own path:</strong> for feed integrations (TAXII, Office 365, Unit 42...), classification &amp; mapping happens <em>inside the feed integration configuration</em>, not in the central Indicators Classification &amp; Mapping tab. Indicators extracted from alerts need no mapping (only values are extracted), and manual entries (UI, mark, STIX upload) are parsed by the STIX parser where relevant.</p>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Classifier = alert <strong>type</strong>; Mapper = alert <strong>fields</strong>. Burn it in.</li>\
+<li>Up to <strong>100,000,000 indicators</strong> can be stored.</li>\
+<li><strong>Smart merge:</strong> when sources disagree about an indicator, single-value fields take the value from the <strong>most reliable source</strong>; multi-select/tag fields <strong>append</strong>.</li>\
+<li>Enrichment cache (&quot;insightcache&quot;) default expiry: <strong>4,320 minutes = 3 days</strong>; it cannot be cleared manually.</li></ul></div>\
+<div class="reveal"><div class="rv-q">After onboarding a ticketing integration, every alert shows type &quot;Unclassified&quot; but the severity and hostname fields are populated correctly. Which object is misconfigured?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">The <strong>classifier</strong>. Fields arriving correctly proves the mapper works; the wrong/default <em>type</em> is precisely the classifier&#39;s job.</div></div>'},
+{id:"3-3",title:"Marketplace content packs",html:'\
+<p>The <strong>Cortex Marketplace</strong> ships content packs: bundles of integrations, playbooks, layouts, dashboards, parsing content, and rules. Blueprint task 2.3 is &quot;implement and maintain&quot; them — install is easy; <em>maintain</em> is where exams probe.</p>\
+<ul><li><strong>Installing</strong> a pack registers its content; packs receive ongoing updates from the publisher.</li>\
+<li><strong>The golden rule: editing built-in Marketplace content detaches it from future updates.</strong> This applies to playbooks, layouts, and default data model rules alike.</li>\
+<li>The safe pattern is <strong>duplicate / &quot;Save as New&quot;</strong>, customize the copy, and leave the original intact and updatable.</li>\
+<li>Pack dependencies exist &mdash; removing a pack a playbook depends on breaks the playbook.</li></ul>\
+<div class="analogy"><div class="an-t">Analogy</div>A content pack is a smartphone app. Modify the app&#39;s own files and the app store can no longer update it — you&#39;re frozen at your hacked version forever. The supported path is the app&#39;s <em>settings/extension</em> mechanism: your own copy, your own changes, updates keep flowing to the original.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Editing a default/marketplace item &rarr; <strong>updates stop for that item</strong>. Duplicate instead.</li>\
+<li>Content packs can also add <strong>XDR Collector YAML templates</strong> and parsing content — packs aren&#39;t just playbooks.</li>\
+<li>Content updates for the platform arrive automatically (details in Level 5).</li></ul></div>\
+<div class="reveal"><div class="rv-q">A teammate tweaked the built-in &quot;Phishing Investigation&quot; playbook directly to add one task. What did it cost, and what should they have done?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">That playbook is now <strong>detached from Marketplace updates</strong> — bug fixes and improvements stop arriving. They should have <strong>duplicated</strong> it, customized the copy, and attached the copy to the trigger.</div></div>'},
+{id:"3-4",title:"Playbooks: plan, build, customize, debug",html:'\
+<p>Playbooks are the SOAR heart of XSIAM: workflows of <strong>tasks</strong> that run automatically on alerts. Blueprint 2.4 names four verbs — plan, playbook tasks, customize, debug — so structure your understanding the same way.</p>\
+<h4>Plan</h4><p>Define the goal (enrich? contain? notify?), the trigger conditions (which alert types/sources), required integrations, and human decision points before dragging any boxes.</p>\
+<h4>Tasks</h4><ul><li><strong>Standard/automation tasks</strong> run scripts or integration commands (e.g., &quot;detonate file&quot;, &quot;block IP&quot;).</li><li><strong>Conditional tasks</strong> branch on results (verdict = malicious?).</li><li><strong>Manual tasks</strong> pause for analyst input/approval — automation-first, but humans stay in the loop for risky actions.</li><li>Sub-playbooks let you compose reusable building blocks.</li></ul>\
+<h4>Customize &amp; trigger</h4><p>Alert-specific playbooks <strong>trigger automatically</strong> based on configured conditions — and critically, <strong>the first matching trigger wins</strong>. Order and specificity of trigger conditions therefore matter: put narrow, specific triggers above broad catch-alls.</p>\
+<h4>Debug</h4><p>The <strong>playbook Debugger</strong> lets you run a playbook safely: step through tasks, inspect inputs/outputs of each task, and use mock/test data — before any production alert depends on it. Testing in the Debugger is the documented professional workflow; &quot;test in prod&quot; is the anti-pattern.</p>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>First matching trigger wins &rarr; a too-broad trigger placed high can hijack alerts meant for a specialized playbook.</li>\
+<li>Debugger = step-through + inspect task inputs/outputs + mock data.</li>\
+<li>Playbooks continuously feed the platform&#39;s learning: XSIAM recommends automations based on analyst actions.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Your new, very specific &quot;Okta MFA-bombing&quot; playbook never fires; a generic identity playbook handles those alerts instead. Diagnosis?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">A broader trigger is matching <strong>first</strong>. Because the first matching trigger wins, reorder so the specific Okta condition is evaluated before the generic identity catch-all (or tighten the generic trigger).</div></div>'},
+{id:"3-5",title:"Feeds, threat intel, and other integrations",html:'\
+<p>Blueprint 2.2 lists automation &amp; feed integrations across messaging, SIEM, authentication, and threat-intel categories. Engineering-level facts:</p>\
+<ul><li><strong>Feed integrations</strong> (TAXII, Unit 42, Office 365 lists...) pull indicators on schedule; their classification/mapping is set in the feed integration itself.</li>\
+<li>Indicators arriving from multiple sources are <strong>smart-merged</strong> by source reliability (Level 3-2 facts apply).</li>\
+<li><strong>Messaging integrations</strong> (mail, chat) power notification/approval tasks in playbooks.</li>\
+<li><strong>SIEM/other-tool integrations</strong> let XSIAM pull alerts from, or push to, an incumbent stack during migration.</li>\
+<li>An <strong>Engine</strong> can host integration execution inside your network when a target system is unreachable from the cloud.</li></ul>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Indicator arrival methods: <strong>feed integration</strong>, <strong>extraction from alerts</strong>, <strong>manual</strong> (CLI, mark, STIX upload).</li>\
+<li>Enrichment respects the <strong>3-day insightcache</strong> to protect third-party API quotas.</li>\
+<li>External alert sources can inject alerts via the <strong>Cortex XSIAM API</strong> for extra incident context.</li></ul></div>\
+<div class="reveal"><div class="rv-q">An indicator shows verdict from Feed A, but a tag added by Feed B also appears. Why both?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Smart merge: <strong>single-value fields</strong> (like verdict) take the most-reliable source&#39;s value; <strong>tag/multi-select fields append</strong> values from all sources.</div></div>\
+<p>Those cover feeds and integrations. The next three lessons go deeper on ingestion, content management, and the War Room &mdash; all now on the harder exam.</p>'},
+{"id": "3-6", "title": "Ingestion deep dive: parsers, formats, and raw storage", "html": "\n<p>Level 3-1 covered <em>where</em> data comes from; this lesson covers <em>how</em> XSIAM receives, parses, and stores it &mdash; the details the harder exam probes.</p>\n<p>The <strong>HTTP Log Collector</strong> lets any source POST logs directly to the tenant (<strong>no Broker VM required</strong>). It accepts <strong>Raw, JSON, CEF, or LEEF</strong>, ingests up to <strong>80,000 events per second</strong>, and creates a <code>&lt;Vendor&gt;_&lt;Product&gt;_raw</code> dataset. Two behaviors matter:</p>\n<ul><li><strong>Raw multiline</strong> logs need a <strong>Multiline Parsing Regex</strong> that marks where each new event begins; for <strong>JSON</strong>, multiline handling is automatic.</li>\n<li>For <strong>CEF/LEEF</strong>, Vendor/Product default to <strong>Auto-Detect</strong>: values in the log <em>row</em> win when present, otherwise the collector settings are used, and if both are blank the value becomes <strong>unknown</strong>.</li></ul>\n<p>CEF and LEEF are often wrapped in a <strong>Syslog envelope (RFC 3164/5424)</strong>. XSIAM <strong>automatically detects and strips</strong> that header (capturing the reporting device IP and hostname) before parsing the inner payload.</p>\n<table><tr><th>Parser</th><th>Use</th></tr>\n<tr><td><strong>Raw Text</strong></td><td>Unstructured plain text as-is &mdash; and the <strong>default fallback</strong> when the format can&#39;t be identified</td></tr>\n<tr><td>JSON</td><td>Structured JSON from cloud/SaaS/API sources (the most common structured format)</td></tr>\n<tr><td>CEF / LEEF</td><td>ArcSight CEF / IBM QRadar LEEF key-value formats</td></tr>\n<tr><td>Cisco ASA, Corelight</td><td>Vendor-specific network formats</td></tr>\n<tr><td>Filebeat, Winlogbeat, WEC, Windows DNS Debug</td><td>Elastic beats and Windows event/DNS formats</td></tr></table>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>Raw storage is like a museum. <strong>Unstructured</strong> logs are artifacts kept exactly as found, with only a label card added (metadata). <strong>Structured</strong> logs (CEF/LEEF/JSON) are catalogued into a display case of labeled drawers (a key-value table) &mdash; the objects themselves are unchanged, though timestamps may be re-labeled into a standard (epoch) format.</div>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li>HTTP collector: <strong>Raw/JSON/CEF/LEEF, up to 80,000 EPS</strong>, no Broker VM, creates <code>&lt;Vendor&gt;_&lt;Product&gt;_raw</code>.</li>\n<li><strong>Raw Text</strong> is the default parser when a format can&#39;t be identified.</li>\n<li><strong>Unstructured</strong> raw logs are left unchanged (metadata added); <strong>structured</strong> logs are decoupled into a key-value table, values unaltered except timestamps (which may become epoch).</li>\n<li>Syslog-wrapped CEF/LEEF: the envelope is <strong>auto-stripped</strong>, capturing device IP/hostname.</li>\n<li>Ingesting <strong>NGFW via Cribl omits the Enhanced Application Logging (EAL) layer</strong> &mdash; use dedicated Cortex collectors for Palo Alto products, and stream raw data as-is.</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">A vendor sends pipe-delimited CEF over syslog; another sends proprietary plain text. How is each parsed and stored?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\">The CEF: strip the syslog envelope, then the <strong>CEF parser</strong> decouples it into a key-value table (values unchanged, timestamps may become epoch). The plain text: stored <strong>unchanged with metadata</strong> via the <strong>Raw Text</strong> parser (the default fallback).</div></div>"},
+{"id": "3-7", "title": "Content management: remote repositories & development tenants", "html": "\n<p>Serious teams build and test content <em>before</em> it touches production. XSIAM supports this with a <strong>remote repository</strong> and one or more <strong>development tenants</strong>.</p>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>It&#39;s Git for your SOC content. One workbench (the <strong>push</strong> dev tenant) is where new tools are built and committed; everyone else (production and other dev tenants) <strong>pulls</strong> the finished tools. Only that one workbench has the parts catalogue (Marketplace).</div>\n<p><strong>Push and pull:</strong> in a cluster of one production tenant plus one or more development tenants, exactly <strong>one development tenant pushes</strong> (the <em>push tenant</em>); the production tenant and any other dev tenants <strong>pull</strong>. Only the push tenant has <strong>Marketplace</strong> and <strong>manages system content</strong> &mdash; pull tenants cannot download, install, edit, create, or update system content; they only receive it through the repository. The push tenant shows a red <strong>DEV</strong> banner.</p>\n<p><strong>Repository type:</strong> the <strong>built-in</strong> repo (default) suits a simple <em>one-branch</em> deployment and can&#39;t be accessed directly. Use a <strong>private Git</strong> repo (GitHub, GitLab, Bitbucket, or on-prem) when you need <em>multiple branches</em> or external access (e.g., CI scanners).</p>\n<p><strong>Not everything transfers.</strong> This is heavily tested:</p>\n<table><tr><th>Push/pull SUPPORTED</th><th>NOT push/pull</th></tr>\n<tr><td>Alert &amp; indicator types and fields, layouts, classifiers, integrations, playbooks, scripts</td><td>Dashboards, lists, parsing rules, data model rules, correlation rules</td></tr></table>\n<p>Content that can&#39;t be pushed/pulled must be built directly in each tenant where it&#39;s needed.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li><strong>Dev tenant pushes; production &amp; other dev tenants pull.</strong> Only <strong>one</strong> push tenant.</li>\n<li>Only the <strong>push tenant</strong> has Marketplace and manages system content; pull tenants only pull it.</li>\n<li>Push/pull-supported: alert/indicator types &amp; fields, layouts, classifiers, integrations, playbooks, scripts. <strong>Not</strong>: dashboards, lists, parsing rules, data model rules, correlation rules.</li>\n<li>Built-in repo = simple one-branch; <strong>private Git</strong> (GitHub/GitLab/Bitbucket/on-prem) = multiple branches / external access.</li>\n<li>Dev tenants: <strong>no production data, limited endpoints, fewer resources, not for performance checks</strong>. Need Instance/Account Admin + a dev-tenant license.</li>\n<li>Private-repo URL outside the allow list &rarr; use an <strong>engine</strong> (not engine groups). Settings &rarr; Configurations &rarr; General &rarr; Remote Repository Settings.</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">A team builds a correlation rule and a playbook in the push dev tenant and wants both live in production. What actually happens?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\">The <strong>playbook</strong> is push/pull-supported and reaches production through the repo. The <strong>correlation rule is not</strong> push/pull content (like parsing/data-model rules, dashboards, lists), so it must be <strong>recreated directly in production</strong>.</div></div>"},
+{"id": "3-8", "title": "Playbook tasks, commands, context — and the War Room", "html": "\n<p>Level 3-4 introduced playbooks; this lesson pins down the <strong>task types</strong>, the <strong>command families</strong>, and the <strong>War Room</strong> where those commands also run by hand.</p>\n<p><strong>Task types</strong> (know the icons and behaviors):</p>\n<table><tr><th>Task</th><th>What it does</th></tr>\n<tr><td><strong>Standard</strong></td><td>Manual (analyst completes it) or automated (runs a command/script)</td></tr>\n<tr><td><strong>Conditional</strong> (diamond)</td><td>Branches like a decision tree. Types: <strong>Built-in</strong> (logic on a value), <strong>Manual</strong>, <strong>Ask</strong> (a <em>single-question</em> survey that branches), <strong>Choose script</strong></td></tr>\n<tr><td><strong>Data Collection</strong></td><td>A <em>multi-question</em> form whose answers are stored in context (even from non-Cortex users)</td></tr>\n<tr><td><strong>Sub-playbook</strong></td><td>A playbook nested inside another</td></tr>\n<tr><td><strong>Section header</strong></td><td>Groups tasks / tracks phase timing</td></tr></table>\n<p>Remember: the <strong>first matching trigger wins</strong>, test in the <strong>Debugger</strong>, and values pass between tasks through <strong>context data</strong> (a structured map/dictionary on the alert).</p>\n<p><strong>Command families</strong> &mdash; a favorite exam trap:</p>\n<ul><li><strong>Reputation commands</strong> (<code>!ip</code>, <code>!domain</code>&hellip;) require an <strong>enabled reputation integration</strong> (VirusTotal, WHOIS&hellip;). In <em>playbook tasks</em>, extraction defaults to <strong>none</strong>.</li>\n<li><strong><code>!extractIndicators</code></strong> pulls indicators from text/entries and <em>can create and enrich</em> them.</li>\n<li><strong><code>!enrichIndicators</code></strong> batch-enriches indicators that <em>already exist</em> (it does not create them).</li></ul>\n<p>The <strong>War Room</strong> is the per-incident (and per-alert) <strong>ChatOps audit trail</strong>: a chronological record where analysts run commands, scripts, and playbooks via the CLI without switching consoles. In the CLI, <strong><code>!</code></strong> runs integration commands/scripts/built-ins, and <strong><code>!markAsNote entryIDs=&lt;id&gt;</code></strong> flags an entry; entry IDs take the form <code>&lt;entry&gt;@&lt;incident_id&gt;</code>. Note that <strong>notes and chats are not indexed</strong>, and the <em>incident</em> War Room is communication-focused &mdash; it does <strong>not</strong> include playbook-specific entries (unlike the <em>alert</em> War Room).</p>\n<p>Every user also has a private <strong>Playground</strong>: a non-production War Room for safely testing scripts, APIs, and commands, cleared with <code>!DeleteContext all=yes</code> &mdash; which never affects a real alert or incident.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li>Conditional <strong>Ask</strong> = single-question branch; <strong>Data Collection</strong> = multi-question form &rarr; context.</li>\n<li>Reputation commands (<code>!ip</code>, <code>!domain</code>) need an enabled reputation integration; playbook-task extraction defaults to <strong>none</strong>.</li>\n<li><strong><code>!extractIndicators</code></strong> extracts (and can create/enrich); <strong><code>!enrichIndicators</code></strong> enriches <em>existing</em> indicators only.</li>\n<li>War Room: <code>!</code> runs commands; <code>!markAsNote entryIDs=&lt;id&gt;</code>; entry IDs are <code>&lt;entry&gt;@&lt;incident_id&gt;</code>; notes/chats are <strong>not indexed</strong>.</li>\n<li>The incident War Room has <strong>no playbook-specific entries</strong>; the <strong>Playground</strong> is a private, non-production sandbox (<code>!DeleteContext all=yes</code>).</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">A playbook must (1) create+enrich indicators found in a block of text, and (2) batch-enrich indicators that already exist. Which command for each?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\">(1) <strong><code>!extractIndicators</code></strong> &mdash; it pulls them from text and can create/enrich. (2) <strong><code>!enrichIndicators</code></strong> &mdash; it only enriches indicators already in the system.</div></div>"},
+{"id": "3-9", "title": "Filters, transformers, tasks & customization", "html": "\n<p>Playbook data &mdash; from tasks, command results, and fetched alerts &mdash; arrives as <strong>JSON</strong>. Two tools reshape it: <strong>filters</strong> and <strong>transformers</strong>. Knowing which does what is a favorite exam trap.</p>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>A <strong>filter</strong> is a <em>sieve</em>: it keeps only the items you want and lets the rest fall through. A <strong>transformer</strong> is a <em>set of kitchen tools</em>: it reshapes what got through &mdash; chop it, uppercase it, count it, reformat the date.</div>\n<p><strong>Filters extract a relevant subset.</strong> Example: an alert has many files; filter to only those whose extension equals <code>exe</code> and hand just those to a detonation sub-playbook. Cortex XSIAM auto-calculates the context root to filter (don't change it). If you filter by a field name containing a dot (e.g., <code>@odata.type</code>), <strong>escape the dot with a backslash</strong> (<code>@odata\\.type</code>) so it isn't read as a nested path.</p>\n<p><strong>Transformers modify or format data.</strong> When you add several, they apply <strong>in the order they appear</strong>, and you can <strong>reorder them by click-and-drag</strong>. Some act on each item, some on the whole list:</p>\n<table><tr><th>Transformer</th><th>Does</th></tr>\n<tr><td><code>count</code></td><td>Returns the <strong>number</strong> of elements (whole list)</td></tr>\n<tr><td><code>To upper case</code></td><td>Uppercases each string (per item &mdash; not lists; use <code>Get index</code> first)</td></tr>\n<tr><td><code>Split</code></td><td>Turns a delimited string into an <strong>array</strong></td></tr>\n<tr><td><code>Slice</code> / <code>Get index</code></td><td>Returns a sub-range / one element</td></tr>\n<tr><td><code>Unique</code> / <code>Sort</code></td><td>De-dupes / orders a list</td></tr></table>\n<p>Add either from a task: click the curly brackets in a field &rarr; <strong>Filters and Transformers</strong> &rarr; use the <strong>Get</strong> field, then a <strong>Filter</strong> section and/or <strong>Apply transformers</strong>. Need one that isn't built in? Write a script tagged <strong><code>filter</code></strong> or <strong><code>transformer</code></strong> (add the <strong><code>entirelist</code></strong> tag for a transformer that works on the whole array). The <strong><code>Set</code></strong> automation stores a value in context under a key you name.</p>\n<p><strong>Task types</strong> you customize the flow with: <strong>Standard</strong> (manual or automated), <strong>Conditional</strong> (Built-in / Manual / <em>Ask</em> = single-question branch / Choose script), <strong>Data Collection</strong> (a <em>multi</em>-question form whose answers land in context, even from non-Cortex users), <strong>Sub-playbook</strong> (nested), and <strong>Section header</strong> (groups tasks, tracks phase time). A <strong>sub-playbook given a list input loops once per item</strong>, each iteration consuming the next item.</p>\n<p><strong>Customization</strong> (the &ldquo;Customize your playbook&rdquo; actions) pulls these together: configure a sub-playbook (with looping), <strong>filter and transform</strong> data, <strong>extract indicators</strong>, <strong>extend context</strong>, <strong>create alert fields</strong> (the <code>setAlert</code> script), add a <strong>playbook trigger</strong>, and set up <strong>polling</strong> to wait on a third-party process.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li><strong>Filters</strong> extract a subset (keep what matches); <strong>transformers</strong> modify/format (date&rarr;Unix, <code>count</code>, <code>To upper case</code>, <code>Split</code>).</li>\n<li>Multiple transformers run <strong>in listed order</strong> and can be <strong>reordered by drag</strong>; some act per-item, some on the whole list.</li>\n<li>Custom filter/transformer = a <strong>script tagged <code>filter</code> / <code>transformer</code></strong> (<code>entirelist</code> for whole-array).</li>\n<li>Filter a dotted field name by <strong>escaping the dot</strong>: <code>@odata\\.type</code>.</li>\n<li>Task types: Standard, Conditional (<em>Ask</em> = one-question branch), <strong>Data Collection</strong> (multi-question form &rarr; context), Sub-playbook, Section header.</li>\n<li>A sub-playbook with a <strong>list input loops once per item</strong>; the <code>Set</code> automation writes a named key to context.</li>\n<li>Customize actions: sub-playbook loop, filter/transform, extract indicators, extend context, <code>setAlert</code> fields, triggers, polling.</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">A task must (1) keep only <code>.pdf</code> files from an alert, then (2) report how many there are. Which tool for each step?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\">(1) A <strong>filter</strong> on the file extension (equals <code>pdf</code>) &mdash; filters extract the subset. (2) The <strong><code>count</code> transformer</strong> &mdash; transformers reshape the result, and <code>count</code> returns the number of elements.</div></div>\n<p>That completes the Integration &amp; Automation section. Take the quiz below before moving on.</p>"}
+],
+quiz:[
+{s:"Ingesting Azure Event Hub logs requires:",o:["A Broker VM with the Syslog applet","Direct cloud collection by the tenant — no Broker","An XDR Collector on an Azure VM","An Engine"],a:1,e:"Cloud-native sources (Event Hub, S3, GCP Pub/Sub) are pulled directly by the tenant. Broker VMs are for on-prem sources."},
+{s:"Alerts from a new integration arrive with correct fields but the wrong alert TYPE. Fix the:",o:["Mapper","Classifier","Parsing rule","Layout"],a:1,e:"Classifier decides type; mapper fills fields. Correct fields + wrong type = classifier."},
+{s:"Alerts arrive with the right type but the hostname field is always empty. Fix the:",o:["Classifier","Trigger","Mapper","Data model rule"],a:2,e:"Empty or wrong field values are a mapping problem — the source field isn't mapped to the XSIAM field."},
+{s:"For feed integrations, indicator classification & mapping is configured:",o:["In the central Indicators Classification & Mapping tab","Inside the feed integration configuration","In parsing rules","It is not configurable"],a:1,e:"Feeds carry their own classification/mapping. The central tab does not govern feed-sourced indicators."},
+{s:"You customized a built-in Marketplace playbook by editing it directly. Consequence:",o:["Nothing — edits merge with updates","It stops receiving Marketplace updates","It is deleted at next update","It runs slower"],a:1,e:"Editing built-in content detaches it from updates. The supported pattern: duplicate, customize the copy."},
+{s:"Two playbook triggers could match an incoming alert. Which playbook runs?",o:["Both run in parallel","The most recently created","The first matching trigger in order","The one with more tasks"],a:2,e:"First matching trigger wins — ordering and specificity of triggers is an operational discipline."},
+{s:"The safest way to validate a new playbook before production:",o:["Attach it to live alerts and watch","Use the playbook Debugger with mock inputs, stepping through tasks","Export and read the YAML","Run it against closed incidents only"],a:1,e:"The Debugger provides step-through execution and input/output inspection with test data."},
+{s:"Maximum indicators the platform can store:",o:["1 million","10 million","100 million","Unlimited"],a:2,e:"Up to 100,000,000 indicators can be stored."},
+{s:"Indicator enrichment cache (insightcache) default expiration:",o:["1 hour","24 hours","3 days (4,320 minutes)","30 days"],a:2,e:"4,320 minutes = 3 days, protecting third-party API quotas; it can't be cleared manually."},
+{s:"Two feeds disagree on an indicator's verdict. XSIAM stores:",o:["Both verdicts","The newest verdict","The verdict from the source with higher reliability","Malicious, always, to be safe"],a:2,e:"Smart merge populates single-value fields from the most reliable source; multi-select/tags append."},
+{"s": "How does XSIAM store unstructured vs. structured raw logs?", "o": ["Both are normalized to XDM immediately", "Unstructured stays unchanged (metadata added); structured (CEF/LEEF/JSON) is decoupled into a key-value table, values unaltered except timestamps", "Unstructured is discarded", "Structured is stored as plain text"], "a": 1, "e": "Unstructured logs are left as-is with metadata; structured formats are split into key-value tables without altering values (timestamps may become epoch)."},
+{"s": "In a push/pull tenant cluster, which content CANNOT be pushed/pulled?", "o": ["Playbooks and scripts", "Integrations and classifiers", "Correlation rules, parsing rules, data model rules, dashboards, and lists", "Alert and indicator types"], "a": 2, "e": "Correlation/parsing/data-model rules, dashboards, and lists are not push/pull; playbooks, scripts, integrations, classifiers, layouts, and alert/indicator types are."},
+{"s": "Which command extracts indicators from text (and can create/enrich them), versus one that only batch-enriches existing indicators?", "o": ["!enrichIndicators extracts; !extractIndicators only enriches", "!extractIndicators extracts (can create/enrich); !enrichIndicators enriches existing indicators only", "Both only enrich", "Both only extract"], "a": 1, "e": "!extractIndicators pulls indicators from text and can create/enrich; !enrichIndicators only enriches indicators already in the system."},
+{"s": "A detonation sub-playbook should receive only the .exe files from an alert. What do you use in the task?", "o": ["A transformer on the file extension", "A filter on the file extension", "A parsing rule on the alert", "A data model rule on the alert"], "a": 1, "e": "Filters extract a relevant subset (files whose extension equals exe); transformers reshape values, they don't select them."},
+{"s": "Which built-in transformer returns the number of elements in a list?", "o": ["Slice", "count", "Split", "Unique"], "a": 1, "e": "count returns the element count; Slice returns a sub-range, Split makes an array from a string, Unique de-dupes."},
+{"s": "A sub-playbook is given a list of alert IDs as its input. What happens?", "o": ["It runs once for the whole list", "It runs once per item, each iteration using the next", "It processes only the first item", "It fails unless the input is a single value"], "a": 1, "e": "A sub-playbook with a list input loops once per item, consuming the next item each iteration."}
+]
+},
+/* ---------------- LEVEL 4 ---------------- */
+{
+id:4, name:"Content Optimization", tagline:"Parsing, normalization, and detection engineering (exam weight 24%)",
+intro:'<div class="fw">\
+<div class="cell"><div class="t">What you should understand at this stage</div><p>How raw text becomes clean fields (parsing rules), how fields become the common XDM schema (data model rules), and how each detection rule family works and when to use it.</p></div>\
+<div class="cell"><div class="t">What mastery looks like</div><p>Given a weird log format and a detection requirement, you can write the parsing rule sections, map to XDM, choose the right rule family, and predict every default behavior (no_hit, ingestnull, auto-disable thresholds) without notes.</p></div>\
+<div class="cell"><div class="t">Most important concepts</div><ul><li>Parsing rule sections &amp; XQLp stages/functions</li><li>Defaults: no_hit=keep, ingestnull=true, drop last</li><li>Data model rules: one dataset per rule, auto-disable on invalid</li><li>Correlation vs IOC vs BIOC vs ABIOC vs indicator/scoring/ASM rules</li><li><strong>Valid correlation XQL</strong> (config first, comp needs <code>as</code>; no top/call/tag/wildcards)</li><li><strong>Dashboards &amp; filters</strong> (Multi Select / <code>IN</code>); <strong>merging incidents</strong></li><li>BIOC guardrail numbers</li></ul></div>\
+<div class="cell"><div class="t">Milestone that proves you are ready</div><p>You can explain why the same event can be ingested twice by two parsing rules, and how drop interacts with no_hit — the two subtlest parsing behaviors.</p></div>\
+<div class="cell"><div class="t">Hands-on exercise</div><p>On paper, write a parsing rule skeleton (INGEST config + one filter + one alter + regexcapture) for a fictional syslog format, then list the three XDM fields you would map and one BIOC you would build on top.</p></div>\
+<div class="cell"><div class="t">Common mistakes at this level</div><ul><li>Using regexcapture in general XQL search (it is parsing-only)</li><li>Editing default data model rules and losing updates</li><li>Expecting BIOCs to fire on raw data</li><li>Writing correlation queries with unsupported stages (top, tag, wildcards) or config placed last</li></ul></div></div>',
+lessons:[
+{id:"4-1",title:"Parsing rules I: structure",html:'\
+<p>Parsing rules transform raw ingested text into structured fields <em>at ingestion time</em>. They are written in <strong>XQLp</strong> (a parsing-specific subset of XQL) and organized into named sections:</p>\
+<table><tr><th>Section</th><th>Purpose</th><th>Required?</th></tr>\
+<tr><td><strong>INGEST</strong></td><td>The entry point: binds vendor/product/target dataset and holds the parsing logic config</td><td><strong>Mandatory</strong></td></tr>\
+<tr><td>COLLECT</td><td>Pre-collection manipulation</td><td>Optional</td></tr>\
+<tr><td>CONST</td><td>Reusable constants</td><td>Optional</td></tr>\
+<tr><td>RULE</td><td>Named, reusable logic blocks</td><td>Optional</td></tr>\
+<tr><td>EXTEND</td><td>Extends existing rules</td><td>Optional</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>A parsing rule file is a kitchen recipe card: INGEST is the mandatory header saying which dish (dataset) this recipe makes; CONST is your spice rack of pre-measured items; RULE is a reusable technique (&quot;how we dice onions here&quot;); EXTEND adds a step to someone else&#39;s recipe without rewriting it.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>INGEST is the only <strong>mandatory</strong> section.</li>\
+<li>The <code>case_sensitive</code> configuration is valid <strong>only in the INGEST section</strong>.</li>\
+<li>No parsing rules can be applied to <code>panw_ngfw_*_raw</code> or <code>panw_observability_raw</code> datasets — PANW firewall/observability data is handled natively.</li>\
+<li>Parsing errors don&#39;t vanish: failed events are recorded in the <strong><code>parsing_rules_errors</code></strong> dataset — your first stop when fields come out wrong.</li>\
+<li>Editing parsing/model config requires <strong>Account/Instance Administrator</strong>.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Where do you look when a new parsing rule silently produces malformed events?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Query the <code>parsing_rules_errors</code> dataset in XQL Search — parsing failures are written there with error context.</div></div>'},
+{id:"4-2",title:"Parsing rules II: stages, functions, and the subtle defaults",html:'\
+<p>Inside the parsing logic, XQLp permits a restricted set of stages and functions. The restrictions themselves are exam material:</p>\
+<table><tr><th>Element</th><th>Allowed in XQLp</th></tr>\
+<tr><td>Core stages</td><td><code>alter</code>, <code>fields</code>, <code>filter</code>, <code>join</code></td></tr>\
+<tr><td>Plus</td><td><code>call</code> (invoke RULE blocks) and <code>drop</code></td></tr>\
+<tr><td>Time functions</td><td><code>parse_timestamp</code>, <code>parse_epoch</code></td></tr>\
+<tr><td>Extraction</td><td><code>regexcapture</code> — <strong>available in parsing rules only</strong>, not in general XQL search</td></tr></table>\
+<pre><span class="c">// skeleton of a parsing block</span>\nfilter _raw_log contains "LOGIN"\n| alter ts = parse_timestamp("%Y-%m-%d %H:%M:%S", raw_time)\n| alter parsed = regexcapture(_raw_log, "user=(?P&lt;username&gt;\\\\S+)")\n| fields ts, parsed.username</pre>\
+<p>Now the three behaviors that separate passers from failers:</p>\
+<ul>\
+<li><strong><code>no_hit</code> defaults to <code>keep</code>:</strong> events matching no parsing logic are kept (stored raw) rather than discarded. You can set drop — but the default is keep.</li>\
+<li><strong><code>drop</code> must be the last stage, and it bypasses <code>no_hit=keep</code>:</strong> an explicit drop discards the event even though the global default would keep it.</li>\
+<li><strong><code>ingestnull</code> defaults to <code>true</code>:</strong> fields with null values are still ingested by default.</li></ul>\
+<div class="warn"><div class="wr-t">The double-ingestion trap</div><strong>Parsing rules evaluate independently.</strong> If two rules both match the same incoming event (e.g., two INGEST configs targeting the same vendor/product), the event is ingested by <em>both</em> — landing in two datasets and doubling storage. Questions about &quot;the same event appears twice&quot; are pointing here.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Tags are applied with the <strong><code>tag add</code></strong> syntax during parsing.</li>\
+<li>regexcapture, parse_timestamp, parse_epoch = the trio of parsing-time functions to know by name.</li>\
+<li>Stage order matters; drop is terminal.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A rule ends with a drop stage for heartbeat events, and no_hit is left at default. A heartbeat event arrives. Kept or discarded — and why?</div><button onclick="rv(this)">Reveal</button><div class="rv-a"><strong>Discarded.</strong> An explicit <code>drop</code> bypasses the <code>no_hit=keep</code> default. no_hit only governs events that match <em>no</em> logic; this event matched a rule whose verdict was drop.</div></div>'},
+{id:"4-3",title:"Data model rules: normalization to XDM",html:'\
+<p>Parsing gives you clean fields; <strong>data model rules</strong> map them onto the <strong>Cortex Data Model (XDM)</strong> so every vendor&#39;s login/process/network event shares one schema (fields like <code>xdm.source.ipv4</code>, <code>xdm.source.user.username</code>, <code>xdm.source.location.country</code>...). Normalization is what unlocks the premium detections.</p>\
+<ul><li><strong>One dataset per rule:</strong> each data model rule maps exactly one source dataset to XDM.</li><li>Marketplace packs ship default model rules for common vendors; <strong>editing a default stops its Marketplace updates</strong> (same golden rule as playbooks — duplicate instead).</li>\
+<li><strong>Invalid rules auto-disable:</strong> if a rule becomes invalid (e.g., referenced field disappears), XSIAM disables it, notifies via the <strong>Notification Center</strong>, records it in the <strong>audit log</strong> — and <strong>auto re-enables it when the problem is fixed</strong>.</li>\
+<li><strong>Auto-enrichment:</strong> during modeling, XSIAM adds enrichments such as <strong>geolocation</strong> (country/region/lat/long from IPs) and <strong>user normalization</strong>.</li></ul>\
+<div class="analogy"><div class="an-t">Analogy</div>XDM is an international power socket standard. Every country&#39;s plug (vendor log format) gets its own adapter (data model rule — one per plug type). Once adapted, any device (detection rule) works anywhere. Filing down a factory adapter (editing a default) means the maker will never ship you the improved version.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Normalized data is what <strong>Analytics, IOC, and BIOC</strong> detections consume. Correlation rules work on raw too.</li>\
+<li>Auto-disable &rarr; Notification Center + audit log &rarr; auto re-enable on fix. All three parts matter.</li>\
+<li>Winlogbeat data is normalized into <code>xdr_data</code> automatically.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Monday: a model rule silently stops appearing in the enabled list. Where were you told, and what do you NOT need to do after fixing the broken field reference?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">You were notified in the <strong>Notification Center</strong> (and it&#39;s in the audit log). After fixing, you do <strong>not</strong> need to manually re-enable — invalid rules <strong>auto re-enable when fixed</strong>.</div></div>'},
+{id:"4-4",title:"Detection rules: the whole family",html:'\
+<p>Blueprint 3.3 names six rule families. Interview yourself with one question per family: <em>what does it match, on what data?</em></p>\
+<table><tr><th>Family</th><th>Matches</th><th>Data requirement</th><th>Notes</th></tr>\
+<tr><td><strong>Correlation</strong></td><td>Any XQL-expressible condition, incl. multi-event logic, on a schedule</td><td>Raw <em>or</em> normalized</td><td>Most flexible; can write results to datasets; the migration target for legacy SIEM rules (SPL&rarr;XQL converter exists)</td></tr>\
+<tr><td><strong>IOC</strong></td><td>Known-bad artifacts: hash, IP, domain</td><td>Normalized</td><td>Fed by threat intel</td></tr>\
+<tr><td><strong>BIOC</strong></td><td>Behavior patterns (e.g., Office spawns shell)</td><td>Normalized/enriched</td><td>Global (pre-built) BIOCs are <strong>read-only</strong> — Save as New or add exceptions</td></tr>\
+<tr><td><strong>Analytics / ABIOC</strong></td><td>ML-driven anomalies; ABIOC judges a single event <em>with its causality chain</em></td><td>Normalized</td><td>Out-of-the-box models</td></tr>\
+<tr><td><strong>Indicator &amp; Scoring rules</strong></td><td>Indicator verdicts/scores by source and conditions</td><td>Threat-intel layer</td><td>Tune how indicators are trusted</td></tr>\
+<tr><td><strong>ASM rules</strong></td><td>Attack-surface findings on discovered internet-facing assets</td><td>ASM discovery data</td><td>Risk posture, not live attack detection</td></tr></table>\
+<h4>BIOC guardrails — the four numbers</h4>\
+<div class="keyfacts"><div class="kf-t">Memorize these</div><ul>\
+<li>New/edited BIOC scans only the <strong>first 10,000 historical matches</strong>.</li>\
+<li>A noisy BIOC is <strong>auto-disabled at &ge; 5,000 hits in 24 hours</strong>.</li>\
+<li>A SHA256-based auto-exception is created if a rule hits on <strong>&gt; 100 endpoints within 72 hours</strong>.</li>\
+<li>BIOCs become <em>preventive</em> only when attached to <strong>restrictions profiles</strong> (behavioral prevention).</li></ul></div>\
+<div class="reveal"><div class="rv-q">You need to detect a pattern across THREE different raw third-party datasets that have no model rules yet, joined over 24 hours. Which family — and why not BIOC?</div><button onclick="rv(this)">Reveal</button><div class="rv-a"><strong>Correlation rule.</strong> It&#39;s the only family that runs on raw data and expresses arbitrary multi-dataset XQL joins on a schedule. BIOC requires normalized data and matches behavior patterns, not cross-dataset joins.</div></div>'},
+{id:"4-5",title:"Layouts, dashboards, and reports",html:'\
+<p>Blueprint 3.4–3.5: after detection quality, present the data well.</p>\
+<ul><li><strong>Incident &amp; alert layouts</strong> control which fields/sections analysts see per incident or alert type. Layouts commonly ship in content packs; customize via your own copies (golden rule again). A well-built layout puts the classifier&#39;s alert type to work — each type gets the view its analysts need.</li>\
+<li><strong>Dashboards</strong> give graphical monitoring of system activity — log ingestion health, asset inventory, MITRE ATT&amp;CK coverage, IT metrics. Dashboards are built from widgets, often powered by XQL queries.</li>\
+<li><strong>Any dashboard can be saved as a report template</strong>, so scheduled reporting reuses the same widgets — build once, present twice.</li></ul>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Dashboard &rarr; save as report template: the documented reporting workflow.</li>\
+<li>Custom widgets are XQL-driven — Level 4 skills feed Level 4 presentation.</li>\
+<li>Layout follows alert type; classifier errors therefore break layouts too.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Management wants a weekly PDF of exactly what the SOC ingestion-health dashboard shows. The fastest supported path?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Save the existing dashboard <strong>as a report template</strong> and schedule it — no rebuilding widgets.</div></div>\
+<p>Two more lessons finish this domain: the dashboard/filter details and the correlation-XQL and incident-merging topics the harder exam drills.</p>'},
+{"id": "4-6", "title": "Dashboards, widgets, and filters (deep dive)", "html": "\n<p>Level 4-5 introduced dashboards; this lesson answers the exam&#39;s pointed questions about <strong>filters, dynamic values, drilldowns,</strong> and the ripple effect of editing shared widgets.</p>\n<p>Build dashboards at <strong>Dashboards &amp; Reports &rarr; Customize &rarr; Dashboards Manager</strong>, dragging in widgets from the <strong>Widget Library</strong> (each powered by an <strong>XQL query</strong> or a script). The builder shows <strong>mock data</strong> until you toggle <strong>Real Data</strong>. A dashboard can be <strong>Private</strong> (only the creator can view/edit/delete) or default, and any dashboard can be <strong>saved as a report template</strong>.</p>\n<p><strong>Fixed filters</strong> let viewers change the dashboard&#39;s scope from the header. They require <strong>custom XQL widgets with defined parameters</strong>, and you can define <strong>up to four</strong>. The input type determines the operator &mdash; and this is the classic exam question:</p>\n<table><tr><th>Input type</th><th>Operator</th><th>Values</th></tr>\n<tr><td>Single Select</td><td><code>=</code></td><td>One predefined value</td></tr>\n<tr><td>Free text / number</td><td><code>=</code></td><td>One typed value</td></tr>\n<tr><td><strong>Multi Select</strong></td><td><strong><code>IN</code></strong></td><td><strong>Several</strong> values &mdash; predefined <em>or</em> dynamic</td></tr></table>\n<p>To filter by <strong>more than one dynamic value</strong>, choose <strong>Multi Select</strong> (which uses <strong><code>IN</code></strong>) and supply <strong>dynamic values from an XQL query</strong> &mdash; e.g., <code>dataset = endpoints | fields endpoint_name</code>. Use <strong>dynamic</strong> values for fields that change often and <strong>predefined</strong> values for small static option sets.</p>\n<p><strong>Drilldowns</strong> (an XQL widget&#39;s <em>Action On Click</em>) can: filter in-dashboard, link to another dashboard, open XQL Search, open a custom URL, or generate a report &mdash; never edit source data.</p>\n<div class=\"analogy\"><div class=\"an-t\">Analogy</div>A library <strong>Widget</strong> is a shared master recipe. Edit that master and <em>every</em> cookbook (dashboard or report) using it changes too. If you only want to tweak one dinner, copy the recipe first.</div>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li>Filter by <strong>&gt;1 dynamic value</strong> &rarr; <strong>Multi Select</strong>, which uses <strong><code>IN</code></strong>, values from an XQL query.</li>\n<li>Single Select / Free text use <strong><code>=</code></strong>; fixed filters need <strong>custom XQL widgets with parameters</strong> (max <strong>4</strong>).</li>\n<li>Drilldown targets: in-dashboard filter, link to dashboard, open XQL Search, open custom URL, generate report.</li>\n<li>Editing a <strong>library widget affects every dashboard/report</strong> that uses it &mdash; duplicate to customize.</li>\n<li>Dashboards can be <strong>Private</strong> or default; builder shows <strong>mock data</strong> until Real Data; save any dashboard as a report template.</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">You want users to filter a widget by several frequently-changing hostnames at once. Which input type, operator, and value source?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\"><strong>Multi Select</strong>, which uses the <strong><code>IN</code></strong> operator, populated with <strong>dynamic values from an XQL query</strong> (e.g., <code>dataset = endpoints | fields endpoint_name</code>).</div></div>"},
+{"id": "4-7", "title": "Correlation rules & valid XQL — plus merging incidents", "html": "\n<p>Correlation rules are the most flexible detection family &mdash; they run arbitrary <strong>XQL</strong> on <strong>raw or normalized</strong> data, on a <strong>schedule</strong> or in <strong>Real Time</strong>, and can even write results to datasets. That power comes with <em>documented constraints</em> the exam loves to test with &ldquo;pick the valid query&rdquo; items.</p>\n<p><strong>Query anatomy.</strong> Hot storage uses <code>dataset = &lt;name&gt;</code>; cold storage uses <code>cold_dataset = &lt;name&gt;</code>; normalized data uses <code>datamodel dataset in (&hellip;)</code>. A query must <strong>start from the dataset/datamodel</strong>, then flow through stages (<code>filter</code>, <code>fields</code>, <code>comp</code>, <code>sort</code>, <code>limit</code>&hellip;). The <strong><code>config</code> stage must be the FIRST stage</strong> and pairs with <code>case_sensitive</code>, <code>timeframe</code>, or <code>max_runtime_minutes</code>. Aggregations with <strong><code>comp</code> require an <code>as &lt;alias&gt;</code></strong>.</p>\n<p><strong>Not supported inside correlation rules:</strong> <code>call</code>, <code>top</code>, dataset-prefix <strong>wildcards</strong> (<code>dataset in (prefix_*)</code>), and the <code>tag</code> stage. The <code>transaction</code> stage is additionally <strong>unsupported in Real Time</strong> rules.</p>\n<p>Worked example &mdash; only one of these is a valid correlation rule:</p>\n<table><tr><th>Query</th><th>Verdict</th></tr>\n<tr><td><code>dataset = xdr_data | fields action_total_download as dl | filter dl &gt; 0 | comp sum(dl) as total by actor_process_image_path | sort desc total | limit 100</code></td><td><strong>Valid</strong></td></tr>\n<tr><td><code>&hellip; | comp sum(dl) total by &hellip;</code></td><td>Invalid &mdash; <code>comp</code> missing <code>as</code></td></tr>\n<tr><td><code>&hellip; | top 20 dl</code></td><td>Invalid &mdash; <code>top</code> unsupported</td></tr>\n<tr><td><code>&hellip; | config timeframe = 24h</code> (at the end)</td><td>Invalid &mdash; <code>config</code> must be first</td></tr></table>\n<p><strong>Real Time vs Scheduled:</strong> a Real Time rule&#39;s <em>only</em> action is <strong>Generate alert</strong> (save-to-dataset and lookup actions are disabled); Scheduled rules add <strong>Save to dataset</strong> and lookup add/remove. <strong>Field replacement</strong> in the Alert Name/Description uses <code>$field</code> (which must exist in the query) or <code>$xdm.*</code>; names with special characters use <strong>backticks</strong> (<code>$`field name`</code>), and double-quoted text is literal. Guardrails: a rule is <strong>auto-disabled at &ge;5,000 hits/24h</strong>, the query time frame is up to <strong>7 days</strong>, the minimum schedule is <strong>every 10 minutes</strong>, and suppression is at most <strong>1 day</strong>.</p>\n<p><strong>Merging incidents</strong> belongs here too, because analysts merge duplicates while tuning detections. On merge, <strong>all SOURCE context data is lost</strong>, while the <strong>TARGET incident&#39;s context data is preserved</strong>. Resolved alerts stay linked, and an incident <strong>auto-closes once all its alerts are resolved</strong>.</p>\n<div class=\"keyfacts\"><div class=\"kf-t\">Key facts to remember</div><ul>\n<li>Correlation runs on <strong>raw or normalized</strong> data; <strong><code>config</code> is the first stage</strong>; <strong><code>comp</code> needs <code>as</code></strong>; a query starts from the dataset/datamodel.</li>\n<li>Unsupported in correlation: <strong><code>call</code>, <code>top</code>, dataset wildcards, <code>tag</code></strong>; <code>transaction</code> is also unsupported in <strong>Real Time</strong>.</li>\n<li><strong>Real Time</strong> rules can only <strong>Generate alert</strong>; Scheduled rules add save-to-dataset and lookups.</li>\n<li>Field replacement: <code>$field</code> / <code>$xdm.*</code>; backticks for special characters; double-quoted text is literal.</li>\n<li>Auto-disable at <strong>&ge;5,000 hits/24h</strong>; timeframe <strong>&le;7 days</strong>; min frequency <strong>10 min</strong>; suppression <strong>&le;1 day</strong>.</li>\n<li>Merge: <strong>source context lost, target context preserved</strong>; incident auto-closes when all alerts resolve.</li></ul></div>\n<div class=\"reveal\"><div class=\"rv-q\">Why is <code>dataset = xdr_data | fields x as y | config timeframe = 24h</code> invalid for a correlation rule, and where must <code>config</code> go?</div><button onclick=\"rv(this)\">Reveal</button><div class=\"rv-a\"><code>config</code> <strong>must be the first stage</strong> of the query, not the last. Placed at the end it&#39;s invalid. (And separately, <code>comp</code> needs an <code>as</code> alias, and <code>top</code>/<code>call</code>/wildcards/<code>tag</code> aren&#39;t allowed in correlation rules.)</div></div>\n<p>These are the exam&#39;s hardest application items. Take the quiz below &mdash; aim for at least <strong>80%</strong> before moving on.</p>"}
+],
+quiz:[
+{s:"The only mandatory section in a parsing rule:",o:["RULE","CONST","INGEST","EXTEND"],a:2,e:"INGEST is mandatory; COLLECT, CONST, RULE, and EXTEND are optional helpers."},
+{s:"Which function is available ONLY in parsing rules, not general XQL search?",o:["parse_timestamp","regexcapture","alter","filter"],a:1,e:"regexcapture is parsing-only. parse_timestamp/parse_epoch are the parsing-time time functions; alter/filter are normal stages."},
+{s:"An event matches no parsing logic and no_hit was left at default. The event is:",o:["Dropped","Kept (stored)","Quarantined","Sent to parsing_rules_errors"],a:1,e:"no_hit defaults to keep. parsing_rules_errors is for parsing failures, not non-matches."},
+{s:"Two independent parsing rules both match the same incoming event. Result:",o:["Only the first rule wins","The event errors out","The event is ingested by both rules into both datasets","Rules merge automatically"],a:2,e:"Parsing rules evaluate independently — double match means double ingestion. A classic storage-bloat root cause."},
+{s:"The drop stage in XQLp:",o:["Can appear anywhere","Must be last and bypasses no_hit=keep","Only works when no_hit=drop","Moves events to a recycle dataset"],a:1,e:"drop must be the final stage, and explicitly dropped events are discarded regardless of the no_hit default."},
+{s:"A default Marketplace data model rule needs one field changed. Best practice:",o:["Edit it directly","Duplicate it, customize the copy — editing defaults stops Marketplace updates","Delete and rebuild from scratch","Open a TAC case"],a:1,e:"Same golden rule as playbooks: modify a copy, keep the original updatable."},
+{s:"A data model rule becomes invalid. XSIAM will:",o:["Delete it","Keep running it and log errors","Auto-disable it, notify via Notification Center + audit log, and auto re-enable when fixed","Disable ingestion for the dataset"],a:2,e:"All three behaviors are documented: disable, notify/audit, auto re-enable on fix."},
+{s:"A BIOC rule generates 6,000 hits in one day. XSIAM:",o:["Escalates all hits to incidents","Automatically disables the rule (threshold: 5,000 hits/24h)","Throttles it to 100/day","Emails TAC"],a:1,e:"The noisy-rule guardrail auto-disables at ≥5,000 hits per 24 hours."},
+{s:"A BIOC fires on the same SHA256 across 150 endpoints within 2 days. XSIAM:",o:["Blocks the hash globally","Creates an automatic SHA256-based exception (threshold: >100 endpoints/72h)","Disables the tenant","Rescans history"],a:1,e:"Mass-hit behavior on one hash across >100 endpoints within 72 hours triggers an automatic SHA256 exception — likely a benign app."},
+{s:"To detect logic across two RAW third-party datasets with an XQL join on a schedule, use:",o:["BIOC","IOC","Correlation rule","Scoring rule"],a:2,e:"Correlation rules are the only family running arbitrary XQL (joins included) on raw or normalized data."},
+{"s": "To let dashboard users filter a widget by more than one dynamic value, choose which input type and operator?", "o": ["Single Select, =", "Multi Select, IN (with dynamic values from an XQL query)", "Free text, =", "Drilldown, CONTAINS"], "a": 1, "e": "Multi Select uses the IN operator and can be populated with dynamic values from an XQL query; Single Select and Free text use =."},
+{"s": "Which XQL element is NOT supported inside a correlation rule?", "o": ["filter", "comp", "the tag stage (also call, top, and dataset-prefix wildcards)", "sort"], "a": 2, "e": "call, top, dataset-prefix wildcards, and the tag stage are unsupported in correlation rules; transaction is additionally unsupported in Real Time rules."},
+{"s": "When you merge incidents, what happens to context data?", "o": ["All incidents' context is combined", "Source context is lost; the target incident's context is preserved", "All context is deleted", "Only source context is kept"], "a": 1, "e": "On merge, source-incident context data is discarded while the target incident's context data is preserved; the incident auto-closes when all its alerts resolve."}
+]
+},
+/* ---------------- LEVEL 5 ---------------- */
+{
+id:5, name:"Maintenance & Troubleshooting", tagline:"Keep the platform healthy: exceptions, updates, and systematic troubleshooting (exam weight 24%)",
+intro:'<div class="fw">\
+<div class="cell"><div class="t">What you should understand at this stage</div><p>The exception/exclusion system and its risks, the update machinery for every component (content, agents, collectors, Broker), and a repeatable method for diagnosing ingestion, parsing, and component failures.</p></div>\
+<div class="cell"><div class="t">What mastery looks like</div><p>You can state every update default (on/off, delay ranges, download order), choose exception vs. exclusion correctly under pressure, and walk a broken pipeline from source to dataset methodically.</p></div>\
+<div class="cell"><div class="t">Most important concepts</div><ul><li>Exclusion (visibility) vs. exception (prevention)</li><li>Central Exception Configuration &amp; its six types</li><li>Update defaults: content ON/30d, agent OFF/7–45d</li><li>Download priority P2P &rarr; Broker &rarr; server; phased rollout</li><li>Troubleshooting order: source &rarr; transport &rarr; dataset &rarr; parsing &rarr; model &rarr; detection</li></ul></div>\
+<div class="cell"><div class="t">Milestone that proves you are ready</div><p>You can explain to a change-approval board why a hastily-scoped alert exclusion is riskier than an agent exception — and passing this level&#39;s quiz plus two full simulator banks at 860+ means book the exam.</p></div>\
+<div class="cell"><div class="t">Hands-on exercise</div><p>Write a phased agent-upgrade plan for 2,000 endpoints (control group, soak, 10%, batches) including the settings you would change from defaults and the delay value you would pick, with one sentence of justification each.</p></div>\
+<div class="cell"><div class="t">Common mistakes at this level</div><ul><li>Broad exclusions that silently hide real attacks</li><li>Enabling agent auto-upgrade for non-persistent VDI</li><li>Restarting components before checking the data path in order</li></ul></div></div>',
+lessons:[
+{id:"5-1",title:"Exceptions vs. exclusions — and the central configuration",html:'\
+<p>Two similar words, two very different levers. Getting them straight is worth multiple exam points:</p>\
+<table><tr><th></th><th>Alert exclusion</th><th>Agent exception</th></tr>\
+<tr><td><strong>Acts on</strong></td><td>Alert <em>visibility</em> in the console</td><td>Agent <em>prevention behavior</em> on the endpoint</td></tr>\
+<tr><td><strong>Effect</strong></td><td>Matching alerts are suppressed/hidden per policy filter</td><td>Activity is allowed to run (e.g., a flagged tool executes)</td></tr>\
+<tr><td><strong>Danger</strong></td><td>You stop <em>seeing</em>; attacks matching the filter go dark. Historically, suppression of matched alerts is effectively irreversible even if the exclusion is later deleted</td><td>You stop <em>blocking</em> that specific behavior/file</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>An exclusion is taping over a warning light on your dashboard — the engine problem continues, you just can&#39;t see it. An exception is telling the security guard &quot;this one visitor may pass&quot; — the door still guards everyone else. Taping lights is almost always the more dangerous move.</div>\
+<p><strong>Central Exception Configuration</strong> gathers the levers in one place (support exceptions were centralized in v1.3, with a migration simulation to preview effects). Know the six types by name:</p>\
+<ol><li>Alert Exclusions</li><li>IOC/BIOC Suppression</li><li>Disable Injection and Prevention</li><li>Disable Prevention</li><li>Legacy Agent Exceptions</li><li>Support Exceptions</li></ol>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Exclusion = visibility. Exception = prevention. Say it until it&#39;s reflex.</li>\
+<li>Scope exclusions as narrowly as possible; prefer tuning the rule or adding a targeted exception.</li>\
+<li>Recall Level 4&#39;s automatic exception: SHA256 auto-exception at &gt;100 endpoints/72h.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A false-positive BIOC keeps firing on one in-house admin tool on 20 servers. Exclusion or exception — and why?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">A narrowly scoped <strong>exception/suppression for that rule + that tool&#39;s hash/path</strong>. A broad alert exclusion would hide <em>any</em> matching alert — including a real attacker abusing a lookalike — and suppressed alerts are effectively unrecoverable.</div></div>'},
+{id:"5-2",title:"Updates: content, agents, collectors, Broker",html:'\
+<p>Four update streams, each with its own defaults. This table is one of the highest-yield memorization blocks in the entire certification:</p>\
+<table><tr><th>Stream</th><th>Default</th><th>Controls</th></tr>\
+<tr><td><strong>Content updates</strong> (detection content, packs)</td><td><strong>ON</strong> (automatic)</td><td>Can delay up to <strong>30 days</strong>; staging/test-first mode exists but is <strong>OFF by default</strong></td></tr>\
+<tr><td><strong>Agent auto-upgrade</strong></td><td><strong>OFF</strong></td><td>Delay window <strong>7–45 days</strong>; scope: latest / one-version-behind / maintenance-only; <strong>unsupported for non-persistent VDI and Kubernetes</strong></td></tr>\
+<tr><td><strong>XDR Collector content</strong></td><td>Automatic</td><td>Fetched at a random time in a <strong>6-hour window</strong>; upgrade scheduler configurable</td></tr>\
+<tr><td><strong>Broker VM</strong></td><td>Automatic</td><td>Updates itself via maintenance releases (CIS-hardened image)</td></tr></table>\
+<p><strong>Version vocabulary:</strong> major releases are <code>X.X</code>; maintenance releases are <code>X.X.X</code>. &quot;Maintenance-only&quot; upgrade scope keeps the major version pinned while taking fixes.</p>\
+<p><strong>Where agents download from</strong> — priority order:</p>\
+<div class="flow"><span class="st">1. Peer-to-peer (port 33221)</span><span class="ar">&rarr;</span><span class="st">2. Broker VM cache</span><span class="ar">&rarr;</span><span class="st">3. Cortex servers</span></div>\
+<p><strong>Phased rollout doctrine</strong> for agent upgrades at scale:</p>\
+<div class="flow"><span class="st">Control group</span><span class="ar">&rarr; soak ~1 week &rarr;</span><span class="st">10%</span><span class="ar">&rarr;</span><span class="st">batches</span><span class="ar">&rarr;</span><span class="st">100%</span></div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>Content ON by default; agent auto-upgrade OFF by default. Opposite defaults — a favorite trick question.</li>\
+<li>30 days max content delay vs. 7–45 days agent delay. Different ranges — second favorite trick.</li>\
+<li>P2P first saves WAN bandwidth; the Broker cache saves internet bandwidth; the server is the fallback.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A hospital&#39;s change board requires 2 weeks of validation before any agent version reaches production, and their VDI pool is non-persistent. Configure what?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Enable agent auto-upgrade for standard endpoints with a <strong>delay of ~14 days</strong> (within 7–45), phased scope batches — and <strong>exclude the non-persistent VDI pool entirely</strong>, since auto-upgrade is unsupported there (bake the agent into the golden image instead).</div></div>'},
+{id:"5-3",title:"Troubleshooting the data pipeline",html:'\
+<p>When &quot;logs aren&#39;t showing up,&quot; resist random restarts. Walk the pipeline in order — each stage has a checkpoint:</p>\
+<table><tr><th>Stage</th><th>Question</th><th>Checkpoint / tool</th></tr>\
+<tr><td>1. Source</td><td>Is the device actually sending?</td><td>Device-side logs, tcpdump toward Broker/collector</td></tr>\
+<tr><td>2. Transport</td><td>Is the collector receiving?</td><td>Broker applet status &amp; applet error troubleshooting; Broker logs; Prometheus metrics; Live Terminal</td></tr>\
+<tr><td>3. Dataset</td><td>Did events land?</td><td>XQL: <code>dataset = vendor_product_raw</code>, check counts &amp; latest timestamps</td></tr>\
+<tr><td>4. Parsing</td><td>Are fields extracted correctly?</td><td>Query <code>parsing_rules_errors</code>; inspect field output; remember double-ingestion and no_hit behavior</td></tr>\
+<tr><td>5. Modeling</td><td>Is data normalized?</td><td>Query the XDM view; check Notification Center for auto-disabled model rules</td></tr>\
+<tr><td>6. Detection</td><td>Should a rule have fired?</td><td>Confirm the rule&#39;s data requirement (raw vs normalized), enabled state, and BIOC guardrails</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>It&#39;s plumbing. Water not reaching the tap? Check the well, then the main valve, then the pipe, then the filter, then the faucet — in that order. Swapping the faucet first (restarting the agent) when the well is dry (device stopped sending) wastes the day.</div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li><code>parsing_rules_errors</code> = parsing failures; <strong>Notification Center</strong> = auto-disabled model rules. Two different symptom desks.</li>\
+<li>&quot;Same event twice&quot; &rarr; independent parsing rules double-ingesting.</li>\
+<li>&quot;Raw data present, zero BIOC/Analytics alerts&quot; &rarr; missing normalization.</li></ul></div>\
+<div class="reveal"><div class="rv-q">Syslog data stopped at 03:00. The Broker shows Yellow. XQL shows the raw dataset&#39;s last event at 02:59. Which pipeline stages are already exonerated, and where do you go next?</div><button onclick="rv(this)">Reveal</button><div class="rv-a">Stages 3–6 aren&#39;t the issue (data <em>was</em> landing until 02:59 — the pipeline worked). The stop plus a <strong>Yellow Broker</strong> points at stage 2: check the Broker&#39;s applet status/errors, logs, and Prometheus metrics, then stage 1 (did the device stop sending at 03:00?).</div></div>'},
+{id:"5-4",title:"Troubleshooting components: agents, integrations, playbooks",html:'\
+<p>Blueprint 4.4 closes the loop with component-level diagnostics. Your toolbox per component:</p>\
+<ul>\
+<li><strong>Agents:</strong> check-in status in the console; <strong>cytool</strong> on the endpoint (status, check-in, local diagnostics); retrieve the <strong>agent support/tech file</strong> from the console for deep analysis or TAC. Connectivity issues in proxied segments &rarr; verify the Broker&#39;s Local Agent Settings applet.</li>\
+<li><strong>Broker VM:</strong> console health (Green/Yellow/Red/Black), Collect Broker VM Logs, Prometheus metrics, Live Terminal; applet-specific error troubleshooting; cluster switchover if the primary is sick.</li>\
+<li><strong>Integrations:</strong> test the instance connection, re-check credentials/API quotas (remember the 3-day insightcache exists to protect quotas), and confirm classifier/mapper behavior with a sample.</li>\
+<li><strong>Playbooks:</strong> reproduce in the <strong>Debugger</strong>, inspecting each task&#39;s inputs/outputs; verify trigger order (first match wins); check that a depended-on pack or integration wasn&#39;t removed or detached.</li></ul>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>cytool = on-endpoint CLI; support file = console-retrieved diagnostics bundle. Both are named answers on the exam.</li>\
+<li>Escalation etiquette: gather evidence (support file, Broker logs) <em>before</em> TAC.</li>\
+<li>The habit that ties Level 5 together: <strong>change one thing, observe, document</strong> — especially with exceptions and update settings, where broad changes have silent costs.</li></ul></div>\
+<div class="reveal"><div class="rv-q">A playbook task that calls an enrichment API started failing at scale today. Name two XSIAM-specific suspects before blaming the vendor.</div><button onclick="rv(this)">Reveal</button><div class="rv-a">(1) <strong>API quota exhaustion</strong> — e.g., something bypassing/flooding despite the 3-day enrichment cache, or a misconfigured instance hammering the API. (2) The <strong>integration instance</strong> itself — expired credentials or a pack update that changed the command. Reproduce one call in the Debugger and inspect the task&#39;s inputs/outputs.</div></div>\
+<p>One tool deserves its own lesson, because it showed up directly on the exam: <strong>cytool</strong>. On to Lesson 5.5.</p>'},
+{id:"5-5",title:"cytool — the agent command line",html:'\
+<p><strong>cytool</strong> is the command-line utility <em>built into the Cortex XDR agent</em> (Windows, macOS, and Linux) that lets you query and manage the agent locally — invaluable when an endpoint is disconnected from the console and you can only work on the machine itself. Candidates have reported cytool questions on the XSIAM Engineer exam, so learn the common subcommands and their exact wording.</p>\
+<div class="keyfacts"><div class="kf-t">Where cytool lives</div><ul>\
+<li><strong>Windows:</strong> <code>C:\\Program Files\\Palo Alto Networks\\Traps\\cytool.exe</code> — run an <strong>administrator</strong> command prompt from that folder.</li>\
+<li><strong>Linux:</strong> <code>/opt/traps/bin/cytool</code>.</li>\
+<li>Chain OS commands in Live Terminal with <code>&amp;&amp;</code>; cytool itself is run per-command.</li></ul></div>\
+<h4>The commands worth memorizing</h4>\
+<table><tr><th>Command</th><th>What it does</th></tr>\
+<tr><td><code>cytool info query</code></td><td>Show local agent information: version, content version, protection status</td></tr>\
+<tr><td><code>cytool runtime query</code></td><td>Show whether the agent&#39;s product components (services/processes) are running</td></tr>\
+<tr><td><code>cytool runtime start</code> / <code>stop</code></td><td>Start / stop the agent&#39;s product components (Linux: <code>cytool runtime start all</code>)</td></tr>\
+<tr><td><code>cytool checkin</code></td><td>Force an immediate manual check-in with the tenant</td></tr>\
+<tr><td><code>cytool last_checkin</code></td><td>Display the time of the last check-in</td></tr>\
+<tr><td><code>cytool protect disable</code></td><td>Disable <strong>agent tampering protection</strong> (needed before uninstalling a protected agent) — <strong>requires the uninstall/supervisor password</strong> when set</td></tr>\
+<tr><td><code>cytool protect enable</code></td><td>Enable all protection</td></tr>\
+<tr><td><code>cytool protect policy</code></td><td>Set protection back to whatever the assigned policy dictates</td></tr>\
+<tr><td><code>cytool event_collection query</code></td><td>Show current event-collection status (<code>...enable</code> turns it back on)</td></tr>\
+<tr><td><code>cytool connectivity_test</code></td><td>Send HTTP requests to the agent&#39;s known Cortex URLs to test reachability</td></tr>\
+<tr><td><code>cytool proxy query</code></td><td>Show the cloud-defined proxies the agent is using</td></tr>\
+<tr><td><code>cytool token query</code></td><td>Display the endpoint&#39;s current token (paste its hash into the server&#39;s <em>Retrieve Token</em> dialog)</td></tr>\
+<tr><td><code>cytool endpoint_tags add "t1[,t2]"</code></td><td>Add dynamic endpoint tags from the agent (tag names are <strong>case-sensitive</strong>)</td></tr>\
+<tr><td><code>cytool log collect</code></td><td>Collect agent logs into the (password-protected) Tech Support File</td></tr>\
+<tr><td><code>cytool enum</code></td><td>List the processes into which the agent injects its EPMs (exploit protection modules)</td></tr>\
+<tr><td><code>cytool scan query</code></td><td>Show whether a system scan is currently active</td></tr></table>\
+<div class="analogy"><div class="an-t">Analogy</div>If the console is mission control, cytool is the panel of physical switches inside the cockpit. When radio contact (tenant connectivity) drops, the pilot can still read the instruments (<code>info query</code>, <code>runtime query</code>), flip the transponder (<code>checkin</code>), and — with the captain&#39;s key (the supervisor password) — disarm the ejection lock (<code>protect disable</code>).</div>\
+<div class="warn"><div class="wr-t">Exam traps</div><ul style="margin-bottom:0">\
+<li><strong>protect vs runtime:</strong> to re-enable paused <em>protection</em> you use <code>cytool protect enable</code> (or <code>protect policy</code>), not <code>runtime start</code>. <code>runtime</code> controls whether components are <em>running</em>; <code>protect</code> controls whether they are <em>protecting</em>.</li>\
+<li><strong>The password:</strong> <code>cytool protect disable</code> and other tampering operations require the uninstall/supervisor password whenever tamper protection is configured — attackers can&#39;t just switch the agent off.</li>\
+<li><strong>Right verb:</strong> it&#39;s <code>info query</code>, <code>runtime query</code>, <code>proxy query</code>, <code>token query</code> — the noun comes first, then <code>query</code>.</li></ul></div>\
+<div class="keyfacts"><div class="kf-t">Key facts to remember</div><ul>\
+<li>cytool is <strong>on the endpoint</strong>; it complements (does not replace) console actions and the retrievable support file.</li>\
+<li>Troubleshooting a laggy agent after a profile change: <code>cytool runtime stop</code> &rarr; <code>cytool runtime start</code> &rarr; <code>cytool checkin</code>.</li>\
+<li>Disconnected endpoint diagnosis order: <code>info query</code> (state) &rarr; <code>connectivity_test</code> / <code>proxy query</code> (can it reach the tenant?) &rarr; <code>checkin</code> &rarr; escalate with <code>log collect</code>.</li></ul></div>\
+<div class="reveal"><div class="rv-q">An endpoint&#39;s protection was paused. Which cytool command re-enables it — and why is <code>cytool runtime start</code> wrong?</div><button onclick="rv(this)">Reveal</button><div class="rv-a"><code>cytool protect enable</code> (or <code>cytool protect policy</code> to follow the assigned policy). <code>runtime start</code> only ensures the components are <em>running</em>; it does not turn protection back on — different layer.</div></div>\
+<div class="reveal"><div class="rv-q">You must silently uninstall a tamper-protected agent via a deployment script. Which cytool step comes first, and what must the script supply?</div><button onclick="rv(this)">Reveal</button><div class="rv-a"><code>cytool protect disable</code> first — and the script must supply the <strong>uninstall/supervisor password</strong>, because tampering operations are password-gated when protection is enabled.</div></div>\
+<p>Final gate: <strong>8/10</strong> completes the course. Then move to the exam simulator banks.</p>'}
+],
+quiz:[
+{s:"The fundamental difference: an alert exclusion affects ____ while an agent exception affects ____.",o:["prevention / visibility","visibility / prevention","storage / licensing","parsing / modeling"],a:1,e:"Exclusions suppress what you SEE; exceptions change what the agent BLOCKS. The cornerstone distinction of domain 4."},
+{s:"Why are broad alert exclusions especially dangerous?",o:["They slow ingestion","Suppressed matching alerts are hidden — historically irreversibly — including real attacks","They consume licenses","They disable the agent"],a:1,e:"Exclusions silently hide anything matching the filter; historically the suppression of matched alerts can't be undone by deleting the exclusion later."},
+{s:"Which is NOT one of the central Exception Configuration types?",o:["IOC/BIOC Suppression","Disable Prevention","Support Exceptions","Parsing Exceptions"],a:3,e:"The six types: Alert Exclusions, IOC/BIOC Suppression, Disable Injection and Prevention, Disable Prevention, Legacy Agent Exceptions, Support Exceptions."},
+{s:"Default states — content updates and agent auto-upgrade respectively:",o:["ON and ON","OFF and OFF","ON and OFF","OFF and ON"],a:2,e:"Content updates: ON by default (delay up to 30 days). Agent auto-upgrade: OFF by default (delay 7–45 days when enabled)."},
+{s:"Maximum configurable delays — content vs agent:",o:["30 days vs 7–45 days","45 days vs 30 days","7 days vs 90 days","No delays exist"],a:0,e:"Content can be delayed up to 30 days; agent upgrades use a 7–45 day window."},
+{s:"Agent auto-upgrade is unsupported on:",o:["Windows Server","macOS","Non-persistent VDI and Kubernetes","Linux"],a:2,e:"Non-persistent VDI and K8s environments are excluded — manage those images/deployments manually."},
+{s:"An agent looks for its upgrade package first via:",o:["Cortex servers","Broker VM cache","Peer-to-peer on port 33221","USB"],a:2,e:"Priority: P2P (33221) → Broker VM cache → Cortex servers."},
+{s:"Data flowed until 02:59, then stopped; the Broker VM shows Yellow. Best next step:",o:["Rewrite parsing rules","Investigate Broker applet status, logs, and Prometheus metrics (transport stage)","Re-onboard the data source","Open TAC immediately"],a:1,e:"The pipeline worked until 02:59, so downstream stages are exonerated; a Yellow Broker points at transport. Walk the pipeline in order."},
+{s:"Fields are wrong for a newly parsed source. The dataset to query first:",o:["xdr_data","parsing_rules_errors","audit_log","broker_vm_errors"],a:1,e:"Parsing failures are recorded in parsing_rules_errors — the designated debugging dataset."},
+{s:"For deep agent diagnostics ahead of a TAC case, you should:",o:["Reinstall the OS","Retrieve the agent support/tech file from the console (and use cytool locally)","Disable the agent","Delete and re-register the tenant"],a:1,e:"The console-retrieved support file plus cytool on the endpoint are the documented diagnostic pair."},
+{s:"On a disconnected Windows endpoint, which cytool command shows the local agent version, content version, and protection status?",o:["cytool status --all","cytool info query","cytool agent show","cytool version"],a:1,e:"cytool info query returns local agent information: version, content version, protection status. The noun (info) comes before query."},
+{s:"An endpoint's protection was paused. Which cytool command re-enables protection?",o:["cytool runtime start","cytool service on","cytool protect enable","cytool enable protect"],a:2,e:"cytool protect enable turns protection back on (protect policy follows the assigned policy). runtime start only ensures components are running — a different layer."},
+{s:"Before uninstalling a tamper-protected agent from the CLI, you must run cytool protect disable. What else is required?",o:["Nothing — it always works","The uninstall/supervisor password when tamper protection is set","A reboot into safe mode","An open TAC case"],a:1,e:"Tampering operations like protect disable are gated by the uninstall/supervisor password when configured, so the agent can't simply be switched off by an attacker."},
+{s:"After changing an Exploit profile to chase a performance issue, the documented cytool component-cycle sequence is:",o:["cytool protect disable → enable","cytool runtime stop → cytool runtime start → cytool checkin","cytool reset → reboot","cytool scan query → cytool enum"],a:1,e:"Cycle components with runtime stop then runtime start, then checkin to re-sync with the tenant."}
+]
+}
+];
+
+/* ================= HANDS-ON LABS (demo tenant) ================= */
+const LABS = [
+{lv:1, name:"Orientation & the data pipeline", labs:[
+ {t:"Map your tenant to the architecture", m:"15 min", goal:"Locate every architectural component you learned in Level 1 inside the real console.",
+  where:"Top nav + Settings",
+  steps:["Open the main navigation and find where Incidents, Alerts, and Endpoints live.","Go to Settings and locate Data Sources, Data Broker (Broker VMs), and XDR Collectors.","For each, write one sentence: what would this component collect in a real deployment?"],
+  proof:"You can name, from memory, which console page manages agents, which manages the Broker VM, and which manages collectors.",
+  stretch:"Find the Cortex Command Center / overview page and identify one health widget."},
+ {t:"Follow one event through the pipeline", m:"20 min", goal:"See ingest → dataset → detection with your own eyes.",
+  where:"XQL Search",
+  steps:["Open XQL Search.","Run: dataset = * | fields _time, _vendor, _product | limit 20 (adjust to an available dataset).","Pick one vendor_product_raw dataset and list its 20 most recent events.","Note the dataset naming pattern and confirm it matches vendor_product_raw."],
+  proof:"You produced a result set from a raw dataset and can state its name in vendor_product_raw form.",
+  stretch:"Bucket counts by hour: dataset = <name> | bin _time span=1h | comp count() by _time — and spot any gaps."},
+ {t:"Alert vs incident in practice", m:"10 min", goal:"Feel the noise-reduction of grouping.",
+  where:"Incidents / Alerts",
+  steps:["Open the Incidents page and open one incident.","Count how many alerts are grouped inside it.","Open the Alerts page and observe the raw alert volume for the same period."],
+  proof:"You can explain, using this incident, why analysts work incidents rather than raw alerts.",
+  stretch:"Find the causality view for an alert and identify the Causality Group Owner (root process)."}
+]},
+{lv:2, name:"Deploying & securing components", labs:[
+ {t:"Read a Broker VM configuration", m:"15 min", goal:"Connect the sizing/applet theory to the real Broker VM page.",
+  where:"Settings → Configurations → Data Broker → Broker VMs",
+  steps:["Open the Broker VMs page.","If a broker exists, open it and list its active applets; if not, open Add Broker and note the image download options (OVA/VHD/VMDK/QCOW2).","Identify where you would generate a registration token and where cluster/HA status appears."],
+  proof:"You can point to where images, tokens, applets, and health status live — and recite the standard 4-core/8 GB/512 GB spec.",
+  stretch:"Open the applet list and match three applets to the on-prem source each would collect."},
+ {t:"Build an XDR Collector profile (no deploy)", m:"20 min", goal:"Practice the Profile → Policy → machine hierarchy.",
+  where:"Settings → Configurations → XDR Collectors → Profiles",
+  steps:["Start a new Windows Filebeat profile.","Add a provided template (e.g., DNS or IIS) and locate the add_fields processor.","Set vendor and product values and predict the resulting dataset name.","Save the profile (do not deploy) and note how a Policy would map it to machines."],
+  proof:"You correctly predicted the vendor_product_raw dataset name your profile would create.",
+  stretch:"Explain what dataset name results if you omit the add_fields processor while using the NGINX module."},
+ {t:"Design least-privilege roles (RBAC)", m:"15 min", goal:"Turn the RBAC lesson into a real role.",
+  where:"Settings → Access Management (Roles)",
+  steps:["Review the default roles and their permission scope.","Create a custom role for a Tier-1 analyst: incident/alert access, no Settings, no parsing rules.","Try to grant Parsing Rules access and observe the admin-level requirement."],
+  proof:"You created a scoped role and can explain why Parsing/Data Model Rules need Account/Instance Administrator.",
+  stretch:"Add scoping so the role only sees a subset of endpoints or data."},
+ {"t": "Plan an HA Broker VM cluster", "m": "15 min", "goal": "Turn the cluster theory into applet-mode and failover decisions.", "where": "Settings → Configurations → Data Broker → Broker VMs (Clusters tab)", "steps": ["Open the Clusters tab and note the node roles (Primary vs standby) and health color.", "List which of your applets would be active/active (Syslog, NetFlow, WEC, Local Agent Settings) vs active/passive (Kafka, CSV, DB, FTP, Files & Folders, Network Mapper).", "For each active/active applet, note that an external load balancer is required to balance traffic.", "Write the four main failover triggers from memory."], "proof": "You can classify every applet by mode and recite the failover triggers, including CPU/memory >95% for >10 minutes.", "stretch": "Explain the rolling-upgrade order and why adding a node disables its active applets."},
+ {"t": "Design an SBAC scope for a regional team", "m": "15 min", "goal": "Turn Permissive vs Restrictive from theory into an access decision.", "where": "Settings → Configurations → General → Server Settings; Access Management → Users", "steps": ["Confirm whether Scoped Server Access is enabled and note the SBAC Mode (Permissive or Restrictive).", "Pick an endpoint group tag (e.g., EG:Region) and, on a test user, set it under Update User → Scope.", "Predict which endpoints the user can manage in Permissive vs Restrictive mode, especially endpoints that belong to more than one group.", "List the five areas SBAC actually constrains and one area it does not."], "proof": "You can state, for a multi-group endpoint, exactly which mode grants or denies access and why.", "stretch": "Explain why a scoped user with broad incident-view permission can still see out-of-scope incidents, and which role fixes that."}
+]},
+{lv:3, name:"Onboarding, integrations & playbooks", labs:[
+ {t:"Onboard a cloud/identity data source", m:"20 min", goal:"Walk a real onboarding wizard end to end (config only).",
+  where:"Settings → Data Sources → Add Data Source",
+  steps:["Choose a source you can safely configure in the demo (e.g., a cloud or identity connector).","Step through the wizard noting required inputs (credentials, region, bucket/tenant).","Identify where classification & mapping (or feed classification) is configured for this source.","After (or instead of) enabling, verify in XQL Search whether a dataset was created."],
+  proof:"You can state the collection method for this source and whether it needs a Broker VM.",
+  stretch:"For a feed source, locate where indicator classification/mapping lives inside the feed integration."},
+ {t:"Classifier vs mapper hunt", m:"15 min", goal:"See both objects on a real integration.",
+  where:"Settings → Object Setup / Integration instance",
+  steps:["Open an integration instance that ingests alerts.","Find its classifier (alert-type decision) and its mapper (field mapping).","Trace one incoming field from source to the XSIAM alert field it fills."],
+  proof:"Given a broken-alert symptom, you can say whether to fix the classifier or the mapper.",
+  stretch:"Change one mapping in a copy and predict the effect on the alert's fields."},
+ {t:"Run a playbook in the Debugger", m:"20 min", goal:"Test automation safely — never in production.",
+  where:"Playbooks",
+  steps:["Open (or duplicate) a simple Marketplace playbook — remember editing the original detaches it from updates.","Open the Debugger and run it against a test alert.","Step through tasks and inspect each task's inputs, outputs, and context data.","Find the trigger configuration and note that the first matching trigger wins."],
+  proof:"You executed a playbook in the Debugger and inspected at least one task's inputs/outputs.",
+  stretch:"Add a manual (ask) conditional task to your copy and branch on the response."},
+ {"t": "Map content management: push/pull & repos", "m": "20 min", "goal": "See where remote-repository settings live and what transfers.", "where": "Settings → Configurations → General → Remote Repository Settings", "steps": ["Open Remote Repository Settings and identify the sync direction (push vs pull) and repository type (built-in vs private).", "List the content types that ARE push/pull (types/fields, layouts, classifiers, integrations, playbooks, scripts).", "List what is NOT (dashboards, lists, parsing/data-model/correlation rules).", "Note that only the push tenant has Marketplace and manages system content."], "proof": "Given a piece of content, you can say whether it transfers via the repo or must be rebuilt per tenant.", "stretch": "Explain when a private Git repo is required over the built-in repo, and why an out-of-allow-list URL needs an engine (not an engine group)."},
+ {"t": "Filter then transform data in a playbook task", "m": "20 min", "goal": "Practice the filter-vs-transformer split hands-on.", "where": "Incident Response → Automation → Playbooks (task → curly brackets → Filters and Transformers)", "steps": ["In a task's value field, open Filters and Transformers and set Get to a list field (e.g., file names).", "Add a Filter so only items whose extension equals a chosen type pass, then click Test.", "Add the count transformer to report how many items remain; add To upper case and note it works per item, not on the raw list.", "Reorder two transformers by drag and observe the output change, confirming they apply in listed order."], "proof": "You produced a filtered subset and a transformed result, and can explain which tool did which job.", "stretch": "Escape a dotted field name (@odata\\.type) in a filter, and describe when you'd tag a custom script filter vs transformer."}
+]},
+{lv:4, name:"Parsing, normalization & detections", labs:[
+ {t:"Inspect parsing & catch an error", m:"20 min", goal:"Make the parsing pipeline visible.",
+  where:"Settings → Configurations → Parsing Rules  +  XQL Search",
+  steps:["Open the Parsing Rules page (requires admin) and read one rule's INGEST section.","Identify the vendor/product target and any filter/alter/regexcapture logic.","In XQL Search, query the parsing_rules_errors dataset and read any recent entries."],
+  proof:"You can describe what parsing_rules_errors would show when a rule fails to compile.",
+  stretch:"Explain how two rules matching the same event could double-ingest it into two datasets."},
+ {t:"Trace a data model rule to XDM", m:"15 min", goal:"See normalization and auto-enrichment.",
+  where:"Settings → Configurations → Data Model Rules",
+  steps:["Open a data model rule and note the single dataset it maps.","Find fields mapped to XDM (e.g., xdm.source.ipv4, xdm.source.user.username).","Check the Notification Center for any auto-disabled rules; note they auto re-enable when fixed."],
+  proof:"You can name two XDM fields a rule populates and explain why normalization unlocks BIOC/IOC/Analytics.",
+  stretch:"Find evidence of geolocation or user-normalization enrichment on a normalized event."},
+ {t:"Build a Correlation rule and a dashboard", m:"25 min", goal:"Detection + presentation in one sitting.",
+  where:"Detection Rules  +  Dashboards",
+  steps:["Create a simple Correlation rule from an XQL query over an available dataset (raw is fine for Correlation).","Set a trigger/schedule and review before saving.","Build a small dashboard widget from a similar query.","Save the dashboard as a report template."],
+  proof:"You have a working Correlation rule and a dashboard saved as a report template.",
+  stretch:"Open a global BIOC rule and practice Save-as-New instead of editing the read-only original."},
+ {"t": "Write a valid Correlation query + a dynamic filter", "m": "25 min", "goal": "Practice the exact constraints the exam tests.", "where": "Detection Rules → Correlations  +  Dashboards", "steps": ["In XQL Search, write: dataset = xdr_data | fields action_total_download as dl | filter dl > 0 | comp sum(dl) as total by actor_process_image_path | sort desc total | limit 100 — confirm it runs.", "Deliberately break it three ways (drop the 'as' in comp; add 'top 20 dl'; move config to the end) and predict which fail and why.", "Save the working query as a Correlation rule; note that a Real Time rule can only Generate alert.", "On a dashboard, add a Multi Select fixed filter using dynamic values from dataset = endpoints | fields endpoint_name."], "proof": "You produced a valid Correlation query, can name why each broken variant fails, and built a Multi Select (IN) dynamic filter.", "stretch": "Merge two test incidents and confirm the target's context survives while the sources' context is lost."}
+]},
+{lv:5, name:"Operations, exceptions & cytool", labs:[
+ {t:"Exception vs exclusion — do both safely", m:"20 min", goal:"Feel the difference between hiding and allowing.",
+  where:"Settings → Configurations → Exception Configuration",
+  steps:["Open the central Exception Configuration and list the available types.","Design (scope carefully!) a narrow alert exclusion for a benign, noisy alert on a test host group.","Separately, locate where an IOC/BIOC suppression or agent exception would be added.","Write one line each on what each change hides vs allows — and why exclusions are hard to undo."],
+  proof:"You can classify a real tuning task as exclusion (visibility) vs exception (prevention) correctly.",
+  stretch:"Use the migration simulation (if present) to preview an exception's effect before applying."},
+ {t:"Plan a phased agent upgrade", m:"15 min", goal:"Turn the update defaults into a rollout.",
+  where:"Settings → Configurations → Agent / Content updates",
+  steps:["Find the content auto-update setting (default ON, up to 30-day delay) and the agent auto-upgrade setting (default OFF, 7–45-day delay).","Draft a control-group → 10% → batches → 100% plan for a hypothetical 2,000 endpoints.","Note where non-persistent VDI / Kubernetes would be excluded."],
+  proof:"You can state both defaults and the delay ranges without looking them up.",
+  stretch:"Identify the download-source priority (P2P 33221 → Broker cache → Cortex server) in the settings."},
+ {t:"cytool on a demo endpoint", m:"25 min", goal:"Run the agent CLI you were tested on.",
+  where:"A test endpoint with the XDR agent (admin shell)",
+  steps:["On Windows open an admin prompt at C:\\Program Files\\Palo Alto Networks\\Traps (Linux: /opt/traps/bin).","Run cytool info query and read version/content/protection status.","Run cytool runtime query, then cytool checkin, then cytool last_checkin.","Run cytool connectivity_test and cytool proxy query to check tenant reachability.","Read (do not necessarily execute) how cytool protect disable/enable/policy work and why the supervisor password is required."],
+  proof:"You retrieved live agent state with cytool and can explain protect vs runtime.",
+  stretch:"From the console, retrieve an agent Support File, then match it to what cytool log collect gathers on the endpoint."},
+ {t:"Troubleshoot a broken pipeline in order", m:"20 min", goal:"Practice the source→detection walk.",
+  where:"XQL Search + Data Sources + Broker VMs",
+  steps:["Pick any dataset and confirm the latest event timestamp in XQL.","If data is current, walk forward: parsing (parsing_rules_errors) → modeling (Notification Center) → detection (rule enabled + data requirement).","If data is stale, walk back: dataset gap → Broker/applet status → source device forwarding.","Document which stages you exonerated and why."],
+  proof:"You produced a written, ordered diagnosis instead of a random restart.",
+  stretch:"Build a Correlation rule that alerts when a key source stops ingesting for N minutes."}
+]}
+];
+
+/* ================= APP ENGINE ================= */
+const S = {
+  unlocked:{1:true,2:true,3:true,4:true,5:true},
+  passed:{1:false,2:false,3:false,4:false,5:false},
+  viewed:{},           // lessonId -> true (also "intro-N")
+  cur:{type:"welcome"},// {type:'welcome'|'intro'|'lesson'|'quiz'|'done', lv, li}
+  quiz:null            // {lv, i, score, answered, misses:[]}
+};
+const PASS_MARK = 8;
+function passMark(L){ return Math.max(8, Math.ceil(0.8*L.quiz.length)); }
+const main = document.getElementById("main");
+
+function rv(btn){ btn.parentElement.classList.add("open"); btn.style.display="none"; }
+
+function totalSteps(){ let n=0; COURSE.forEach(L=>{ n += 1 + L.lessons.length + 1; }); return n; }
+function doneSteps(){
+  let n=0;
+  COURSE.forEach(L=>{
+    if(S.viewed["intro-"+L.id]) n++;
+    L.lessons.forEach(x=>{ if(S.viewed[x.id]) n++; });
+    if(S.passed[L.id]) n++;
+  });
+  return n;
+}
+function paintProgress(){
+  const pct = Math.round(100*doneSteps()/totalSteps());
+  document.getElementById("progFill").style.width = pct+"%";
+  document.getElementById("progNum").textContent = pct+"% complete";
+}
+
+function paintNav(){
+  const t = document.getElementById("navTree");
+  let h = '<div class="nav-item'+(S.cur.type==="welcome"?" active":"")+'" onclick="go({type:\'welcome\'})" style="padding-left:20px;font-weight:600">🏠 Start here</div>';
+  h += '<div class="nav-item'+(S.cur.type==="labs"?" active":"")+'" onclick="go({type:\'labs\'})" style="padding-left:20px;font-weight:600;color:#F3D9A4">🧪 Hands-on labs</div>';
+  COURSE.forEach(L=>{
+    const open = S.cur.lv===L.id;
+    h += '<div class="nav-lv">';
+    h += '<div class="lv-head'+(S.passed[L.id]?" done":"")+'" onclick="toggleLv('+L.id+')">';
+    h += '<span class="badge">'+(S.passed[L.id]?"✓":L.id)+'</span><span>'+L.name+'</span>';
+    h += '</div>';
+    h += '<div class="lv-items'+(open?" open":"")+'" id="lvitems'+L.id+'">';
+    h += '<span class="nav-item'+(S.cur.type==="intro"&&S.cur.lv===L.id?" active":"")+(S.viewed["intro-"+L.id]?" viewed":"")+'" onclick="go({type:\'intro\',lv:'+L.id+'})">Section overview</span>';
+    L.lessons.forEach((x,i)=>{
+      h += '<span class="nav-item'+(S.cur.type==="lesson"&&S.cur.lv===L.id&&S.cur.li===i?" active":"")+(S.viewed[x.id]?" viewed":"")+'" onclick="go({type:\'lesson\',lv:'+L.id+',li:'+i+'})">'+L.id+'.'+(i+1)+' '+x.title+'</span>';
+    });
+    h += '<span class="nav-item quiz-link'+(S.cur.type==="quiz"&&S.cur.lv===L.id?" active":"")+(S.passed[L.id]?" viewed":"")+'" onclick="startQuiz('+L.id+')">📝 '+L.name+' quiz ('+passMark(L)+'/'+L.quiz.length+' to pass)</span>';
+    h += '</div></div>';
+  });
+  t.innerHTML = h;
+  paintProgress();
+}
+function toggleLv(id){ const el=document.getElementById("lvitems"+id); el.classList.toggle("open"); }
+function lockedMsg(){ /* silent */ }
+
+function go(loc){
+  if(loc.lv && !S.unlocked[loc.lv]) return;
+  S.cur = loc;
+  if(loc.type==="intro") S.viewed["intro-"+loc.lv]=true;
+  if(loc.type==="lesson") S.viewed[COURSE[loc.lv-1].lessons[loc.li].id]=true;
+  render();
+  window.scrollTo({top:0});
+}
+
+function render(){
+  paintNav();
+  const c = S.cur;
+  if(c.type==="welcome") return renderWelcome();
+  if(c.type==="intro")   return renderIntro(c.lv);
+  if(c.type==="lesson")  return renderLesson(c.lv,c.li);
+  if(c.type==="quiz")    return renderQuiz();
+  if(c.type==="labs")    return renderLabs();
+  if(c.type==="done")    return renderDone();
+}
+if(!S.labsDone) S.labsDone = {};
+function toggleLab(key){ S.labsDone[key] = !S.labsDone[key]; renderLabs(); }
+function renderLabs(){
+  paintNav();
+  let h = '<div class="crumb">Hands-on practice</div>\
+<h2 class="title">Demo-tenant lab challenges</h2>\
+<p class="lede">Concept-first, then hands-on. Each lab is a small, safe task to run in your demo tenant — do them alongside the matching course level. They build real muscle memory the multiple-choice questions can only hint at.</p>\
+<div class="lab-intro"><strong>Ground rules for a shared demo tenant:</strong> prefer <em>configure and inspect</em> over destructive actions; when a lab says build a rule/exclusion, scope it to a test host or disable it after; never test playbooks against live incidents — always use the Debugger. Progress here is optional and just for your own tracking (it resets if you reload).</div>';
+  let doneCount = Object.values(S.labsDone).filter(Boolean).length;
+  let totalLabs = LABS.reduce((n,g)=>n+g.labs.length,0);
+  h += '<p style="color:var(--mut);font-size:13.5px;margin-top:-8px">Completed '+doneCount+' of '+totalLabs+' labs.</p>';
+  LABS.forEach(g=>{
+    const unlocked = S.unlocked[g.lv];
+    h += '<h3>'+g.lv+'. '+g.name+'</h3>';
+    g.labs.forEach((L,i)=>{
+      const key = 'L'+g.lv+'-'+i;
+      const done = !!S.labsDone[key];
+      h += '<div class="lab'+(done?' done':'')+'">';
+      h += '<div class="lab-top"><h4>'+(done?'✅ ':'')+L.t+'</h4><span class="mins">'+L.m+'</span></div>';
+      h += '<p class="goal"><strong>Goal:</strong> '+L.goal+'</p>';
+      h += '<div class="lbl">Where</div><span class="where">'+L.where+'</span>';
+      h += '<div class="lbl">Do this</div><ol>'+L.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+      h += '<div class="lbl">Proof you\'ve got it</div><ul><li>'+L.proof+'</li></ul>';
+      h += '<div class="lbl">Level-up</div><ul><li>'+L.stretch+'</li></ul>';
+      h += '<button class="donebtn" onclick="toggleLab(\''+key+'\')">'+(done?'✓ Marked done — undo':'Mark done')+'</button>';
+      h += '</div>';
+    });
+  });
+  main.innerHTML = '<section class="screen show">'+h+'</section>';
+}
+
+function screenWrap(html){ main.innerHTML = '<section class="screen show">'+html+'</section>'; }
+
+function renderWelcome(){
+  screenWrap('\
+<div class="crumb">Welcome</div>\
+<h2 class="title">Learn XSIAM from zero — one level at a time</h2>\
+<p class="lede">This course assumes you know nothing about Cortex XSIAM. Each section teaches concepts first through short lessons with analogies, key-fact boxes, and self-checks — then a quiz to check your understanding. Every section is unlocked, so work through them in order or jump straight to what you need.</p>\
+<div class="card"><h3 style="margin-top:0">How the path is organized</h3>\
+<table><tr><th>Section</th><th>Covers</th><th>Exam domain</th></tr>\
+<tr><td><strong>1 · XSIAM Foundations</strong></td><td>What XSIAM is and how data flows</td><td>Foundations for everything</td></tr>\
+<tr><td><strong>2 · Planning &amp; Installation</strong></td><td>Deploying components</td><td>Planning &amp; Installation (22%)</td></tr>\
+<tr><td><strong>3 · Integration &amp; Automation</strong></td><td>Data onboarding &amp; automation</td><td>Integration &amp; Automation (30%)</td></tr>\
+<tr><td><strong>4 · Content Optimization</strong></td><td>Parsing, normalization, detection</td><td>Content Optimization (24%)</td></tr>\
+<tr><td><strong>5 · Maintenance &amp; Troubleshooting</strong></td><td>Exceptions, updates, cytool &amp; troubleshooting</td><td>Maintenance &amp; Troubleshooting (24%)</td></tr></table>\
+<div class="lab-intro" style="margin-top:20px"><strong>🧪 New: Hands-on labs.</strong> Since you have a demo tenant, use the <em>Hands-on labs</em> tab in the sidebar. Each course level has matching lab challenges — small, safe, concept-first tasks to run in your tenant (including a dedicated <strong>cytool</strong> lab). Reading unlocks recognition; doing unlocks recall.</div>\
+<p style="margin-bottom:0"><strong>Tips:</strong> read every 🤔 self-check <em>before</em> revealing; the green boxes are the memorization payload; the red boxes are known exam traps. Progress lives in this session — finish a level in one sitting or keep the tab open.</p></div>\
+<div class="pgr"><span></span><button class="btn pri" onclick="go({type:\'intro\',lv:1})">Begin: '+COURSE[0].name+' →</button></div>');
+}
+
+function renderIntro(lv){
+  const L = COURSE[lv-1];
+  screenWrap('\
+<div class="crumb">Level '+lv+' · Overview</div>\
+<h2 class="title">'+L.name+'</h2>\
+<p class="lede">'+L.tagline+'</p>'+L.intro+'\
+<div class="pgr"><button class="btn sec" onclick="go('+(lv===1?'{type:\'welcome\'}':'{type:\'intro\',lv:'+(lv-1)+'}')+')">← Back</button>\
+<button class="btn pri" onclick="go({type:\'lesson\',lv:'+lv+',li:0})">Start Lesson '+lv+'.1 →</button></div>');
+}
+
+function renderLesson(lv,li){
+  const L = COURSE[lv-1], X = L.lessons[li];
+  const last = li===L.lessons.length-1;
+  const nextBtn = last
+    ? '<button class="btn pri" onclick="startQuiz('+lv+')">Take the quiz →</button>'
+    : '<button class="btn pri" onclick="go({type:\'lesson\',lv:'+lv+',li:'+(li+1)+'})">Next: '+lv+'.'+(li+2)+' →</button>';
+  const prevBtn = li===0
+    ? '<button class="btn sec" onclick="go({type:\'intro\',lv:'+lv+'})">← Overview</button>'
+    : '<button class="btn sec" onclick="go({type:\'lesson\',lv:'+lv+',li:'+(li-1)+'})">← Previous</button>';
+  screenWrap('\
+<div class="crumb">Level '+lv+' · Lesson '+lv+'.'+(li+1)+' of '+L.lessons.length+'</div>\
+<h2 class="title">'+X.title+'</h2>'+X.html+'\
+<div class="pgr">'+prevBtn+nextBtn+'</div>');
+}
+
+/* ---------- quiz engine ---------- */
+function startQuiz(lv){
+  if(!S.unlocked[lv]) return;
+  S.quiz = {lv:lv, i:0, score:0, misses:[]};
+  S.cur = {type:"quiz", lv:lv};
+  render();
+  window.scrollTo({top:0});
+}
+function renderQuiz(){
+  const Q = S.quiz, L = COURSE[Q.lv-1];
+  if(Q.i >= L.quiz.length) return renderQuizResult();
+  const q = L.quiz[Q.i];
+  let opts = "";
+  q.o.forEach((o,idx)=>{ opts += '<button class="opt" onclick="answer('+idx+')">'+String.fromCharCode(65+idx)+'. '+o+'</button>'; });
+  screenWrap('\
+<div class="crumb">Level '+Q.lv+' quiz</div>\
+<div class="q-meta"><span>Question '+(Q.i+1)+' of '+L.quiz.length+'</span><span>Score: '+Q.score+' · Need '+passMark(L)+'/'+L.quiz.length+' to pass</span></div>\
+<div class="q-stem">'+q.s+'</div>'+opts+'\
+<div class="q-fb" id="fb"></div>\
+<div class="pgr"><span></span><button class="btn pri" id="nextQ" style="display:none" onclick="nextQ()">'+(Q.i===L.quiz.length-1?"See results →":"Next question →")+'</button></div>');
+}
+function answer(idx){
+  const Q = S.quiz, L = COURSE[Q.lv-1], q = L.quiz[Q.i];
+  const btns = document.querySelectorAll(".opt");
+  btns.forEach(b=>b.disabled=true);
+  btns[q.a].classList.add("correct");
+  const fb = document.getElementById("fb");
+  if(idx===q.a){
+    Q.score++;
+    fb.className="q-fb ok";
+    fb.innerHTML='<div class="fb-t">✓ Correct</div>'+q.e;
+  } else {
+    btns[idx].classList.add("wrong");
+    Q.misses.push({s:q.s, a:q.o[q.a], e:q.e});
+    fb.className="q-fb no";
+    fb.innerHTML='<div class="fb-t">✗ Not quite — correct answer: '+String.fromCharCode(65+q.a)+'</div>'+q.e;
+  }
+  document.getElementById("nextQ").style.display="inline-block";
+  document.querySelector(".q-meta span:last-child").textContent = "Score: "+Q.score+" · Need "+passMark(COURSE[Q.lv-1])+"/"+COURSE[Q.lv-1].quiz.length+" to pass";
+}
+function nextQ(){ S.quiz.i++; render(); window.scrollTo({top:0}); }
+
+function renderQuizResult(){
+  const Q = S.quiz, L = COURSE[Q.lv-1];
+  const passed = Q.score >= passMark(L);
+  if(passed){
+    S.passed[Q.lv]=true;
+    if(Q.lv<5) S.unlocked[Q.lv+1]=true;
+  }
+  let missHtml = "";
+  if(Q.misses.length){
+    missHtml = '<h3>Review what you missed</h3>';
+    Q.misses.forEach(m=>{ missHtml += '<div class="miss"><div class="m-q">'+m.s+'</div><div class="m-a">✓ '+m.a+'</div><div>'+m.e+'</div></div>'; });
+  }
+  let action;
+  if(passed && Q.lv<5){
+    action = '<button class="btn pri" onclick="go({type:\'intro\',lv:'+(Q.lv+1)+'})">Continue to '+COURSE[Q.lv].name+' →</button>';
+  } else if(passed && Q.lv===5){
+    action = '<button class="btn pri" onclick="go({type:\'done\'})">Finish the course →</button>';
+  } else {
+    action = '<button class="btn pri" onclick="startQuiz('+Q.lv+')">Retake quiz</button>';
+  }
+  screenWrap('\
+<div class="crumb">'+L.name+' quiz · Results</div>\
+<h2 class="title">'+(passed?L.name+" — quiz cleared!":"Not yet — review and retake")+'</h2>\
+<div class="score-big">'+Q.score+' / '+L.quiz.length+'</div>\
+<span class="pass-tag '+(passed?"y":"n")+'">'+(passed?"PASSED"+(Q.lv<5?"":" · Course complete"):"Need "+passMark(L)+"/"+L.quiz.length+" to advance")+'</span>\
+'+(passed?'':'<p class="lede" style="margin-top:10px">Revisit the lessons tied to your misses below — the explanation names the exact concept — then retake. Questions are the same, but the goal is that the <em>reasons</em> stick.</p>')+missHtml+'\
+<div class="pgr"><button class="btn sec" onclick="go({type:\'intro\',lv:'+Q.lv+'})">← Back to Level '+Q.lv+' lessons</button>'+action+'</div>');
+}
+
+function renderDone(){
+  screenWrap('\
+<div class="crumb">Course complete</div>\
+<h2 class="title">You\'ve cleared all five levels 🎉</h2>\
+<p class="lede">You now hold the full conceptual chain: architecture → deployment → integration → content engineering → operations. Here is how to convert it into a pass.</p>\
+<div class="card"><h3 style="margin-top:0">Your next steps</h3><ol>\
+<li><strong>Take Bank A</strong> in the exam simulator untimed, reviewing every explanation.</li>\
+<li><strong>Take Banks B and C under strict 90-minute conditions.</strong> Target: two consecutive banks at 860+.</li>\
+<li>Keep the <strong>one-page quick reference</strong> for final-day review — every number in it appeared in these lessons.</li>\
+<li>Weak spots? Revisit the exact lesson — each quiz explanation names its concept.</li>\
+<li><strong>Do the Hands-on labs</strong> in your demo tenant — especially the cytool and troubleshooting labs in Level 5. Muscle memory beats memorization on scenario questions.</li></ol>\
+<p style="margin-bottom:0">You can reopen any level from the sidebar at any time — everything stays unlocked.</p></div>\
+<div class="pgr"><button class="btn sec" onclick="go({type:\'welcome\'})">← Back to start</button><span></span></div>');
+}
+
+render();
+</script>
+</body></html>
